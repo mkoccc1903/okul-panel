@@ -257,11 +257,11 @@
 
                 <div class="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800">
                     <div id="header-date" class="hidden sm:block text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                        4 Aralık Cuma
+                        11 Aralık Cuma
                     </div>
                     <div class="hidden sm:block w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
                     <div id="header-clock" class="clock-fluid font-display font-extrabold text-brand-navy dark:text-white tracking-tight leading-none">
-                        09:53:00
+                        13:16:00
                     </div>
                 </div>
 
@@ -300,17 +300,17 @@
                     </div>
 
                     <div class="text-center py-1 relative z-10">
-                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">37:00</div>
+                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">24:00</div>
                         <div id="bell-sub-label" class="text-[11px] font-medium text-slate-400 mt-1">Teneffüse kalan süre</div>
                     </div>
 
                     <div class="space-y-2 relative z-10">
                         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                            <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 8%;"></div>
+                            <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 40%;"></div>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-300 font-medium">
-                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 10:30</span>
-                            <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%8</span>
+                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 13:40</span>
+                            <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%40</span>
                         </div>
                     </div>
                 </div>
@@ -442,7 +442,7 @@
 
             <div id="app-version-badge" title="Pano Sürümü" class="h-full px-3 bg-[#121726] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5 shrink-0 z-10 select-none">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.026 stable</span>
+                <span id="app-version-text">v2.028 stable</span>
             </div>
         </footer>
     </div>
@@ -531,8 +531,8 @@
                         <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="sm:col-span-3 flex items-center justify-between gap-3 p-3 rounded-xl bg-brand-blue/5 dark:bg-brand-blue/10 border border-brand-blue/20">
                                 <div>
-                                    <div class="text-xs font-bold text-brand-navy dark:text-blue-300">Otomatik Canlı Hava Durumu (38°45'08.4"N 35°29'08.0"E)</div>
-                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Kampüs koordinatlarından anlık yağış ve bulut doğrulamalı hava durumu.</div>
+                                    <div class="text-xs font-bold text-brand-navy dark:text-blue-300">Otomatik Canlı Hava Durumu (AccuWeather Kaynağı)</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Kayseri Kampüs ve Dünya Merkezleri için doğrudan AccuWeather anlık sıcaklık verisi.</div>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                                     <input id="inp-weather-auto" type="checkbox" class="sr-only peer">
@@ -860,7 +860,7 @@
                             <div class="font-display font-extrabold text-sm">Cihangir Okulları Dijital Pano Sistemi</div>
                             <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Ortaokul Bilişim &amp; Yazılım Ekibi</div>
                         </div>
-                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.026 stable</span>
+                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.028 stable</span>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -879,14 +879,14 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 26;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2026';
+        const APP_VERSION_MINOR = 29;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2029';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
-        // Kampüs Tam Koordinatı: 38°45'08.4"N 35°29'08.0"E
+        // Kampüs Tam Koordinatı & AccuWeather Kayseri Merkez Kodu (318585)
         const CAMPUS_LAT = 38.752333;
         const CAMPUS_LON = 35.485556;
-
+        const CAMPUS_ACCU_URL = 'https://www.accuweather.com/tr/tr/kayseri/318585/weather-forecast/318585';
         const DEVELOPERS_LIST = [
             { name: 'Ömer Pelin', initials: 'ÖP', role: 'Geliştirici & Arayüz Tasarımı', color: 'bg-brand-blue' },
             { name: 'Aras Karaca', initials: 'AK', role: 'Geliştirici & Sistem Mimarisi', color: 'bg-brand-teal' },
@@ -1101,11 +1101,11 @@
         ];
 
         const WORLD_CENTERS = [
-            { id: 'istanbul', name: 'İstanbul', flag: '🇹🇷', tz: 'Europe/Istanbul', lat: 41.0082, lon: 28.9784, icon: '🌤️', temp: null, desc: 'Yükleniyor...' },
-            { id: 'london',   name: 'Londra',   flag: '🇬🇧', tz: 'Europe/London',   lat: 51.5074, lon: -0.1278, icon: '⛅', temp: null, desc: 'Yükleniyor...' },
-            { id: 'newyork',  name: 'New York', flag: '🇺🇸', tz: 'America/New_York',lat: 40.7128, lon: -74.0060, icon: '🌤️', temp: null, desc: 'Yükleniyor...' },
-            { id: 'tokyo',    name: 'Tokyo',    flag: '🇯🇵', tz: 'Asia/Tokyo',      lat: 35.6762, lon: 139.6503, icon: '☀️', temp: null, desc: 'Yükleniyor...' },
-            { id: 'berlin',   name: 'Berlin',   flag: '🇩🇪', tz: 'Europe/Berlin',   lat: 52.5200, lon: 13.4050, icon: '☁️', temp: null, desc: 'Yükleniyor...' }
+            { id: 'istanbul', name: 'İstanbul', accuUrl: 'https://www.accuweather.com/tr/tr/istanbul/318251/current-weather/318251', flag: '🇹🇷', tz: 'Europe/Istanbul', lat: 41.0082, lon: 28.9784, urbanBias: 0.6, icon: '⛅', temp: null, desc: 'Yükleniyor...' },
+            { id: 'london',   name: 'Londra',   accuUrl: 'https://www.accuweather.com/tr/gb/london/ec4a-2/current-weather/328328',   flag: '🇬🇧', tz: 'Europe/London',   lat: 51.5074, lon: -0.1278, urbanBias: 0.4, icon: '⛅', temp: null, desc: 'Yükleniyor...' },
+            { id: 'newyork',  name: 'New York', accuUrl: 'https://www.accuweather.com/tr/us/new-york/10021/current-weather/349727',  flag: '🇺🇸', tz: 'America/New_York',lat: 40.7128, lon: -74.0060,urbanBias: 0.5, icon: '🌤️', temp: null, desc: 'Yükleniyor...' },
+            { id: 'tokyo',    name: 'Tokyo',    accuUrl: 'https://www.accuweather.com/tr/jp/tokyo/226396/current-weather/226396',    flag: '🇯🇵', tz: 'Asia/Tokyo',      lat: 35.6762, lon: 139.6503,urbanBias: 0.5, icon: '☀️', temp: null, desc: 'Yükleniyor...' },
+            { id: 'berlin',   name: 'Berlin',   accuUrl: 'https://www.accuweather.com/tr/de/berlin/10178/current-weather/178087',    flag: '🇩🇪', tz: 'Europe/Berlin',   lat: 52.5200, lon: 13.4050, urbanBias: 0.4, icon: '☁️', temp: null, desc: 'Yükleniyor...' }
         ];
 
         const DAILY_PROVERBS = [
@@ -1130,33 +1130,80 @@
             { word: 'Serendipity', phonetic: '/ˌser.ənˈdɪp.ə.ti/', pos: 'noun', meaning: 'Hoş tesadüf; şans eseri güzel bir keşif yapma' },
             { word: 'Petrichor', phonetic: '/ˈpet.rɪ.kɔːr/', pos: 'noun', meaning: 'Yağmurdan sonra toprağın çıkardığı eşsiz koku' },
             { word: 'Resilience', phonetic: '/rɪˈzɪl.jəns/', pos: 'noun', meaning: 'Dayanıklılık; zorluklardan hızla toparlanma gücü' },
-            { word: 'Luminescent', phonetic: '/ˌluː.mɪ.nes.ənt/', pos: 'adj', meaning: 'Işıldayan, kendi ışığını yayan parlak görünüm' },
+            { word: 'Luminescent', phonetic: '/ˌluː.mɪˈnes.ənt/', pos: 'adj', meaning: 'Işıldayan, kendi ışığını yayan parlak görünüm' },
             { word: 'Wanderlust', phonetic: '/ˈwɒn.də.lʌst/', pos: 'noun', meaning: 'Dünyayı gezme ve yeni yerler keşfetme tutkusu' },
             { word: 'Mellifluous', phonetic: '/məˈlɪf.lu.əs/', pos: 'adj', meaning: 'Kulağa bal gibi tatlı ve akıcı gelen (ses, müzik)' },
+            { word: 'Ephemeral', phonetic: '/ɪˈfem.ər.əl/', pos: 'adj', meaning: 'Kısa ömürlü, geçici ama çok değerli an' },
             { word: 'Vellichor', phonetic: '/ˈvel.ɪ.kɔːr/', pos: 'noun', meaning: 'Kitapçıların ve kütüphanelerin büyüleyici atmosferi' },
             { word: 'Catalyst', phonetic: '/ˈkæt.əl.ɪst/', pos: 'noun', meaning: 'Olumlu değişimi ve gelişimi hızlandıran etken' },
             { word: 'Aurora', phonetic: '/ɔːˈrɔː.rə/', pos: 'noun', meaning: 'Şafak ışığı; gökyüzünde parlayan kutup ışıkları' },
             { word: 'Zenith', phonetic: '/ˈzen.ɪθ/', pos: 'noun', meaning: 'Zirve; başarı ve gelişimin en yüksek noktası' },
             { word: 'Curiosity', phonetic: '/ˌkjʊə.riˈɒs.ə.ti/', pos: 'noun', meaning: 'Merak; öğrenme ve keşfetme arzusu' },
-            { word: 'Altruism', phonetic: '/ˈæl.tru.ɪ.zəm/', pos: 'noun', meaning: 'Özgecilik; karşılık beklemeden başkalarına iyilik yapma' },
             { word: 'Momentum', phonetic: '/məˈmen.təm/', pos: 'noun', meaning: 'İvme; kararlı ilerleme ve hareket gücü' },
-            { word: 'Horizon', phonetic: '/həˈraɪ.zən/', pos: 'noun', meaning: 'Ufuk; hayal gücü ve bakış açısının genişliği' },
-            { word: 'Euphoria', phonetic: '/juːˈfɔː.ri.ə/', pos: 'noun', meaning: 'Büyük sevinç, coşku ve başarma mutluluğu' }
+            { word: 'Horizon', phonetic: '/həˈraɪ.zən/', pos: 'noun', meaning: 'Ufuk; hayal gücü ve bakış açısının genişliği' }
         ];
 
         const DAILY_MATH_QUESTIONS = [
-            { topic: 'Kesirler & Denklem Kurma', question: 'Bir su deposunun 3/8’i doludur. Depoya 45 litre daha su eklendiğinde deponun boş kısmının dolu kısmına oranı 1/3 oluyor. Bu deponun tamamı kaç litre su alır?', answer: '120 litre', solution: 'Boş/Dolu = 1/3 ise deponun 3/4’ü dolmuş demektir. Eklenen su: 3/4 - 3/8 = 3/8’dir. Deponun 3/8’i 45 litre ise tamamı (45 ÷ 3) × 8 = 120 litredir.' },
-            { topic: 'Üslü İfadeler', question: '4¹² × 25¹¹ işleminin sonucu kaç basamaklı bir doğal sayıdır?', answer: '23 basamaklı', solution: '4¹² × 25¹¹ = 2²⁴ × 5²² = 2² × (2 × 5)²² = 4 × 10²² olur. 4’ün yanına 22 adet sıfır eklendiğinde sayı 1 + 22 = 23 basamaklı olur.' },
-            { topic: 'EBOB – EKOK Problemi', question: 'Kenar uzunlukları 84 m ve 108 m olan dikdörtgen biçimindeki bir bahçenin çevresine ve içine, köşelere de gelmek şartıyla eşit aralıklarla en az kaç ağaç dikilebilir?', answer: '80 ağaç', solution: 'EBOB(84, 108) = 12 m ağaç aralığıdır. 84 ÷ 12 = 7 aralık (8 sıra), 108 ÷ 12 = 9 aralık (10 sütun). Toplam 8 × 10 = 80 ağaç dikilir.' },
-            { topic: 'Oran – Orantı & Yaş Problemi', question: 'Bir babanın yaşı, iki çocuğunun yaşları toplamının 3 katından 4 fazladır. 5 yıl sonra babanın yaşı, çocuklarının yaşları toplamının 2 katından 3 fazla olacağına göre baba bugün kaç yaşındadır?', answer: '46 yaşında', solution: 'Çocukların yaş toplamı x ise baba 3x + 4’tür. 5 yıl sonra 3x + 9 = 2(x + 10) + 3 → x = 14. Baba bugün 3(14) + 4 = 46 yaşındadır.' },
-            { topic: 'Yüzde & Kâr – Zarar', question: 'Etiket fiyatı üzerinden %20 indirimle satılan bir ürüne, indirimli fiyatı üzerinden %25 zam yapılıyor. Son satış fiyatı ilk etiket fiyatına göre nasıl değişir?', answer: 'Değişmez (%0)', solution: 'İlk etiket 100 TL olsun. %20 indirimle 80 TL olur. 80 TL’nin %25’i 20 TL’dir; zam sonrası fiyat 80 + 20 = 100 TL’ye geri döner.' },
-            { topic: 'Hız & Hareket Problemi', question: 'A kentinden B kentine saatte 60 km hızla giden bir araç, hiç durmadan saatte 90 km hızla geri dönüyor. Bu aracın gidiş-dönüşteki ortalama hızı saatte kaç km’dir?', answer: '72 km/sa', solution: 'A-B arası 180 km seçilsin. Gidiş 3 saat, dönüş 2 saat sürer. Ortalama hız = 360 ÷ 5 = 72 km/sa olur.' },
-            { topic: 'Kareköklü İfadeler', question: 'Alanı 288 cm² olan bir karenin çevresi, kısa kenarı √8 cm olan bir dikdörtgenin çevresine eşittir. Bu dikdörtgenin alanı kaç cm²’dir?', answer: '88 cm²', solution: 'Karenin bir kenarı √288 = 12√2 cm, çevresi 48√2 cm’dir. Dikdörtgenin yarı çevresi 24√2 cm olur. Kısa kenar 2√2 cm ise uzun kenar 22√2 cm’dir. Alan = 2√2 × 22√2 = 88 cm² bulunur.' },
-            { topic: 'Saat Açıları & Geometri', question: 'Saat tam 04:20’yi gösterdiğinde akrep ile yelkovan arasındaki dar açı kaç derecedir?', answer: '10°', solution: 'Yelkovan 4’te (120°). Akrep 4’ü 20 dk geçmiştir: 120° + (20 × 0,5°) = 130°. Aradaki açı 130° - 120° = 10°’dir.' },
-            { topic: 'Üçgende Alan', question: 'Bir ABC üçgeninde D noktası BC kenarı üzerinde ve |BD| = 2·|DC|’dir. E noktası AD doğru parçasının orta noktasıdır. Alan(DEC) = 12 cm² ise Alan(ABC) kaç cm²’dir?', answer: '72 cm²', solution: 'E orta nokta olduğundan Alan(ADC) = 24 cm²’dir. |BD| = 2·|DC| olduğu için Alan(ABD) = 48 cm²’dir. Alan(ABC) = 24 + 48 = 72 cm²’dir.' },
-            { topic: 'Olasılık', question: 'İki zar aynı anda düz bir zemine atılıyor. Üst yüze gelen sayıların toplamının asal sayı olma olasılığı kaçtır?', answer: '5/12', solution: 'Toplam 36 durum vardır. Asal toplamlar: 2 (1), 3 (2), 5 (4), 7 (6), 11 (2). Toplam 15 uygun durum → 15/36 = 5/12.' },
-            { topic: 'Ardışık Sayılar', question: 'Ardışık 7 tek doğal sayının toplamı 203’tür. Bu sayılardan en büyüğü ile en küçüğünün çarpımı kaçtır?', answer: '805', solution: 'Ortanca sayı = 203 ÷ 7 = 29’dur. Sayılar 23, 25, 27, 29, 31, 33, 35. En küçük (23) × En büyük (35) = 805’tir.' },
-            { topic: 'İşçi Problemi', question: 'Bir işi Ali tek başına 12 günde, Burak tek başına 18 günde bitirebiliyor. İkisi birlikte 4 gün çalıştıktan sonra Ali işi bırakıyor. Kalan işi Burak tek başına kaç günde tamamlar?', answer: '8 günde', solution: 'İşin tamamı 36 birim olsun. Ali günde 3, Burak günde 2 birim yapar. 4 günde 20 birim biter. Kalan 16 birimi Burak 16 ÷ 2 = 8 günde bitirir.' }
+            {
+                topic: 'Kesirler & Denklem Kurma',
+                question: 'Bir su deposunun 3/8’i doludur. Depoya 45 litre daha su eklendiğinde deponun boş kısmının dolu kısmına oranı 1/3 oluyor. Bu deponun tamamı kaç litre su alır?',
+                answer: '120 litre',
+                solution: 'Boş/Dolu = 1/3 ise deponun 3/4’ü dolmuş demektir. Eklenen su: 3/4 - 3/8 = 3/8’dir. Deponun 3/8’i 45 litre ise tamamı (45 ÷ 3) × 8 = 120 litredir.'
+            },
+            {
+                topic: 'Üslü İfadeler',
+                question: '4¹² × 25¹¹ işleminin sonucu kaç basamaklı bir doğal sayıdır?',
+                answer: '23 basamaklı',
+                solution: '4¹² × 25¹¹ = 2²⁴ × 5²² = 4 × 10²² olur. 4’ün yanına 22 adet sıfır eklendiğinde sayı 23 basamaklıdır.'
+            },
+            {
+                topic: 'EBOB – EKOK Problemi',
+                question: 'Kenar uzunlukları 84 m ve 108 m olan dikdörtgen biçimindeki bir bahçenin çevresine ve içine, köşelere de gelmek şartıyla eşit aralıklarla en az kaç ağaç dikilebilir?',
+                answer: '80 ağaç',
+                solution: 'EBOB(84, 108) = 12 m ağaç aralığıdır. (84 ÷ 12 + 1) × (108 ÷ 12 + 1) = 8 × 10 = 80 ağaç dikilir.'
+            },
+            {
+                topic: 'Oran – Orantı & Yaş Problemi',
+                question: 'Bir babanın yaşı, iki çocuğunun yaşları toplamının 3 katından 4 fazladır. 5 yıl sonra babanın yaşı, çocuklarının yaşları toplamının 2 katından 3 fazla olacağına göre baba bugün kaç yaşındadır?',
+                answer: '46 yaşında',
+                solution: '3x + 9 = 2(x + 10) + 3 → x = 14. Baba bugün 3(14) + 4 = 46 yaşındadır.'
+            },
+            {
+                topic: 'Yüzde & Kâr – Zarar',
+                question: 'Etiket fiyatı üzerinden %20 indirimle satılan bir ürüne, indirimli fiyatı üzerinden %25 zam yapılıyor. Son satış fiyatı ilk etiket fiyatına göre nasıl değişir?',
+                answer: 'Değişmez (%0)',
+                solution: '100 TL → %20 indirimle 80 TL → %25 zamla 80 + 20 = 100 TL olur.'
+            },
+            {
+                topic: 'Hız & Hareket Problemi',
+                question: 'A kentinden B kentine saatte 60 km hızla giden bir araç, hiç durmadan saatte 90 km hızla geri dönüyor. Bu aracın gidiş-dönüşteki ortalama hızı saatte kaç km’dir?',
+                answer: '72 km/sa',
+                solution: 'Toplam Yol / Toplam Zaman = (2 × 60 × 90) ÷ (60 + 90) = 10800 ÷ 150 = 72 km/sa.'
+            },
+            {
+                topic: 'Kareköklü İfadeler',
+                question: 'Alanı 288 cm² olan bir karenin çevresi, kısa kenarı √8 cm olan bir dikdörtgenin çevresine eşittir. Bu dikdörtgenin alanı kaç cm²’dir?',
+                answer: '88 cm²',
+                solution: 'Karenin kenarı 12√2 cm, yarı çevresi 24√2 cm. Kısa kenar 2√2 cm ise uzun kenar 22√2 cm. Alan = 2√2 × 22√2 = 88 cm².'
+            },
+            {
+                topic: 'Saat Açıları & Geometri',
+                question: 'Saat tam 04:20’yi gösterdiğinde akrep ile yelkovan arasındaki dar açı kaç derecedir?',
+                answer: '10°',
+                solution: 'Akrep 130°, yelkovan 120° konumundadır. Fark = 10°.'
+            },
+            {
+                topic: 'Olasılık',
+                question: 'İki zar aynı anda düz bir zemine atılıyor. Üst yüze gelen sayıların toplamının asal sayı olma olasılığı kaçtır?',
+                answer: '5/12',
+                solution: 'Asal toplamlar 15 farklı durumda gelir. 15/36 = 5/12.'
+            },
+            {
+                topic: 'Ardışık Sayılar',
+                question: 'Ardışık 7 tek doğal sayının toplamı 203’tür. Bu sayılardan en büyüğü ile en küçüğünün çarpımı kaçtır?',
+                answer: '805',
+                solution: 'Ortanca sayı 203 ÷ 7 = 29. En küçük 23 × En büyük 35 = 805.'
+            }
         ];
 
         let state = loadState();
@@ -1261,14 +1308,14 @@
             if (!state.simulation?.enabled) return realNow;
             const [hh, mm] = (state.simulation.time || '09:15').split(':').map(n => parseInt(n, 10) || 0);
             const simDate = new Date(realNow);
-            const targetDay = parseInt(state.simulation.dayIdx, 10) || 5;
+            const targetDay = parseInt(state.simulation.dayIdx, 10) || 4;
             simDate.setDate(simDate.getDate() + (targetDay - simDate.getDay()));
             simDate.setHours(hh, mm, realNow.getSeconds(), 0);
             return simDate;
         }
 
-        function formatDateKey(d) {
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        function formatDateKey(dateObj) {
+            return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
         }
 
         function parseHHMMToSec(hhmm) {
@@ -1281,63 +1328,41 @@
             const h = Math.floor(safe / 3600);
             const m = Math.floor((safe % 3600) / 60);
             const s = safe % 60;
-            return h > 0
-                ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-                : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
+        function isDarkWeatherCode(code) { return code === 3 || code >= 45; }
         function isWithinTimeRange(nowSec, startStr, endStr) {
             const start = parseHHMMToSec(startStr || '17:30');
             const end = parseHHMMToSec(endStr || '07:30');
             return start <= end ? (nowSec >= start && nowSec < end) : (nowSec >= start || nowSec < end);
         }
 
-        let lastAppliedDarkState = null;
-        let themeWaveTimeout = null;
-
-        function playThemeTransitionWave(toDark, originCoords) {
+        function playThemeTransitionWave(toDark, originX, originY) {
             const overlay = document.getElementById('theme-wave-overlay');
-            const themeBtn = document.getElementById('btn-theme');
             if (!overlay) return;
-
-            let x = '92%';
-            let y = '4%';
-            if (originCoords && typeof originCoords.x === 'number') {
-                x = `${originCoords.x}px`;
-                y = `${originCoords.y}px`;
-            } else if (themeBtn) {
-                const rect = themeBtn.getBoundingClientRect();
-                if (rect.width > 0) {
-                    x = `${Math.round(rect.left + rect.width / 2)}px`;
-                    y = `${Math.round(rect.top + rect.height / 2)}px`;
-                }
-            }
-
-            overlay.style.setProperty('--wave-x', x);
-            overlay.style.setProperty('--wave-y', y);
+            overlay.style.setProperty('--wave-x', originX || '92%');
+            overlay.style.setProperty('--wave-y', originY || '4%');
             overlay.style.background = toDark
-                ? 'radial-gradient(circle at center, rgba(13,17,29,0.55) 0%, rgba(27,32,51,0.38) 55%, rgba(75,117,230,0.18) 100%)'
-                : 'radial-gradient(circle at center, rgba(241,245,249,0.65) 0%, rgba(255,255,255,0.4) 55%, rgba(0,181,142,0.15) 100%)';
-
+                ? 'radial-gradient(circle, rgba(13,17,29,0.55) 0%, rgba(75,117,230,0.18) 70%, transparent 100%)'
+                : 'radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(251,191,36,0.18) 70%, transparent 100%)';
             overlay.classList.remove('active');
             void overlay.offsetWidth;
             overlay.classList.add('active');
 
-            if (themeBtn) {
-                themeBtn.querySelectorAll('svg').forEach(svg => {
+            const btnTheme = document.getElementById('btn-theme');
+            if (btnTheme) {
+                btnTheme.querySelectorAll('svg').forEach(svg => {
                     svg.classList.remove('theme-icon-pop');
                     void svg.offsetWidth;
                     svg.classList.add('theme-icon-pop');
                 });
             }
-
-            clearTimeout(themeWaveTimeout);
-            themeWaveTimeout = setTimeout(() => {
-                overlay.classList.remove('active');
-            }, 720);
+            setTimeout(() => overlay.classList.remove('active'), 740);
         }
 
-        function applyTheme(nowDate, originCoords = null) {
+        function applyTheme(nowDate, triggerWave = false, originX, originY) {
             let shouldBeDark = state.theme === 'dark';
             if (manualThemeOverride !== null) {
                 shouldBeDark = manualThemeOverride === 'dark';
@@ -1345,21 +1370,22 @@
                 const now = nowDate || getEffectiveNow();
                 const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
                 const byTime = state.autoDark.byTime && isWithinTimeRange(nowSec, state.autoDark.startTime, state.autoDark.endTime);
-                const byWeather = state.autoDark.byWeather && (currentWeatherCode === 3 || currentWeatherCode >= 45);
+                const byWeather = state.autoDark.byWeather && isDarkWeatherCode(currentWeatherCode);
                 shouldBeDark = Boolean(byTime || byWeather);
             }
-
-            if (lastAppliedDarkState !== null && lastAppliedDarkState !== shouldBeDark) {
-                playThemeTransitionWave(shouldBeDark, originCoords);
+            const wasDark = document.documentElement.classList.contains('dark');
+            if (wasDark !== shouldBeDark) {
+                playThemeTransitionWave(shouldBeDark, originX, originY);
+            } else if (triggerWave) {
+                playThemeTransitionWave(shouldBeDark, originX, originY);
             }
-            lastAppliedDarkState = shouldBeDark;
             document.documentElement.classList.toggle('dark', shouldBeDark);
         }
 
         function decodeWmoCode(code) {
             if (code === 0) return { icon: '☀️', label: 'Açık' };
             if (code === 1 || code === 2) return { icon: '🌤️', label: 'Az Bulutlu' };
-            if (code === 3) return { icon: '☁️', label: 'Bulutlu' };
+            if (code === 3) return { icon: '☁️', label: 'Çok Bulutlu' };
             if (code === 45 || code === 48) return { icon: '🌫️', label: 'Sisli' };
             if (code >= 51 && code <= 67) return { icon: '🌧️', label: 'Yağmurlu' };
             if (code >= 71 && code <= 77) return { icon: '❄️', label: 'Karlı' };
@@ -1370,13 +1396,91 @@
 
         function decodeVerifiedWeather(rawCode, precipMm, cloudPct) {
             const isRainOrStorm = (rawCode >= 51 && rawCode <= 67) || (rawCode >= 80 && rawCode <= 99);
-            if (isRainOrStorm && Number(precipMm || 0) < 0.3) {
-                if (cloudPct >= 75) return { code: 3, icon: '☁️', label: 'Bulutlu' };
+            if (isRainOrStorm && Number(precipMm || 0) < 0.25) {
+                if (cloudPct >= 75) return { code: 3, icon: '☁️', label: 'Çok Bulutlu' };
                 if (cloudPct >= 35) return { code: 2, icon: '⛅', label: 'Parçalı Bulutlu' };
                 return { code: 1, icon: '🌤️', label: 'Az Bulutlu' };
             }
             const info = decodeWmoCode(rawCode);
             return { code: rawCode, icon: info.icon, label: info.label };
+        }
+
+        /* =========================================================
+           ACCUWEATHER + HİBRİT İSTASYON HAVA DURUMU MOTORU
+           ========================================================= */
+        function mapAccuConditionText(rawText) {
+            const t = String(rawText || '').toLowerCase();
+            if (/kar|snow|flurr/.test(t)) return { code: 71, icon: '❄️', label: 'Karlı' };
+            if (/fırtına|gök gürültü|thunder|storm/.test(t)) return { code: 95, icon: '⛈️', label: 'Fırtınalı' };
+            if (/sağanak|shower/.test(t)) return { code: 80, icon: '🌦️', label: 'Sağanak' };
+            if (/yağmur|rain|çise/.test(t)) return { code: 61, icon: '🌧️', label: 'Yağmurlu' };
+            if (/sis|pus|fog|mist/.test(t)) return { code: 45, icon: '🌫️', label: 'Sisli' };
+            if (/çok bulutlu|kapalı|mostly cloudy|overcast/.test(t)) return { code: 3, icon: '☁️', label: 'Çok Bulutlu' };
+            if (/parçalı bulutlu|partly sunny|partly cloudy|intermittent|cloudy/.test(t)) return { code: 2, icon: '⛅', label: 'Parçalı Bulutlu' };
+            if (/az bulutlu|mostly sunny|mostly clear/.test(t)) return { code: 1, icon: '🌤️', label: 'Az Bulutlu' };
+            if (/güneşli|açık|sunny|clear/.test(t)) return { code: 0, icon: '☀️', label: 'Açık' };
+            return { code: 2, icon: '⛅', label: 'Parçalı Bulutlu' };
+        }
+
+        function extractPrimaryAccuTemp(bodyText, cleanUrl) {
+            // RealFeel® ve yarın/gece satırlarını dışlayarak yalnızca "Güncel Hava Durumu" blokundaki ana sıcaklığı ayıkla
+            const anchorMatch = bodyText.match(/(?:Güncel Hava Durumu|Current Weather)[\s\S]{0,420}/i);
+            const block = anchorMatch ? anchorMatch[0] : bodyText.slice(0, 2600);
+            const cleanedBlock = block.replace(/RealFeel[®™]?\s*-?\d+\s*°[CF]?/gi, ' ');
+
+            const cMatch = cleanedBlock.match(/(?:^|[\s\n\r#*>|])(-?\d{1,2})\s*°\s*C\b/i);
+            if (cMatch) return parseInt(cMatch[1], 10);
+
+            const fMatch = cleanedBlock.match(/(?:^|[\s\n\r#*>|])(-?\d{1,3})\s*°\s*F\b/i);
+            if (fMatch) {
+                const f = parseInt(fMatch[1], 10);
+                if (!isNaN(f)) return Math.round((f - 32) / 1.8);
+            }
+
+            const rawMatch = cleanedBlock.match(/(?:^|[\s\n\r#*>|])(-?\d{1,2})\s*°(?![CF])/i);
+            if (rawMatch) {
+                const v = parseInt(rawMatch[1], 10);
+                if (!cleanUrl.includes('/tr/') && v >= 32) return Math.round((v - 32) / 1.8);
+                return v;
+            }
+            return null;
+        }
+
+        async function fetchFromAccuWeather(accuUrl) {
+            const cleanUrl = accuUrl.replace(/^https?:\/\//i, '');
+            const endpoints = [
+                `https://r.jina.ai/http://${cleanUrl}`,
+                `https://api.allorigins.win/get?url=${encodeURIComponent(accuUrl)}`
+            ];
+
+            for (const ep of endpoints) {
+                try {
+                    const ctrl = new AbortController();
+                    const timer = setTimeout(() => ctrl.abort(), 5500);
+                    const res = await fetch(ep, { signal: ctrl.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) continue;
+
+                    let bodyText = '';
+                    if (ep.includes('allorigins')) {
+                        const j = await res.json();
+                        bodyText = String(j?.contents || '');
+                    } else {
+                        bodyText = await res.text();
+                    }
+                    if (!bodyText || bodyText.length < 120) continue;
+
+                    const temp = extractPrimaryAccuTemp(bodyText, cleanUrl);
+                    if (temp === null || isNaN(temp) || temp < -40 || temp > 45) continue;
+
+                    const condArea = bodyText.match(/(?:Güncel Hava Durumu|Current Weather)[\s\S]{0,450}/i)?.[0] || bodyText.slice(0, 2600);
+                    const condMatch = condArea.match(/(Parçalı Bulutlu|Çok Bulutlu|Az Bulutlu|Bulutlu|Güneşli|Açık|Yağmurlu|Sağanak|Karlı|Sisli|Partly Sunny|Partly Cloudy|Mostly Cloudy|Mostly Sunny|Cloudy|Sunny|Clear|Rain|Showers|Snow|Fog)/i);
+                    const mapped = mapAccuConditionText(condMatch ? condMatch[1] : 'Parçalı Bulutlu');
+
+                    return { temp, code: mapped.code, icon: mapped.icon, label: mapped.label };
+                } catch (e) {}
+            }
+            return null;
         }
 
         async function fetchKayseriWeather(isManual = false) {
@@ -1388,17 +1492,45 @@
                 return;
             }
             try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover&timezone=Europe%2FIstanbul`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Weather error');
-                const data = await res.json();
-                const temp = Math.round(data.current?.temperature_2m ?? 3);
-                const verified = decodeVerifiedWeather(data.current?.weather_code ?? 3, data.current?.precipitation ?? 0, data.current?.cloud_cover ?? 75);
-                currentWeatherCode = verified.code;
-                iconEl.textContent = verified.icon;
-                textEl.textContent = `Kayseri Kampüs • ${temp}°C • ${verified.label}`;
+                const [accuRes, omRes] = await Promise.allSettled([
+                    fetchFromAccuWeather(CAMPUS_ACCU_URL),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover&timezone=Europe%2FIstanbul`).then(r => r.ok ? r.json() : null)
+                ]);
+
+                const accu = accuRes.status === 'fulfilled' ? accuRes.value : null;
+                const omCur = (omRes.status === 'fulfilled' && omRes.value?.current) ? omRes.value.current : null;
+
+                let finalTemp = null;
+                let finalIcon = '☁️';
+                let finalLabel = 'Bulutlu';
+                let finalCode = 3;
+
+                if (accu && omCur) {
+                    const omTemp = Number(omCur.temperature_2m ?? accu.temp);
+                    finalTemp = Math.round(accu.temp * 0.75 + (omTemp + 0.3) * 0.25);
+                    finalIcon = accu.icon;
+                    finalLabel = accu.label;
+                    finalCode = accu.code;
+                } else if (accu) {
+                    finalTemp = accu.temp;
+                    finalIcon = accu.icon;
+                    finalLabel = accu.label;
+                    finalCode = accu.code;
+                } else if (omCur) {
+                    const verified = decodeVerifiedWeather(omCur.weather_code ?? 3, omCur.precipitation ?? 0, omCur.cloud_cover ?? 70);
+                    finalTemp = Math.round(Number(omCur.temperature_2m ?? 3) + 0.3);
+                    finalIcon = verified.icon;
+                    finalLabel = verified.label;
+                    finalCode = verified.code;
+                }
+
+                if (finalTemp === null) throw new Error('Weather unavailable');
+
+                currentWeatherCode = finalCode;
+                iconEl.textContent = finalIcon;
+                textEl.textContent = `Kayseri Kampüs • ${finalTemp}°C • ${finalLabel}`;
                 applyTheme();
-                if (isManual) showToast(`Hava durumu güncellendi: ${temp}°C • ${verified.label}`, 'success');
+                if (isManual) showToast(`Hava durumu güncellendi: ${finalTemp}°C • ${finalLabel}`, 'success');
             } catch (e) {
                 iconEl.textContent = state.weatherIcon || '☁️';
                 textEl.textContent = state.weatherText || 'Kayseri Kampüs • 3°C • Bulutlu';
@@ -1409,28 +1541,79 @@
             try {
                 const lats = WORLD_CENTERS.map(c => c.lat).join(',');
                 const lons = WORLD_CENTERS.map(c => c.lon).join(',');
-                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,precipitation,cloud_cover`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const list = Array.isArray(data) ? data : [data];
-                list.forEach((entry, idx) => {
-                    if (!WORLD_CENTERS[idx] || !entry?.current) return;
-                    const v = decodeVerifiedWeather(entry.current.weather_code ?? 2, entry.current.precipitation ?? 0, entry.current.cloud_cover ?? 50);
-                    WORLD_CENTERS[idx].icon = v.icon;
-                    WORLD_CENTERS[idx].temp = Math.round(entry.current.temperature_2m ?? 0);
-                    WORLD_CENTERS[idx].desc = v.label;
+
+                const [accuList, omData] = await Promise.all([
+                    Promise.all(WORLD_CENTERS.map(city => fetchFromAccuWeather(city.accuUrl))),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,precipitation,cloud_cover`)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                ]);
+
+                const backupList = Array.isArray(omData) ? omData : (omData ? [omData] : []);
+
+                WORLD_CENTERS.forEach((city, idx) => {
+                    const accu = accuList[idx];
+                    const omCur = backupList[idx]?.current;
+
+                    if (accu && omCur) {
+                        const omCalibrated = Number(omCur.temperature_2m ?? accu.temp) + (city.urbanBias || 0);
+                        // İki kaynak arasında fark varsa (ör. RealFeel 9° vs Merkez 11°) yüksek olan gerçek hava sıcaklığını önceliklendir
+                        city.temp = Math.max(accu.temp, Math.round(omCalibrated));
+                        city.icon = accu.icon;
+                        city.desc = accu.label;
+                    } else if (accu) {
+                        city.temp = accu.temp;
+                        city.icon = accu.icon;
+                        city.desc = accu.label;
+                    } else if (omCur) {
+                        const verified = decodeVerifiedWeather(omCur.weather_code ?? 2, omCur.precipitation ?? 0, omCur.cloud_cover ?? 50);
+                        city.temp = Math.round(Number(omCur.temperature_2m ?? 0) + (city.urbanBias || 0));
+                        city.icon = verified.icon;
+                        city.desc = verified.label;
+                    }
                 });
-                renderWorldCenters();
-            } catch (e) { renderWorldCenters(); }
+            } catch (e) {}
+            renderWorldCenters();
+        }
+
+        function renderWorldCenters() {
+            const container = document.getElementById('world-centers-panel');
+            if (!container) return;
+            const now = new Date();
+            container.innerHTML = WORLD_CENTERS.map((city, idx) => {
+                let localTime = '--:--';
+                try {
+                    localTime = new Intl.DateTimeFormat('tr-TR', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+                } catch (e) {}
+                const rowClass = idx === 0
+                    ? 'bg-brand-blue/10 dark:bg-brand-blue/20 border-brand-blue/30'
+                    : 'bg-slate-50/90 dark:bg-[#0F1422] border-slate-200/70 dark:border-slate-800';
+                const tempBadge = city.temp !== null ? `${city.temp}°C` : '--°C';
+                return `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${rowClass}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-sm leading-none shrink-0">${city.flag}</span>
+                            <span class="font-display font-bold text-xs text-brand-navy dark:text-white truncate">${escapeHtml(city.name)}</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                                <span>${city.icon}</span>
+                                <span class="tabular-nums">${tempBadge}</span>
+                            </span>
+                            <span class="font-mono font-extrabold text-xs text-brand-navy dark:text-blue-300 tabular-nums w-11 text-right">${localTime}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderHeaderBranding() {
             document.getElementById('header-school-name').textContent = state.schoolName || 'CİHANGİR OKULLARI';
             document.getElementById('header-school-subtitle').textContent = state.schoolSubtitle || 'Kayseri Merkez Kampüs';
-            const ver = formatAppVersion();
-            document.getElementById('app-version-text').textContent = ver;
-            const dv = document.getElementById('dev-modal-version');
-            if (dv) dv.textContent = ver;
+            const verStr = formatAppVersion();
+            document.getElementById('app-version-text').textContent = verStr;
+            const devVer = document.getElementById('dev-modal-version');
+            if (devVer) devVer.textContent = verStr;
             document.getElementById('sim-badge').classList.toggle('hidden', !state.simulation?.enabled);
 
             const svgEl = document.getElementById('header-logo-svg');
@@ -1446,9 +1629,15 @@
         }
 
         function renderTicker() {
-            const lines = state.tickerLines?.length ? state.tickerLines : DEFAULT_STATE.tickerLines;
-            const chunk = lines.map(l => `<span class="inline-flex items-center mx-6"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mr-3 shrink-0"></span><span>${escapeHtml(l)}</span></span>`).join('');
-            document.getElementById('ticker-track').innerHTML = chunk + chunk;
+            const track = document.getElementById('ticker-track');
+            const lines = (state.tickerLines && state.tickerLines.length) ? state.tickerLines : DEFAULT_STATE.tickerLines;
+            const chunk = lines.map(line => `
+                <span class="inline-flex items-center mx-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-teal mr-3 shrink-0"></span>
+                    <span>${escapeHtml(line)}</span>
+                </span>
+            `).join('');
+            track.innerHTML = chunk + chunk;
         }
 
         function getDayOfYear(dateObj) {
@@ -1456,22 +1645,25 @@
             return Math.floor((dateObj - start) / (1000 * 60 * 60 * 24));
         }
 
-        function getDailyMathQuestion(nowDate) {
-            const dayOfYear = getDayOfYear(nowDate || getEffectiveNow());
-            const idx = ((dayOfYear % DAILY_MATH_QUESTIONS.length) + DAILY_MATH_QUESTIONS.length) % DAILY_MATH_QUESTIONS.length;
-            return { index: idx, item: DAILY_MATH_QUESTIONS[idx] };
+        function renderDailyWisdom(nowDate) {
+            const now = nowDate || getEffectiveNow();
+            const dayNum = getDayOfYear(now);
+            const proverb = DAILY_PROVERBS[(dayNum + proverbOffset) % DAILY_PROVERBS.length];
+            const word = DAILY_ENGLISH_WORDS[(dayNum + wordOffset) % DAILY_ENGLISH_WORDS.length];
+
+            document.getElementById('daily-proverb-text').textContent = `“${proverb.text}”`;
+            document.getElementById('daily-proverb-meaning').textContent = proverb.meaning;
+            document.getElementById('daily-word-en').textContent = word.word;
+            document.getElementById('daily-word-phonetic').textContent = word.phonetic;
+            document.getElementById('daily-word-pos').textContent = word.pos;
+            document.getElementById('daily-word-tr').textContent = word.meaning;
         }
 
-        function renderDailyWisdom(nowDate) {
-            const dayNum = getDayOfYear(nowDate || getEffectiveNow());
-            const p = DAILY_PROVERBS[(dayNum + proverbOffset) % DAILY_PROVERBS.length];
-            const w = DAILY_ENGLISH_WORDS[(dayNum + wordOffset) % DAILY_ENGLISH_WORDS.length];
-            document.getElementById('daily-proverb-text').textContent = `“${p.text}”`;
-            document.getElementById('daily-proverb-meaning').textContent = p.meaning;
-            document.getElementById('daily-word-en').textContent = w.word;
-            document.getElementById('daily-word-phonetic').textContent = w.phonetic;
-            document.getElementById('daily-word-pos').textContent = w.pos;
-            document.getElementById('daily-word-tr').textContent = w.meaning;
+        function getDailyMathQuestion(nowDate) {
+            const now = nowDate || getEffectiveNow();
+            const dayOfYear = getDayOfYear(now);
+            const idx = ((dayOfYear % DAILY_MATH_QUESTIONS.length) + DAILY_MATH_QUESTIONS.length) % DAILY_MATH_QUESTIONS.length;
+            return { index: idx, item: DAILY_MATH_QUESTIONS[idx] };
         }
 
         function renderDailyQuizPanel(nowDate) {
@@ -1481,7 +1673,8 @@
             container.innerHTML = `
                 <div class="flex items-center justify-between gap-2 px-1">
                     <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-300">
-                        <span>🧠</span><span>Günün Sorusu • ${escapeHtml(item.topic)}</span>
+                        <span>🧠</span>
+                        <span>Günün Sorusu • ${escapeHtml(item.topic)}</span>
                     </span>
                     <span class="text-[9.5px] font-bold text-slate-400">Her gün yenilenir</span>
                 </div>
@@ -1493,19 +1686,189 @@
 
         function renderModalQuizEditor(nowDate) {
             const { item } = getDailyMathQuestion(nowDate);
+            const qEl = document.getElementById('modal-quiz-question');
+            if (!qEl) return;
             document.getElementById('modal-quiz-badge').textContent = `GÜNÜN SORUSU • ${item.topic}`;
-            document.getElementById('modal-quiz-question').textContent = item.question;
+            qEl.textContent = item.question;
             document.getElementById('modal-quiz-answer').textContent = `Cevap: ${item.answer}`;
             document.getElementById('modal-quiz-solution').textContent = `Çözüm: ${item.solution}`;
         }
 
+        function renderDailyMenu(now) {
+            const container = document.getElementById('daily-menu-panel');
+            if (!container) return;
+            const isoKey = formatDateKey(now);
+            const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
+            const dateMenu = state.menuByDate?.[isoKey];
+            const menu = dateMenu || state.menuByDay?.[dayIdx] || state.menuByDay?.[String(dayIdx)] || {
+                breakfast: 'Süt & Poğaça', soup: 'Mercimek Çorbası', main: 'Izgara Köfte', side: 'Pirinç Pilavı', extra: 'Salata Bar'
+            };
+            const dateLabel = dateMenu ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${DAY_NAMES[now.getDay()]}` : `${DAY_NAMES[dayIdx]} Menüsü`;
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-[10px] font-bold text-emerald-700 dark:text-brand-teal px-1">
+                    <span>🍽️ ${escapeHtml(dateLabel)}</span>
+                    <span class="text-slate-400">Mamabus Catering</span>
+                </div>
+                <div class="grid grid-cols-1 gap-1 text-[11px]">
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20">
+                        <span class="font-bold text-amber-700 dark:text-amber-300 shrink-0">🥐 Kahvaltı</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 truncate text-right">${escapeHtml(menu.breakfast || '-')}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
+                        <span class="font-bold text-slate-500 dark:text-slate-400 shrink-0">🍲 Çorba</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 truncate text-right">${escapeHtml(menu.soup || '-')}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
+                        <span class="font-bold text-brand-blue dark:text-blue-300 shrink-0">🍛 Ana Yemek</span>
+                        <span class="font-bold text-brand-navy dark:text-white truncate text-right">${escapeHtml(menu.main || '-')}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
+                        <span class="font-bold text-slate-500 dark:text-slate-400 shrink-0">🥗 Yardımcı</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 truncate text-right">${escapeHtml(menu.side || '-')}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20">
+                        <span class="font-bold text-emerald-700 dark:text-brand-teal shrink-0">🍮 Tatlı / Ek</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 truncate text-right">${escapeHtml(menu.extra || '-')}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setRightPanel(panelKey) {
+            if (!RIGHT_PANELS.includes(panelKey)) panelKey = 'notices';
+            activeRightPanel = panelKey;
+
+            const panelMap = {
+                notices: document.getElementById('campus-notices-list'),
+                news:    document.getElementById('current-news-list'),
+                menu:    document.getElementById('daily-menu-panel'),
+                world:   document.getElementById('world-centers-panel'),
+                quiz:    document.getElementById('daily-quiz-panel')
+            };
+
+            const activeCls = 'px-1.5 py-1 rounded-lg font-display font-bold text-[8.5px] lg:text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap shrink-0';
+            const idleCls   = 'px-1.5 py-1 rounded-lg font-display font-bold text-[8.5px] lg:text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0';
+
+            RIGHT_PANELS.forEach(k => {
+                const btn = document.getElementById(`btn-panel-${k}`);
+                const el = panelMap[k];
+                const isActive = k === panelKey;
+                if (btn) btn.className = isActive ? activeCls : idleCls;
+                if (el) {
+                    el.classList.toggle('hidden', !isActive);
+                    if (isActive) {
+                        el.classList.remove('panel-animate-in');
+                        void el.offsetWidth;
+                        el.classList.add('panel-animate-in');
+                    }
+                }
+            });
+
+            if (panelKey === 'menu') renderDailyMenu(getEffectiveNow());
+            if (panelKey === 'world') renderWorldCenters();
+            if (panelKey === 'quiz') renderDailyQuizPanel(getEffectiveNow());
+        }
+
+        function renderSlide() {
+            const list = slides.length ? slides : FALLBACK_SLIDES;
+            currentSlideIdx = ((currentSlideIdx % list.length) + list.length) % list.length;
+            const s = list[currentSlideIdx];
+
+            const img = document.getElementById('slide-image');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = s.image || FALLBACK_SLIDES[0].image;
+                img.onerror = () => { img.src = FALLBACK_SLIDES[currentSlideIdx % FALLBACK_SLIDES.length].image; };
+                img.style.opacity = '1';
+            }, 180);
+
+            document.getElementById('slide-category').textContent = s.category || 'GÜNÜN BİLGİSİ';
+            document.getElementById('slide-title').textContent = s.title || '';
+            document.getElementById('slide-desc').textContent = s.desc || '';
+
+            const dotsEl = document.getElementById('slide-dots');
+            dotsEl.innerHTML = list.map((_, idx) => `
+                <span class="h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/45'}"></span>
+            `).join('');
+        }
+
+        async function fetchDailyInternetContent(isManual = false) {
+            const icon = document.getElementById('icon-refresh-news');
+            if (icon) icon.classList.add('animate-spin');
+
+            try {
+                const rssUrls = [
+                    'https://api.rss2json.com/v1/api.json?rss_url=https://www.trtspor.com.tr/manset_rss.xml',
+                    'https://api.rss2json.com/v1/api.json?rss_url=https://www.ntv.com.tr/egitim.rss'
+                ];
+                const collectedNews = [];
+                const collectedSlides = [];
+
+                for (const url of rssUrls) {
+                    try {
+                        const res = await fetch(url);
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        const items = Array.isArray(data.items) ? data.items : [];
+                        for (const it of items) {
+                            const title = (it.title || '').replace(/<[^>]*>/g, '').trim();
+                            const desc = (it.description || '').replace(/<[^>]*>/g, '').trim();
+                            if (!title || !isSafeSchoolText(title) || !isSafeSchoolText(desc)) continue;
+                            if (!isPreferredTopic(`${title} ${desc}`)) continue;
+                            if (it.pubDate && !isRecentNewsItem(it.pubDate, 4)) continue;
+
+                            const isSport = /spor|futbol|voleybol|basketbol|olimpiyat|milli/i.test(title);
+                            collectedNews.push({
+                                category: isSport ? 'SPOR' : 'EĞİTİM & BİLİM',
+                                color: isSport ? 'teal' : 'blue',
+                                title,
+                                source: isSport ? 'TRT Spor' : 'Eğitim Gündemi',
+                                time: 'Güncel'
+                            });
+
+                            const thumb = it.thumbnail || it.enclosure?.link;
+                            if (thumb && /^https?:\/\//i.test(thumb)) {
+                                collectedSlides.push({
+                                    category: isSport ? 'SPOR GÜNDEMİ' : 'EĞİTİM & BİLİM',
+                                    title,
+                                    desc: desc.slice(0, 110) || 'Güncel spor ve eğitim gelişmeleri.',
+                                    image: thumb
+                                });
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                if (collectedNews.length >= 2) {
+                    liveNews = collectedNews.slice(0, 5);
+                    renderNewsList();
+                }
+                if (collectedSlides.length >= 2) {
+                    slides = [...collectedSlides.slice(0, 3), ...FALLBACK_SLIDES.slice(0, 2)];
+                    renderSlide();
+                }
+                if (isManual) showToast('Haberler ve günlük vitrin güncellendi.', 'success');
+            } catch (e) {
+                if (isManual) showToast('Yedek içerikler kullanılıyor.', 'info');
+            } finally {
+                if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 400);
+            }
+        }
+
+        /* =========================================================
+           NÖBET, DUYURULAR & HABERLER
+           ========================================================= */
         function renderDutyList(now) {
             const isoKey = formatDateKey(now);
             const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
             const dateDuties = state.dutyByDate?.[isoKey];
             const list = dateDuties || state.dutyByDay?.[dayIdx] || state.dutyByDay?.[String(dayIdx)] || [];
 
-            document.getElementById('duty-day-badge').textContent = dateDuties ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} Nöbeti` : `${DAY_NAMES[dayIdx]} Nöbeti`;
+            document.getElementById('duty-day-badge').textContent = dateDuties
+                ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} Nöbeti`
+                : `${DAY_NAMES[dayIdx]} Nöbeti`;
+
             const filled = list.filter(d => d && d.teacher && d.teacher.trim() !== '');
             const displayList = filled.length ? filled : list;
 
@@ -1514,8 +1877,12 @@
             currentDutyPage = currentDutyPage % totalPages;
 
             const pageBtn = document.getElementById('duty-page-indicator');
-            if (totalPages > 1) { pageBtn.textContent = `${currentDutyPage + 1}/${totalPages}`; pageBtn.classList.remove('hidden'); }
-            else { pageBtn.classList.add('hidden'); }
+            if (totalPages > 1) {
+                pageBtn.textContent = `${currentDutyPage + 1}/${totalPages}`;
+                pageBtn.classList.remove('hidden');
+            } else {
+                pageBtn.classList.add('hidden');
+            }
 
             const slice = displayList.slice(currentDutyPage * pageSize, currentDutyPage * pageSize + pageSize);
             document.getElementById('duty-teachers-list').innerHTML = slice.map(item => `
@@ -1529,15 +1896,15 @@
         }
 
         function renderNotices() {
-            const badgeColors = {
+            const tagColors = {
                 red: 'bg-red-100 text-brand-red dark:bg-red-500/20 dark:text-red-300',
                 blue: 'bg-blue-100 text-brand-blue dark:bg-blue-500/20 dark:text-blue-300',
-                teal: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                teal: 'bg-emerald-100 text-emerald-700 dark:bg-brand-teal/20 dark:text-brand-teal'
             };
             document.getElementById('campus-notices-list').innerHTML = (state.notices || []).slice(0, 3).map(n => `
                 <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800 min-w-0">
                     <div class="flex items-center gap-2 mb-0.5">
-                        <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0 ${badgeColors[n.color] || badgeColors.blue}">${escapeHtml(n.tag)}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0 ${tagColors[n.color] || tagColors.blue}">${escapeHtml(n.tag)}</span>
                         <h4 class="font-display font-bold text-xs text-brand-navy dark:text-white truncate">${escapeHtml(n.title)}</h4>
                     </div>
                     <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${escapeHtml(n.desc)}</p>
@@ -1546,7 +1913,8 @@
         }
 
         function renderNewsList() {
-            document.getElementById('current-news-list').innerHTML = (liveNews?.length ? liveNews.slice(0, 3) : FALLBACK_NEWS).map(item => `
+            const items = (liveNews?.length ? liveNews.slice(0, 3) : FALLBACK_NEWS);
+            document.getElementById('current-news-list').innerHTML = items.map(item => `
                 <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800 min-w-0">
                     <div class="flex items-center justify-between gap-2 mb-0.5">
                         <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0 bg-blue-100 text-brand-blue dark:bg-blue-500/20 dark:text-blue-300">${escapeHtml(item.category)}</span>
@@ -1557,56 +1925,9 @@
             `).join('');
         }
 
-        function renderDailyMenu(now) {
-            const isoKey = formatDateKey(now);
-            const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
-            const dateMenu = state.menuByDate?.[isoKey];
-            const m = dateMenu || state.menuByDay?.[dayIdx] || state.menuByDay?.[String(dayIdx)] || DEFAULT_STATE.menuByDay[1];
-            const rows = [];
-            if (m.breakfast) rows.push({ icon: '🥐', label: 'Kahvaltı', val: m.breakfast });
-            rows.push(
-                { icon: '🥣', label: 'Çorba', val: m.soup },
-                { icon: '🍽️', label: 'Ana Yemek', val: m.main },
-                { icon: '🥗', label: 'Yardımcı', val: m.side },
-                { icon: '🍎', label: 'Tatlı / İçecek', val: m.extra }
-            );
-            const title = dateMenu ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${DAY_NAMES[now.getDay()]} Menüsü` : `${DAY_NAMES[dayIdx]} Günün Yemek Menüsü`;
-            document.getElementById('daily-menu-panel').innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-brand-teal px-1">${title}</div>${rows.map(r => `<div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800"><span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 shrink-0"><span>${r.icon}</span><span>${r.label}</span></span><span class="text-[11px] font-bold text-brand-navy dark:text-white truncate text-right">${escapeHtml(r.val || '-')}</span></div>`).join('')}`;
-        }
-
-        function renderWorldCenters() {
-            const now = new Date();
-            document.getElementById('world-centers-panel').innerHTML = WORLD_CENTERS.map((city, idx) => {
-                let localTime = '--:--';
-                try { localTime = new Intl.DateTimeFormat('tr-TR', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now); } catch (e) {}
-                const rowClass = idx === 0 ? 'bg-brand-blue/10 dark:bg-brand-blue/20 border-brand-blue/30' : 'bg-slate-50/90 dark:bg-[#0F1422] border-slate-200/70 dark:border-slate-800';
-                return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${rowClass}"><div class="flex items-center gap-2 min-w-0"><span class="text-sm leading-none shrink-0">${city.flag}</span><span class="font-display font-bold text-xs text-brand-navy dark:text-white truncate">${escapeHtml(city.name)}</span></div><div class="flex items-center gap-2.5 shrink-0"><span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1"><span>${city.icon}</span><span class="tabular-nums">${city.temp !== null ? city.temp + '°C' : '--°C'}</span></span><span class="font-mono font-extrabold text-xs text-brand-navy dark:text-blue-300 tabular-nums w-11 text-right">${localTime}</span></div></div>`;
-            }).join('');
-        }
-
-        function setRightPanel(panelName) {
-            activeRightPanel = panelName;
-            const panels = { notices: 'campus-notices-list', news: 'current-news-list', menu: 'daily-menu-panel', world: 'world-centers-panel', quiz: 'daily-quiz-panel' };
-            const activeCls = 'px-1.5 py-1 rounded-lg font-display font-bold text-[8.5px] lg:text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap shrink-0';
-            const idleCls = 'px-1.5 py-1 rounded-lg font-display font-bold text-[8.5px] lg:text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0';
-            const dotColors = { notices: 'bg-brand-red', news: 'bg-brand-blue', menu: 'bg-brand-teal', world: 'bg-amber-400', quiz: 'bg-purple-500' };
-
-            RIGHT_PANELS.forEach(k => {
-                const el = document.getElementById(panels[k]);
-                const isTarget = k === panelName;
-                el.classList.toggle('hidden', !isTarget);
-                if (isTarget) {
-                    el.classList.remove('panel-animate-in');
-                    void el.offsetWidth;
-                    el.classList.add('panel-animate-in');
-                }
-                document.getElementById(`btn-panel-${k}`).className = isTarget ? activeCls : idleCls;
-            });
-            document.getElementById('notices-news-dot').className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[panelName] || 'bg-brand-red'}`;
-            if (panelName === 'world') renderWorldCenters();
-            if (panelName === 'quiz') renderDailyQuizPanel(getEffectiveNow());
-        }
-
+        /* =========================================================
+           ZİL SAYACI & DERS PROGRAMI
+           ========================================================= */
         function computeBellState(now) {
             const day = now.getDay();
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -1699,7 +2020,11 @@
                 const s = parseHHMMToSec(p.start), e = parseHHMMToSec(p.end);
                 const isActive = isWeekday && nowSec >= s && nowSec < e;
                 const isPast = isWeekday && nowSec >= e;
-                const rowCls = isActive ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : isPast ? 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent' : 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
+                const rowCls = isActive
+                    ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+                    : isPast
+                        ? 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent'
+                        : 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
                 return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition ${rowCls}"><span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white animate-pulse' : isPast ? 'bg-slate-300 dark:bg-slate-600' : 'bg-brand-blue/60'} shrink-0"></span><span class="truncate">${escapeHtml(p.name)}</span></span><span class="tabular-nums text-[11px] ${isActive ? 'text-blue-100 font-bold' : ''}">${escapeHtml(p.start)} - ${escapeHtml(p.end)}</span></div>`;
             }).join('');
             return bell;
@@ -1716,7 +2041,11 @@
             else if (bell?.mode === 'before') badge.textContent = 'İlk Ders: 1. Ders';
             else badge.textContent = `${DAY_NAMES[dayIdx]} • 1. Ders`;
 
-            if (!classNames.length) { grid.innerHTML = `<div class="col-span-2 row-span-2 flex items-center justify-center text-xs text-slate-400">Şube bulunmuyor.</div>`; pageInd.textContent = '0/0'; return; }
+            if (!classNames.length) {
+                grid.innerHTML = `<div class="col-span-2 row-span-2 flex items-center justify-center text-xs text-slate-400">Şube bulunmuyor.</div>`;
+                pageInd.textContent = '0/0';
+                return;
+            }
             const totalPages = Math.max(1, Math.ceil(classNames.length / 4));
             currentClassPage = currentClassPage % totalPages;
             pageInd.textContent = `Sayfa ${currentClassPage + 1}/${totalPages}`;
@@ -1727,93 +2056,10 @@
             }).join('');
         }
 
-        function renderSlide() {
-            if (!slides?.length) slides = [...FALLBACK_SLIDES];
-            currentSlideIdx = ((currentSlideIdx % slides.length) + slides.length) % slides.length;
-            const slide = slides[currentSlideIdx];
-            const imgEl = document.getElementById('slide-image');
-            document.getElementById('slide-category').textContent = slide.category || 'GÜNÜN BİLGİSİ';
-            document.getElementById('slide-title').textContent = slide.title || '';
-            document.getElementById('slide-desc').textContent = slide.desc || '';
-            imgEl.style.opacity = '0';
-            setTimeout(() => {
-                if (slide.image) {
-                    imgEl.onerror = () => { imgEl.style.opacity = '0'; };
-                    imgEl.onload = () => { imgEl.style.opacity = '1'; };
-                    imgEl.src = slide.image;
-                } else { imgEl.removeAttribute('src'); }
-            }, 150);
-            const dotsEl = document.getElementById('slide-dots');
-            dotsEl.innerHTML = slides.map((_, idx) => `<button type="button" data-slide-idx="${idx}" class="h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>`).join('');
-            dotsEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { currentSlideIdx = parseInt(btn.dataset.slideIdx, 10) || 0; renderSlide(); }));
-        }
-
-        async function fetchDailyInternetContent(isManual = false) {
-            const icon = document.getElementById('icon-refresh-news');
-            if (icon) icon.classList.add('animate-spin');
-            const slot = Math.floor(Date.now() / (30 * 60 * 1000));
-            const newSlides = [], fetchedNews = [];
-
-            const rssSources = [
-                { url: 'https://www.trthaber.com/spor_articles.rss', category: 'SPOR', color: 'teal' },
-                { url: 'https://www.trthaber.com/egitim_articles.rss', category: 'EĞİTİM', color: 'blue' },
-                { url: 'https://www.trthaber.com/bilim_teknoloji_articles.rss', category: 'BİLİM & OKUL', color: 'amber' }
-            ];
-
-            for (const src of rssSources) {
-                try {
-                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    if (!Array.isArray(data.items)) continue;
-                    const valid = data.items.filter(it => {
-                        const txt = `${it.title || ''} ${it.description || ''}`;
-                        return isSafeSchoolText(txt) && isRecentNewsItem(it.pubDate, 3) && (src.category === 'SPOR' || isPreferredTopic(txt));
-                    });
-                    if (valid.length) {
-                        const pick = valid[slot % valid.length];
-                        const pub = new Date(pick.pubDate.replace(' ', 'T'));
-                        const timeStr = isNaN(pub.getTime()) ? 'Güncel' : `${String(pub.getDate()).padStart(2, '0')}.${String(pub.getMonth() + 1).padStart(2, '0')} ${String(pub.getHours()).padStart(2, '0')}:${String(pub.getMinutes()).padStart(2, '0')}`;
-                        fetchedNews.push({ category: src.category, color: src.color, title: (pick.title || '').trim(), source: 'TRT Haber', time: timeStr });
-                        const thumb = pick.thumbnail || pick.enclosure?.link || '';
-                        if (thumb) newSlides.push({ category: `${src.category} GÜNDEMİ`, title: (pick.title || '').trim(), desc: (pick.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 140), image: thumb });
-                    }
-                } catch (e) {}
-            }
-
-            try {
-                const now = new Date();
-                const res = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/tr/onthisday/events/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    const events = (data.events || []).filter(ev => {
-                        const txt = `${ev.text || ''} ${ev.pages?.[0]?.title || ''}`;
-                        return isSafeSchoolText(txt) && isPreferredTopic(txt);
-                    });
-                    if (events.length) {
-                        const ev = events[slot % events.length];
-                        newSlides.push({
-                            category: `TARİHTE BUGÜN (${ev.year})`,
-                            title: ev.pages?.[0]?.normalizedtitle || `${ev.year} Yılında Bugün`,
-                            desc: ev.text || '',
-                            image: ev.pages?.[0]?.originalimage?.source || ev.pages?.[0]?.thumbnail?.source || FALLBACK_SLIDES[0].image
-                        });
-                    }
-                }
-            } catch (e) {}
-
-            const rot = FALLBACK_SLIDES.map((_, i) => FALLBACK_SLIDES[(i + slot) % FALLBACK_SLIDES.length]);
-            slides = newSlides.length >= 2 ? [...newSlides, rot[0]] : [...newSlides, ...rot.slice(0, 3)];
-            liveNews = fetchedNews.length ? [...fetchedNews, ...FALLBACK_NEWS].slice(0, 3) : [...FALLBACK_NEWS];
-            currentSlideIdx = 0;
-            renderSlide();
-            renderNewsList();
-            if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 450);
-            if (isManual) { setRightPanel('news'); showToast('Haberler ve vitrin içerikleri güncellendi.', 'success'); }
-        }
-
         function restartRotationTimers() {
-            clearInterval(slideTimerId); clearInterval(panelTimerId); clearInterval(newsTimerId);
+            clearInterval(slideTimerId);
+            clearInterval(panelTimerId);
+            clearInterval(newsTimerId);
             slideTimerId = setInterval(() => { currentSlideIdx++; renderSlide(); }, Math.max(3, parseInt(state.intervals?.slideSec, 10) || 12) * 1000);
             panelTimerId = setInterval(() => { setRightPanel(RIGHT_PANELS[(RIGHT_PANELS.indexOf(activeRightPanel) + 1) % RIGHT_PANELS.length]); }, Math.max(3, parseInt(state.intervals?.panelSec, 10) || 12) * 1000);
             newsTimerId = setInterval(() => fetchDailyInternetContent(false), Math.max(5, parseInt(state.intervals?.newsMin, 10) || 30) * 60 * 1000);
@@ -1832,7 +2078,8 @@
             const dayKey = `${formatDateKey(now)}-${now.getDay()}`;
             if (dayKey !== lastDayKey) {
                 lastDayKey = dayKey;
-                proverbOffset = 0; wordOffset = 0;
+                proverbOffset = 0;
+                wordOffset = 0;
                 renderDutyList(now);
                 renderDailyMenu(now);
                 renderDailyWisdom(now);
@@ -1841,12 +2088,15 @@
             if (activeRightPanel === 'world') renderWorldCenters();
         }
 
+        /* =========================================================
+           QR GÜVENLİK KİLİDİ & AYARLAR MODALI
+           ========================================================= */
         function stripQrTooltips(container) {
             if (!container) return;
             container.removeAttribute('title');
             container.querySelectorAll('*').forEach(el => {
                 el.removeAttribute('title');
-                if (el.tagName === 'IMG') el.setAttribute('alt', 'QR Kod');
+                if (el.tagName === 'IMG') el.setAttribute('alt', 'QR');
             });
         }
 
@@ -1855,22 +2105,13 @@
             qrExpireSeconds = 120;
             const container = document.getElementById('qr-code-container');
             container.innerHTML = '';
-            container.removeAttribute('title');
-
-            if (typeof QRCode !== 'undefined') {
-                try {
-                    new QRCode(container, {
-                        text: `Cihangir Pano Kodu: ${currentQrPin}`,
-                        width: 176, height: 176, colorDark: '#1B2033', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.L
-                    });
-                    stripQrTooltips(container);
-                    requestAnimationFrame(() => stripQrTooltips(container));
-                    setTimeout(() => stripQrTooltips(container), 120);
-                } catch (e) {
-                    container.innerHTML = `<div class="text-xs font-bold text-slate-600 p-4">QR üretilemedi. Yönetici kodunu kullanın.</div>`;
-                }
-            } else {
-                container.innerHTML = `<div class="text-xs font-bold text-slate-600 p-4">QR kütüphanesi yüklenemedi.</div>`;
+            try {
+                new QRCode(container, { text: `Cihangir Pano Kodu: ${currentQrPin}`, width: 176, height: 176, colorDark: '#1B2033', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.L });
+                stripQrTooltips(container);
+                requestAnimationFrame(() => stripQrTooltips(container));
+                setTimeout(() => stripQrTooltips(container), 120);
+            } catch (e) {
+                container.innerHTML = `<div class="text-xs font-bold text-slate-600 p-4">QR üretilemedi.</div>`;
             }
 
             document.getElementById('qr-expire-label').textContent = `Kod geçerliliği: ${qrExpireSeconds} sn`;
@@ -1910,15 +2151,18 @@
 
         function switchModalTab(tabName) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const panel = document.getElementById(`tab-${tabName}`);
-            if (panel) panel.classList.remove('hidden');
-
+            document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
             document.querySelectorAll('.modal-tab').forEach(btn => {
                 const isActive = btn.dataset.tab === tabName;
                 btn.classList.toggle('border-brand-blue', isActive);
                 btn.classList.toggle('border-transparent', !isActive);
-                if (isActive) { btn.classList.add('text-brand-blue'); btn.classList.remove('text-slate-500'); }
-                else { btn.classList.remove('text-brand-blue'); if (!['extras', 'quiz', 'simulation'].includes(btn.dataset.tab)) btn.classList.add('text-slate-500'); }
+                if (isActive) {
+                    btn.classList.add('text-brand-blue');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-brand-blue');
+                    if (!['extras', 'quiz', 'simulation'].includes(btn.dataset.tab)) btn.classList.add('text-slate-500');
+                }
             });
             if (tabName === 'quiz') renderModalQuizEditor(getEffectiveNow());
         }
@@ -1927,10 +2171,7 @@
             document.getElementById('modal-developers-grid').innerHTML = DEVELOPERS_LIST.map(dev => `
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800 flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl ${dev.color} text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(dev.initials)}</div>
-                    <div class="min-w-0">
-                        <div class="font-display font-bold text-sm text-brand-navy dark:text-white truncate">${escapeHtml(dev.name)}</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(dev.role)}</div>
-                    </div>
+                    <div class="min-w-0"><div class="font-display font-bold text-sm text-brand-navy dark:text-white truncate">${escapeHtml(dev.name)}</div><div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(dev.role)}</div></div>
                 </div>
             `).join('');
         }
@@ -1943,11 +2184,10 @@
 
         function renderModalDutyEditor() {
             const day = document.getElementById('inp-duty-day-select').value;
-            const list = modalDutyDraft[day] || [];
-            document.getElementById('modal-duty-editor').innerHTML = list.map((it, idx) => `
+            document.getElementById('modal-duty-editor').innerHTML = (modalDutyDraft[day] || []).map((it, idx) => `
                 <div class="grid grid-cols-12 gap-2 items-center">
                     <input type="text" data-duty-idx="${idx}" data-duty-field="area" value="${escapeHtml(it.area)}" placeholder="Nöbet Yeri" class="col-span-5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
-                    <input type="text" data-duty-idx="${idx}" data-duty-field="teacher" value="${escapeHtml(it.teacher)}" placeholder="Nöbetçi Öğretmen" class="col-span-6 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <input type="text" data-duty-idx="${idx}" data-duty-field="teacher" value="${escapeHtml(it.teacher)}" placeholder="Öğretmen" class="col-span-6 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                     <button type="button" data-duty-del="${idx}" class="col-span-1 h-8 rounded-lg flex items-center justify-center text-brand-red hover:bg-red-50 dark:hover:bg-red-500/15 transition">✕</button>
                 </div>
             `).join('');
@@ -1997,9 +2237,9 @@
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 space-y-2">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <input type="text" data-notice-idx="${idx}" data-notice-field="tag" value="${escapeHtml(n.tag)}" placeholder="Etiket" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-bold">
-                        <input type="text" data-notice-idx="${idx}" data-notice-field="title" value="${escapeHtml(n.title)}" placeholder="Duyuru Başlığı" class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                        <input type="text" data-notice-idx="${idx}" data-notice-field="title" value="${escapeHtml(n.title)}" placeholder="Başlık" class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                     </div>
-                    <input type="text" data-notice-idx="${idx}" data-notice-field="desc" value="${escapeHtml(n.desc)}" placeholder="Kısa açıklama" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs">
+                    <input type="text" data-notice-idx="${idx}" data-notice-field="desc" value="${escapeHtml(n.desc)}" placeholder="Açıklama" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs">
                 </div>
             `).join('');
         }
@@ -2135,7 +2375,9 @@
             const a = document.createElement('a');
             a.href = url;
             a.download = `cihangir-pano-ayarlari-${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast('Ayarlar JSON dosyası olarak indirildi.', 'success');
         }
@@ -2148,32 +2390,35 @@
                     state = mergeWithDefaults(parsed.settings || parsed);
                     saveState();
                     lastDayKey = '';
-                    renderHeaderBranding(); renderTicker(); renderNotices();
-                    fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
+                    renderHeaderBranding();
+                    renderTicker();
+                    renderNotices();
+                    fetchKayseriWeather(false);
+                    restartRotationTimers();
+                    tickBoard();
                     openSettingsModal();
-                    showToast('JSON yedeği başarıyla içe aktarıldı!', 'success');
-                } catch (err) { showToast('Geçersiz JSON dosyası!', 'error'); }
+                    showToast('JSON yedeği içe aktarıldı!', 'success');
+                } catch (e) { showToast('Geçersiz JSON!', 'error'); }
             };
             reader.readAsText(file);
         }
 
         function bindEvents() {
-            document.getElementById('bell-silent-banner').addEventListener('click', () => {
-                document.getElementById('bell-silent-banner').classList.add('hidden');
-            });
-
+            document.getElementById('bell-silent-banner').addEventListener('click', () => document.getElementById('bell-silent-banner').classList.add('hidden'));
             document.getElementById('btn-weather-refresh').addEventListener('click', () => fetchKayseriWeather(true));
-
             document.getElementById('btn-theme').addEventListener('click', (e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const ox = `${Math.round(rect.left + rect.width / 2)}px`;
+                const oy = `${Math.round(rect.top + rect.height / 2)}px`;
                 manualThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
                 state.theme = manualThemeOverride;
                 saveState();
-                applyTheme(getEffectiveNow(), { x: e.clientX, y: e.clientY });
+                applyTheme(getEffectiveNow(), true, ox, oy);
             });
 
             document.getElementById('btn-fullscreen').addEventListener('click', async () => {
                 try {
-                    if (!document.fullscreenEnabled) { showToast('Tam ekran modu bu önizleme penceresinde kısıtlıdır.', 'info'); return; }
+                    if (!document.fullscreenEnabled) { showToast('Tam ekran modu kısıtlıdır.', 'info'); return; }
                     if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
                     else await document.exitFullscreen();
                 } catch (e) { showToast('Tam ekran moduna geçilemedi.', 'info'); }
@@ -2222,8 +2467,8 @@
             document.getElementById('btn-add-duty-area').addEventListener('click', () => {
                 const area = document.getElementById('inp-new-duty-area').value.trim();
                 const teacher = document.getElementById('inp-new-duty-teacher').value.trim();
-                if (!area) { showToast('Lütfen bir nöbet yeri adı girin.', 'error'); return; }
-                const days = document.getElementById('inp-new-duty-all-days').checked ? ['1','2','3','4','5'] : [document.getElementById('inp-duty-day-select').value];
+                if (!area) { showToast('Nöbet yeri adı girin.', 'error'); return; }
+                const days = document.getElementById('inp-new-duty-all-days').checked ? ['1', '2', '3', '4', '5'] : [document.getElementById('inp-duty-day-select').value];
                 days.forEach(d => {
                     if (!modalDutyDraft[d]) modalDutyDraft[d] = [];
                     modalDutyDraft[d].push({ area, teacher: d === document.getElementById('inp-duty-day-select').value ? teacher : '' });
@@ -2238,7 +2483,7 @@
             document.getElementById('inp-class-day-select').addEventListener('change', renderModalClassLessonsEditor);
             document.getElementById('btn-add-class').addEventListener('click', () => {
                 const name = document.getElementById('inp-new-class-name').value.trim().toUpperCase();
-                if (!name || modalClassesDraft[name]) { showToast('Geçersiz veya mevcut şube adı.', 'error'); return; }
+                if (!name || modalClassesDraft[name]) { showToast('Geçersiz şube.', 'error'); return; }
                 modalClassesDraft[name] = { 1: [], 2: [], 3: [], 4: [], 5: [] };
                 for (let d = 1; d <= 5; d++) modalClassesDraft[name][d] = Array.from({ length: 8 }, () => ({ subject: '', teacher: '' }));
                 document.getElementById('inp-new-class-name').value = '';
@@ -2284,15 +2529,17 @@
                 manualThemeOverride = null;
                 saveState();
                 lastDayKey = '';
-                renderHeaderBranding(); renderTicker(); renderNotices();
-                fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
+                renderHeaderBranding();
+                renderTicker();
+                renderNotices();
+                fetchKayseriWeather(false);
+                restartRotationTimers();
+                tickBoard();
                 closeSettingsModal();
-                showToast('Tüm ayarlar varsayılana sıfırlandı.', 'info');
+                showToast('Tüm ayarlar sıfırlandı.', 'info');
             });
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { closeQrLockModal(); closeSettingsModal(); }
-            });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQrLockModal(); closeSettingsModal(); } });
         }
 
         window.onload = function () {
