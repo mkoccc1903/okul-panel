@@ -136,12 +136,69 @@
             animation: notice-shrink 6s linear forwards;
         }
 
+        /* Karanlık / Aydınlık Tema Geçiş & Genel Mikro Animasyonlar */
+        body, header, footer, main section > div, button, input, select {
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s ease,
+                        box-shadow 0.45s ease,
+                        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #theme-wave-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0;
+            clip-path: circle(0% at var(--wave-x, 92%) var(--wave-y, 4%));
+            transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        #theme-wave-overlay.active {
+            opacity: 1;
+            clip-path: circle(155% at var(--wave-x, 92%) var(--wave-y, 4%));
+        }
+
+        @keyframes card-entrance {
+            0%   { opacity: 0; transform: translateY(10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .board-col > div {
+            animation: card-entrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .col-left > div:nth-child(1)   { animation-delay: 0.04s; }
+        .col-left > div:nth-child(2)   { animation-delay: 0.10s; }
+        .col-center > div:nth-child(1) { animation-delay: 0.08s; }
+        .col-center > div:nth-child(2) { animation-delay: 0.14s; }
+        .col-center > div:nth-child(3) { animation-delay: 0.20s; }
+        .col-right > div:nth-child(1)  { animation-delay: 0.12s; }
+        .col-right > div:nth-child(2)  { animation-delay: 0.18s; }
+
+        @keyframes panel-fade-up {
+            0%   { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-animate-in {
+            animation: panel-fade-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes theme-icon-spin {
+            0%   { transform: rotate(-135deg) scale(0.5); opacity: 0; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        .theme-icon-pop {
+            animation: theme-icon-spin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         html.dark body { color: #F8FAFC; }
         html.dark input, html.dark select, html.dark textarea { color: #F8FAFC; color-scheme: dark; }
         html.dark input::placeholder, html.dark textarea::placeholder { color: #94A3B8; }
     </style>
 </head>
-<body class="bg-[#F1F5F9] dark:bg-[#0D111D] text-slate-900 dark:text-white transition-colors duration-300">
+<body class="bg-[#F1F5F9] dark:bg-[#0D111D] text-slate-900 dark:text-white">
+
+    <!-- Karanlık / Aydınlık Tema Geçiş Dalga Efekti -->
+    <div id="theme-wave-overlay" aria-hidden="true"></div>
 
     <!-- Toast Bildirimi -->
     <div id="toast-box" class="fixed top-4 right-4 z-[70] hidden max-w-sm px-4 py-3 rounded-xl shadow-xl border text-xs font-bold transition-all"></div>
@@ -385,7 +442,7 @@
 
             <div id="app-version-badge" title="Pano Sürümü" class="h-full px-3 bg-[#121726] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5 shrink-0 z-10 select-none">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.025 stable</span>
+                <span id="app-version-text">v2.026 stable</span>
             </div>
         </footer>
     </div>
@@ -803,7 +860,7 @@
                             <div class="font-display font-extrabold text-sm">Cihangir Okulları Dijital Pano Sistemi</div>
                             <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Ortaokul Bilişim &amp; Yazılım Ekibi</div>
                         </div>
-                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.025 stable</span>
+                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.026 stable</span>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -822,8 +879,8 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 25;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2025';
+        const APP_VERSION_MINOR = 26;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2026';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         // Kampüs Tam Koordinatı: 38°45'08.4"N 35°29'08.0"E
@@ -1235,7 +1292,52 @@
             return start <= end ? (nowSec >= start && nowSec < end) : (nowSec >= start || nowSec < end);
         }
 
-        function applyTheme(nowDate) {
+        let lastAppliedDarkState = null;
+        let themeWaveTimeout = null;
+
+        function playThemeTransitionWave(toDark, originCoords) {
+            const overlay = document.getElementById('theme-wave-overlay');
+            const themeBtn = document.getElementById('btn-theme');
+            if (!overlay) return;
+
+            let x = '92%';
+            let y = '4%';
+            if (originCoords && typeof originCoords.x === 'number') {
+                x = `${originCoords.x}px`;
+                y = `${originCoords.y}px`;
+            } else if (themeBtn) {
+                const rect = themeBtn.getBoundingClientRect();
+                if (rect.width > 0) {
+                    x = `${Math.round(rect.left + rect.width / 2)}px`;
+                    y = `${Math.round(rect.top + rect.height / 2)}px`;
+                }
+            }
+
+            overlay.style.setProperty('--wave-x', x);
+            overlay.style.setProperty('--wave-y', y);
+            overlay.style.background = toDark
+                ? 'radial-gradient(circle at center, rgba(13,17,29,0.55) 0%, rgba(27,32,51,0.38) 55%, rgba(75,117,230,0.18) 100%)'
+                : 'radial-gradient(circle at center, rgba(241,245,249,0.65) 0%, rgba(255,255,255,0.4) 55%, rgba(0,181,142,0.15) 100%)';
+
+            overlay.classList.remove('active');
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+
+            if (themeBtn) {
+                themeBtn.querySelectorAll('svg').forEach(svg => {
+                    svg.classList.remove('theme-icon-pop');
+                    void svg.offsetWidth;
+                    svg.classList.add('theme-icon-pop');
+                });
+            }
+
+            clearTimeout(themeWaveTimeout);
+            themeWaveTimeout = setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 720);
+        }
+
+        function applyTheme(nowDate, originCoords = null) {
             let shouldBeDark = state.theme === 'dark';
             if (manualThemeOverride !== null) {
                 shouldBeDark = manualThemeOverride === 'dark';
@@ -1246,6 +1348,11 @@
                 const byWeather = state.autoDark.byWeather && (currentWeatherCode === 3 || currentWeatherCode >= 45);
                 shouldBeDark = Boolean(byTime || byWeather);
             }
+
+            if (lastAppliedDarkState !== null && lastAppliedDarkState !== shouldBeDark) {
+                playThemeTransitionWave(shouldBeDark, originCoords);
+            }
+            lastAppliedDarkState = shouldBeDark;
             document.documentElement.classList.toggle('dark', shouldBeDark);
         }
 
@@ -1485,8 +1592,15 @@
             const dotColors = { notices: 'bg-brand-red', news: 'bg-brand-blue', menu: 'bg-brand-teal', world: 'bg-amber-400', quiz: 'bg-purple-500' };
 
             RIGHT_PANELS.forEach(k => {
-                document.getElementById(panels[k]).classList.toggle('hidden', k !== panelName);
-                document.getElementById(`btn-panel-${k}`).className = k === panelName ? activeCls : idleCls;
+                const el = document.getElementById(panels[k]);
+                const isTarget = k === panelName;
+                el.classList.toggle('hidden', !isTarget);
+                if (isTarget) {
+                    el.classList.remove('panel-animate-in');
+                    void el.offsetWidth;
+                    el.classList.add('panel-animate-in');
+                }
+                document.getElementById(`btn-panel-${k}`).className = isTarget ? activeCls : idleCls;
             });
             document.getElementById('notices-news-dot').className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[panelName] || 'bg-brand-red'}`;
             if (panelName === 'world') renderWorldCenters();
@@ -2050,11 +2164,11 @@
 
             document.getElementById('btn-weather-refresh').addEventListener('click', () => fetchKayseriWeather(true));
 
-            document.getElementById('btn-theme').addEventListener('click', () => {
+            document.getElementById('btn-theme').addEventListener('click', (e) => {
                 manualThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
                 state.theme = manualThemeOverride;
                 saveState();
-                applyTheme();
+                applyTheme(getEffectiveNow(), { x: e.clientX, y: e.clientY });
             });
 
             document.getElementById('btn-fullscreen').addEventListener('click', async () => {
