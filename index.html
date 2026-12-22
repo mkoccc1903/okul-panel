@@ -406,7 +406,7 @@
                         </div>
                         <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">22 Aralık Nöbeti</span>
                     </div>
-                    <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
+                    <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
                 </div>
 
                 <div class="card-notices rounded-2xl bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-800 shadow-sm p-3.5 flex flex-col overflow-hidden">
@@ -428,7 +428,7 @@
 
                     <div id="campus-notices-list" class="flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-y-auto thin-scroll"></div>
                     <div id="current-news-list" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-y-auto thin-scroll"></div>
-                    <div id="daily-menu-panel" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-y-auto thin-scroll"></div>
+                    <div id="daily-menu-panel" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden"></div>
                     <div id="world-centers-panel" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll"></div>
                     <div id="daily-quiz-panel" class="hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll"></div>
                 </div>
@@ -1606,11 +1606,11 @@
 
             const svgEl = document.getElementById('header-logo-svg');
             const imgEl = document.getElementById('header-logo-img');
-            if (state.customLogo) {
+            if (state.customLogo && imgEl && svgEl) {
                 imgEl.src = state.customLogo;
                 imgEl.classList.remove('hidden');
                 svgEl.classList.add('hidden');
-            } else {
+            } else if (imgEl && svgEl) {
                 imgEl.classList.add('hidden');
                 svgEl.classList.remove('hidden');
             }
@@ -1680,17 +1680,11 @@
             const filled = list.filter(d => d && d.teacher && d.teacher.trim() !== '');
             const displayList = filled.length ? filled : list;
 
-            const pageSize = 6;
-            const totalPages = Math.max(1, Math.ceil(displayList.length / pageSize));
-            currentDutyPage = currentDutyPage % totalPages;
-
             const pageBtn = document.getElementById('duty-page-indicator');
-            if (totalPages > 1) { pageBtn.textContent = `${currentDutyPage + 1}/${totalPages}`; pageBtn.classList.remove('hidden'); }
-            else { pageBtn.classList.add('hidden'); }
+            if (pageBtn) pageBtn.classList.add('hidden');
 
-            const slice = displayList.slice(currentDutyPage * pageSize, currentDutyPage * pageSize + pageSize);
-            document.getElementById('duty-teachers-list').innerHTML = slice.map(item => `
-                <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
+            document.getElementById('duty-teachers-list').innerHTML = displayList.map(item => `
+                <div class="flex-1 min-h-0 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue dark:text-blue-300 shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>${escapeHtml(item.area)}
                     </span>
@@ -1775,28 +1769,28 @@
                 </div>
 
                 <!-- Öne Çıkan Ana Yemek Kartı -->
-                <div class="relative rounded-xl overflow-hidden bg-gradient-to-r from-[#1B2033] via-[#233258] to-[#0E4A45] text-white px-3 py-2 border border-brand-teal/35 shadow-sm shrink-0">
+                <div class="relative rounded-xl overflow-hidden bg-gradient-to-r from-[#1B2033] via-[#233258] to-[#0E4A45] text-white px-3 py-1.5 border border-brand-teal/35 shadow-sm shrink-0">
                     <div class="absolute -right-4 -bottom-4 text-4xl opacity-15 select-none pointer-events-none">🍽️</div>
                     <div class="flex items-center justify-between gap-2 relative z-10">
                         <div class="min-w-0">
-                            <div class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-amber-300">
+                            <div class="inline-flex items-center gap-1 text-[8.5px] font-extrabold uppercase tracking-widest text-amber-300 leading-none">
                                 <span>★</span><span>Günün Ana Yemeği</span>
                             </div>
-                            <div class="font-display font-extrabold text-xs sm:text-[13px] text-white truncate mt-0.5">${escapeHtml(m.main || '-')}</div>
+                            <div class="font-display font-extrabold text-xs sm:text-[13px] text-white truncate mt-0.5 leading-tight">${escapeHtml(m.main || '-')}</div>
                         </div>
-                        <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-base shrink-0">🍽️</div>
+                        <div class="w-7 h-7 rounded-lg bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-sm shrink-0">🍽️</div>
                     </div>
                 </div>
 
                 <!-- Diğer Öğünler Izgarası -->
-                <div class="grid grid-cols-1 gap-1 min-h-0">
+                <div class="flex-1 min-h-0 flex flex-col justify-between gap-1">
                     ${sideItems.map(r => `
-                        <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-slate-50/90 dark:bg-[#0F1422] border border-slate-200/75 dark:border-slate-800/90 hover:border-brand-teal/40 transition">
+                        <div class="flex-1 min-h-0 flex items-center justify-between gap-2 px-2.5 py-0.5 rounded-xl bg-slate-50/90 dark:bg-[#0F1422] border border-slate-200/75 dark:border-slate-800/90 hover:border-brand-teal/40 transition">
                             <span class="inline-flex items-center gap-1.5 shrink-0">
-                                <span class="w-5 h-5 rounded-lg border ${r.badgeCls} flex items-center justify-center text-[11px] leading-none">${r.icon}</span>
-                                <span class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">${r.label}</span>
+                                <span class="w-4 h-4 rounded-md border ${r.badgeCls} flex items-center justify-center text-[10px] leading-none">${r.icon}</span>
+                                <span class="text-[9.5px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">${r.label}</span>
                             </span>
-                            <span class="text-[11px] font-bold text-brand-navy dark:text-slate-100 truncate text-right">${escapeHtml(r.val || '-')}</span>
+                            <span class="text-[10.5px] font-bold text-brand-navy dark:text-slate-100 truncate text-right">${escapeHtml(r.val || '-')}</span>
                         </div>
                     `).join('')}
                 </div>
