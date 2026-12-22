@@ -38,7 +38,18 @@
     </script>
 
     <style>
+        :root {
+            --ui-scale: 1;
+            --board-gap: 14px;
+            --board-pad: 14px;
+            --header-h: 68px;
+            --footer-h: 42px;
+        }
+
         * { box-sizing: border-box; }
+        html {
+            font-size: calc(16px * var(--ui-scale));
+        }
         html, body {
             margin: 0;
             padding: 0;
@@ -48,7 +59,7 @@
 
         .board-shell {
             display: grid;
-            grid-template-rows: auto 1fr 42px;
+            grid-template-rows: auto 1fr var(--footer-h);
             min-height: 100vh;
             width: 100%;
         }
@@ -56,8 +67,8 @@
         .board-main {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 14px;
-            padding: 14px;
+            gap: var(--board-gap);
+            padding: var(--board-pad);
             min-height: 0;
             min-width: 0;
         }
@@ -65,7 +76,7 @@
         .board-col {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: var(--board-gap);
             min-height: 0;
             min-width: 0;
         }
@@ -75,9 +86,9 @@
             .col-center { grid-column: span 2 / span 2; order: -1; }
         }
 
-        @media (min-width: 1025px) and (min-height: 660px) {
+        @media (min-width: 1025px) and (min-height: 580px) {
             html, body { height: 100vh; overflow: hidden; }
-            .board-shell { height: 100vh; grid-template-rows: 68px minmax(0, 1fr) 42px; overflow: hidden; }
+            .board-shell { height: 100vh; grid-template-rows: var(--header-h) minmax(0, 1fr) var(--footer-h); overflow: hidden; }
             .board-main { grid-template-columns: repeat(12, minmax(0, 1fr)); overflow: hidden; }
             .col-left { grid-column: span 3 / span 3; }
             .col-center { grid-column: span 5 / span 5; }
@@ -90,13 +101,13 @@
             .card-notices  { flex: 42 1 0%; min-height: 0; }
         }
 
-        @media (max-width: 1024px), (max-height: 659px) {
+        @media (max-width: 1024px), (max-height: 579px) {
             html, body { height: auto; overflow-y: auto; }
-            .card-showcase { min-height: 260px; }
-            .card-wisdom   { min-height: 118px; }
-            .card-classes  { min-height: 240px; }
-            .card-duty     { min-height: 310px; }
-            .card-notices  { min-height: 260px; }
+            .card-showcase { min-height: 250px; }
+            .card-wisdom   { min-height: 112px; }
+            .card-classes  { min-height: 230px; }
+            .card-duty     { min-height: 290px; }
+            .card-notices  { min-height: 250px; }
         }
 
         .ticker-viewport {
@@ -124,8 +135,8 @@
         .thin-scroll::-webkit-scrollbar-track { background: transparent; }
         .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
 
-        .clock-fluid { font-size: clamp(1.15rem, 1.55vw, 1.55rem); font-variant-numeric: tabular-nums; }
-        .countdown-fluid { font-size: clamp(2.1rem, 2.9vw, 3.1rem); font-variant-numeric: tabular-nums; line-height: 1; }
+        .clock-fluid { font-size: clamp(1.1rem, calc(1.5rem * var(--ui-scale)), 2.2rem); font-variant-numeric: tabular-nums; }
+        .countdown-fluid { font-size: clamp(1.95rem, calc(2.85rem * var(--ui-scale)), 4.4rem); font-variant-numeric: tabular-nums; line-height: 1; }
 
         @keyframes notice-shrink {
             0%   { transform: scaleX(1); }
@@ -136,12 +147,68 @@
             animation: notice-shrink 6s linear forwards;
         }
 
+        body, header, footer, main section > div, button, input, select {
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s ease,
+                        box-shadow 0.45s ease,
+                        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #theme-wave-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0;
+            clip-path: circle(0% at var(--wave-x, 92%) var(--wave-y, 4%));
+            transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        #theme-wave-overlay.active {
+            opacity: 1;
+            clip-path: circle(155% at var(--wave-x, 92%) var(--wave-y, 4%));
+        }
+
+        @keyframes card-entrance {
+            0%   { opacity: 0; transform: translateY(10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .board-col > div {
+            animation: card-entrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .col-left > div:nth-child(1)   { animation-delay: 0.04s; }
+        .col-left > div:nth-child(2)   { animation-delay: 0.10s; }
+        .col-center > div:nth-child(1) { animation-delay: 0.08s; }
+        .col-center > div:nth-child(2) { animation-delay: 0.14s; }
+        .col-center > div:nth-child(3) { animation-delay: 0.20s; }
+        .col-right > div:nth-child(1)  { animation-delay: 0.12s; }
+        .col-right > div:nth-child(2)  { animation-delay: 0.18s; }
+
+        @keyframes panel-fade-up {
+            0%   { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-animate-in {
+            animation: panel-fade-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes theme-icon-spin {
+            0%   { transform: rotate(-135deg) scale(0.5); opacity: 0; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        .theme-icon-pop {
+            animation: theme-icon-spin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         html.dark body { color: #F8FAFC; }
         html.dark input, html.dark select, html.dark textarea { color: #F8FAFC; color-scheme: dark; }
         html.dark input::placeholder, html.dark textarea::placeholder { color: #94A3B8; }
     </style>
 </head>
-<body class="bg-[#F1F5F9] dark:bg-[#0D111D] text-slate-900 dark:text-white transition-colors duration-300">
+<body class="bg-[#F1F5F9] dark:bg-[#0D111D] text-slate-900 dark:text-white">
+
+    <!-- Tema Geçiş Dalga Efekti -->
+    <div id="theme-wave-overlay" aria-hidden="true"></div>
 
     <!-- Toast Bildirimi -->
     <div id="toast-box" class="fixed top-4 right-4 z-[70] hidden max-w-sm px-4 py-3 rounded-xl shadow-xl border text-xs font-bold transition-all"></div>
@@ -200,11 +267,11 @@
 
                 <div class="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800">
                     <div id="header-date" class="hidden sm:block text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                        4 Aralık Cuma
+                        22 Aralık Salı
                     </div>
                     <div class="hidden sm:block w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
                     <div id="header-clock" class="clock-fluid font-display font-extrabold text-brand-navy dark:text-white tracking-tight leading-none">
-                        09:53:00
+                        14:58:00
                     </div>
                 </div>
 
@@ -237,23 +304,23 @@
                     <div class="flex items-center justify-between gap-2 relative z-10">
                         <span id="bell-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40">
                             <span id="bell-status-dot" class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
-                            <span id="bell-status-label">2. DERS</span>
+                            <span id="bell-status-label">7. DERS</span>
                         </span>
-                        <span id="bell-range-label" class="text-xs font-medium text-slate-300 tabular-nums">09:50 - 10:30</span>
+                        <span id="bell-range-label" class="text-xs font-medium text-slate-300 tabular-nums">14:40 - 15:20</span>
                     </div>
 
                     <div class="text-center py-1 relative z-10">
-                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">37:00</div>
+                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">22:00</div>
                         <div id="bell-sub-label" class="text-[11px] font-medium text-slate-400 mt-1">Teneffüse kalan süre</div>
                     </div>
 
                     <div class="space-y-2 relative z-10">
                         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                            <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 8%;"></div>
+                            <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 45%;"></div>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-300 font-medium">
-                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 10:30</span>
-                            <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%8</span>
+                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 15:20</span>
+                            <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%45</span>
                         </div>
                     </div>
                 </div>
@@ -321,7 +388,7 @@
                     <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800 shrink-0">
                         <div class="flex items-center gap-2 min-w-0">
                             <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Şu An Sınıflarda</h2>
-                            <span id="timetable-period-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-brand-blue/10 text-brand-blue dark:bg-brand-blue/20 dark:text-blue-300 shrink-0">2. Ders</span>
+                            <span id="timetable-period-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-brand-blue/10 text-brand-blue dark:bg-brand-blue/20 dark:text-blue-300 shrink-0">7. Ders</span>
                         </div>
                         <span id="timetable-page-indicator" class="text-[11px] font-semibold text-slate-400 dark:text-slate-300 shrink-0 tabular-nums cursor-pointer hover:text-brand-blue transition" title="Sonraki sayfa">Sayfa 1/4</span>
                     </div>
@@ -337,7 +404,7 @@
                             <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Günün Nöbetçileri</h2>
                             <button id="duty-page-indicator" type="button" title="Sonraki nöbet sayfası" class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 tabular-nums shrink-0 hover:bg-slate-200 dark:hover:bg-slate-700 transition">1/2</button>
                         </div>
-                        <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">4 Aralık Nöbeti</span>
+                        <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">22 Aralık Nöbeti</span>
                     </div>
                     <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
                 </div>
@@ -369,7 +436,7 @@
         </main>
 
         <!-- ==================== 3. ALT KAYAN DUYURU BANDI ==================== -->
-        <footer class="w-full h-[42px] bg-brand-navy text-white flex items-center overflow-hidden border-t border-slate-800 z-20">
+        <footer class="w-full bg-brand-navy text-white flex items-center overflow-hidden border-t border-slate-800 z-20" style="height: var(--footer-h);">
             <div class="h-full px-4 bg-brand-red text-white font-display font-extrabold text-xs uppercase tracking-widest flex items-center gap-2 shrink-0 z-10 shadow-md">
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>DUYURU
             </div>
@@ -379,13 +446,13 @@
             </div>
 
             <div class="hidden sm:flex flex-col justify-center h-full px-3 bg-[#151A2B] border-l border-slate-700/80 text-[8.5px] lg:text-[9.5px] leading-[1.2] text-slate-300 shrink-0 z-10 select-none whitespace-nowrap">
-                <div><span class="text-slate-400">Powered by</span> <span class="font-semibold text-white">Ömer Pelin, Aras Karaca, Mert Albayrak,</span></div>
-                <div class="font-semibold text-white">Recep Özbolat, Burhanettin Alemdaroğlu</div>
+                <div><span class="text-slate-400">Powered by</span> <span class="font-semibold text-white">Ömer Pelin, Aras Karaca, Mert Albayrak, Recep Özbolat,</span></div>
+                <div class="font-semibold text-white">Burhanettin Alemdaroğlu, Rüzgar Işık, Berke Çobanoğlu</div>
             </div>
 
             <div id="app-version-badge" title="Pano Sürümü" class="h-full px-3 bg-[#121726] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5 shrink-0 z-10 select-none">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.025 stable</span>
+                <span id="app-version-text">v2.035 stable</span>
             </div>
         </footer>
     </div>
@@ -474,8 +541,8 @@
                         <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="sm:col-span-3 flex items-center justify-between gap-3 p-3 rounded-xl bg-brand-blue/5 dark:bg-brand-blue/10 border border-brand-blue/20">
                                 <div>
-                                    <div class="text-xs font-bold text-brand-navy dark:text-blue-300">Otomatik Canlı Hava Durumu (38°45'08.4"N 35°29'08.0"E)</div>
-                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Kampüs koordinatlarından anlık yağış ve bulut doğrulamalı hava durumu.</div>
+                                    <div class="text-xs font-bold text-brand-navy dark:text-blue-300">Otomatik Canlı Hava Durumu (Çift İstasyon Doğrulamalı)</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">MET Norway &amp; ECMWF istasyonlarından doğrudan gerçek zamanlı ölçüm.</div>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                                     <input id="inp-weather-auto" type="checkbox" class="sr-only peer">
@@ -612,10 +679,10 @@
                             <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Haftalık Nöbet Çizelgesi</label>
                             <select id="inp-duty-day-select" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
                                 <option value="1">Pazartesi</option>
-                                <option value="2">Salı</option>
+                                <option value="2" selected>Salı</option>
                                 <option value="3">Çarşamba</option>
                                 <option value="4">Perşembe</option>
-                                <option value="5" selected>Cuma</option>
+                                <option value="5">Cuma</option>
                             </select>
                         </div>
 
@@ -658,10 +725,10 @@
                             <select id="inp-class-select" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold"></select>
                             <select id="inp-class-day-select" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
                                 <option value="1">Pazartesi</option>
-                                <option value="2">Salı</option>
+                                <option value="2" selected>Salı</option>
                                 <option value="3">Çarşamba</option>
                                 <option value="4">Perşembe</option>
-                                <option value="5" selected>Cuma</option>
+                                <option value="5">Cuma</option>
                             </select>
                         </div>
                         <button id="btn-delete-class" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-500/15 dark:hover:bg-red-500/25 text-brand-red dark:text-red-300 text-xs font-bold transition">Seçili Şubeyi Sil</button>
@@ -710,10 +777,10 @@
                         <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Haftalık Yemek Menüsü (Yedek)</label>
                         <select id="inp-menu-day-select" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
                             <option value="1">Pazartesi</option>
-                            <option value="2">Salı</option>
+                            <option value="2" selected>Salı</option>
                             <option value="3">Çarşamba</option>
                             <option value="4">Perşembe</option>
-                            <option value="5" selected>Cuma</option>
+                            <option value="5">Cuma</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -775,10 +842,10 @@
                             <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Simülasyon Günü</label>
                             <select id="inp-sim-day" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 font-semibold">
                                 <option value="1">Pazartesi</option>
-                                <option value="2">Salı</option>
+                                <option value="2" selected>Salı</option>
                                 <option value="3">Çarşamba</option>
                                 <option value="4">Perşembe</option>
-                                <option value="5" selected>Cuma</option>
+                                <option value="5">Cuma</option>
                             </select>
                         </div>
                         <div>
@@ -803,7 +870,7 @@
                             <div class="font-display font-extrabold text-sm">Cihangir Okulları Dijital Pano Sistemi</div>
                             <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Ortaokul Bilişim &amp; Yazılım Ekibi</div>
                         </div>
-                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.025 stable</span>
+                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.035 stable</span>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -822,8 +889,8 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 25;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2025';
+        const APP_VERSION_MINOR = 35;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2035';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         // Kampüs Tam Koordinatı: 38°45'08.4"N 35°29'08.0"E
@@ -831,11 +898,84 @@
         const CAMPUS_LON = 35.485556;
 
         const DEVELOPERS_LIST = [
-            { name: 'Ömer Pelin', initials: 'ÖP', role: 'Geliştirici & Arayüz Tasarımı', color: 'bg-brand-blue' },
-            { name: 'Aras Karaca', initials: 'AK', role: 'Geliştirici & Sistem Mimarisi', color: 'bg-brand-teal' },
-            { name: 'Mert Albayrak', initials: 'MA', role: 'Geliştirici & Veri Entegrasyonu', color: 'bg-indigo-600' },
-            { name: 'Recep Özbolat', initials: 'RÖ', role: 'Geliştirici & Test / Kalite', color: 'bg-amber-600' },
-            { name: 'Burhanettin Alemdaroğlu', initials: 'BA', role: 'Geliştirici & İçerik Yönetimi', color: 'bg-rose-600' }
+            {
+                id: 'omer-pelin',
+                name: 'Ömer Pelin',
+                initials: 'ÖP',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-brand-teal',
+                photo: 'WIN_20261211_13_57_41_Pro_2.jpg',
+                fallbackPhoto: 'WIN_20261211_13_57_41_Pro.jpg',
+                focusX: 30,
+                focusY: 54,
+                zoom: 2.35
+            },
+            {
+                id: 'aras-karaca',
+                name: 'Aras Karaca',
+                initials: 'AK',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-indigo-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'mert-albayrak',
+                name: 'Mert Albayrak',
+                initials: 'MA',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-sky-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'recep-ozbolat',
+                name: 'Recep Özbolat',
+                initials: 'RÖ',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-amber-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'burhanettin',
+                name: 'Burhanettin Alemdaroğlu',
+                initials: 'BA',
+                role: 'Geliştirici & Sistem Mimarı',
+                color: 'bg-brand-blue',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'ruzgar-isik',
+                name: 'Rüzgar Işık',
+                initials: 'RI',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-rose-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'berke-cobanoglu',
+                name: 'Berke Çobanoğlu',
+                initials: 'BÇ',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-violet-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            }
         ];
 
         function formatAppVersion() {
@@ -988,7 +1128,8 @@
             weatherIcon: '☁️',
             weatherText: 'Kayseri Kampüs • 3°C • Bulutlu',
             customLogo: '',
-            simulation: { enabled: false, dayIdx: 5, time: '09:15' },
+            developerProfiles: {},
+            simulation: { enabled: false, dayIdx: 2, time: '09:15' },
             intervals: { slideSec: 12, panelSec: 12, newsMin: 30 },
             schedule: [
                 { id: 1, name: '1. Ders', start: '09:00', end: '09:40' },
@@ -1115,6 +1256,7 @@
 
         let currentWeatherCode = 3;
         let manualThemeOverride = null;
+        let lastAppliedDarkState = null;
         let toastTimer = null;
         let silentBannerTimer = null;
         let resetConfirmPending = false;
@@ -1132,6 +1274,39 @@
         let modalClassesDraft = null;
         let modalMenuDraft = null;
         let modalLogoDraft = '';
+        let modalDevProfilesDraft = {};
+
+        // Dinamik Ekran, Tipografi ve Boşluk Uyum Algoritması
+        function applyResponsiveViewportAlgorithm() {
+            const vw = window.innerWidth || document.documentElement.clientWidth || 1366;
+            const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+
+            const widthRatio = vw / 1440;
+            const heightRatio = vh / 820;
+
+            let rawScale;
+            if (vw < 640) {
+                rawScale = Math.max(0.88, Math.min(0.96, vw / 410));
+            } else if (vw <= 1024) {
+                rawScale = Math.max(0.90, Math.min(1.02, vw / 900));
+            } else {
+                rawScale = Math.min(widthRatio, heightRatio * 1.06);
+                rawScale = Math.max(0.82, Math.min(1.65, rawScale));
+            }
+
+            const scale = Number(rawScale.toFixed(3));
+            const gap = Math.round(Math.max(8, Math.min(26, 14 * scale)));
+            const pad = Math.round(Math.max(8, Math.min(26, 14 * scale)));
+            const headerH = Math.round(Math.max(56, Math.min(98, 68 * scale)));
+            const footerH = Math.round(Math.max(36, Math.min(62, 42 * scale)));
+
+            const root = document.documentElement;
+            root.style.setProperty('--ui-scale', String(scale));
+            root.style.setProperty('--board-gap', `${gap}px`);
+            root.style.setProperty('--board-pad', `${pad}px`);
+            root.style.setProperty('--header-h', `${headerH}px`);
+            root.style.setProperty('--footer-h', `${footerH}px`);
+        }
 
         function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -1142,6 +1317,7 @@
                 ...def,
                 ...raw,
                 silentBellBanner: raw.silentBellBanner !== undefined ? Boolean(raw.silentBellBanner) : def.silentBellBanner,
+                developerProfiles: raw.developerProfiles && typeof raw.developerProfiles === 'object' ? raw.developerProfiles : {},
                 autoDark: { ...def.autoDark, ...(raw.autoDark || {}) },
                 simulation: { ...def.simulation, ...(raw.simulation || {}) },
                 intervals: { ...def.intervals, ...(raw.intervals || {}) },
@@ -1204,7 +1380,7 @@
             if (!state.simulation?.enabled) return realNow;
             const [hh, mm] = (state.simulation.time || '09:15').split(':').map(n => parseInt(n, 10) || 0);
             const simDate = new Date(realNow);
-            const targetDay = parseInt(state.simulation.dayIdx, 10) || 5;
+            const targetDay = parseInt(state.simulation.dayIdx, 10) || 2;
             simDate.setDate(simDate.getDate() + (targetDay - simDate.getDay()));
             simDate.setHours(hh, mm, realNow.getSeconds(), 0);
             return simDate;
@@ -1235,7 +1411,31 @@
             return start <= end ? (nowSec >= start && nowSec < end) : (nowSec >= start || nowSec < end);
         }
 
-        function applyTheme(nowDate) {
+        function playThemeWaveTransition(isDark, originEvent = null) {
+            const overlay = document.getElementById('theme-wave-overlay');
+            const themeBtn = document.getElementById('btn-theme');
+            if (themeBtn) {
+                const rect = themeBtn.getBoundingClientRect();
+                const x = originEvent?.clientX ?? (rect.left + rect.width / 2);
+                const y = originEvent?.clientY ?? (rect.top + rect.height / 2);
+                overlay.style.setProperty('--wave-x', `${Math.round(x)}px`);
+                overlay.style.setProperty('--wave-y', `${Math.round(y)}px`);
+                themeBtn.querySelectorAll('svg').forEach(svg => {
+                    svg.classList.remove('theme-icon-pop');
+                    void svg.offsetWidth;
+                    svg.classList.add('theme-icon-pop');
+                });
+            }
+            overlay.style.background = isDark
+                ? 'radial-gradient(circle, rgba(75,117,230,0.22) 0%, rgba(13,17,29,0.42) 70%, transparent 100%)'
+                : 'radial-gradient(circle, rgba(251,191,36,0.24) 0%, rgba(241,245,249,0.42) 70%, transparent 100%)';
+            overlay.classList.remove('active');
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+            setTimeout(() => overlay.classList.remove('active'), 680);
+        }
+
+        function applyTheme(nowDate, originEvent = null) {
             let shouldBeDark = state.theme === 'dark';
             if (manualThemeOverride !== null) {
                 shouldBeDark = manualThemeOverride === 'dark';
@@ -1246,6 +1446,10 @@
                 const byWeather = state.autoDark.byWeather && (currentWeatherCode === 3 || currentWeatherCode >= 45);
                 shouldBeDark = Boolean(byTime || byWeather);
             }
+            if (lastAppliedDarkState !== null && lastAppliedDarkState !== shouldBeDark) {
+                playThemeWaveTransition(shouldBeDark, originEvent);
+            }
+            lastAppliedDarkState = shouldBeDark;
             document.documentElement.classList.toggle('dark', shouldBeDark);
         }
 
@@ -1272,6 +1476,34 @@
             return { code: rawCode, icon: info.icon, label: info.label };
         }
 
+        function decodeMetNorwaySymbol(sym) {
+            const s = String(sym || '').toLowerCase();
+            if (s.includes('thunder')) return { code: 95, icon: '⛈️', label: 'Fırtınalı' };
+            if (s.includes('snow') || s.includes('sleet')) return { code: 71, icon: '❄️', label: 'Karlı' };
+            if (s.includes('rain') || s.includes('drizzle')) return { code: 61, icon: '🌧️', label: 'Yağmurlu' };
+            if (s.includes('fog')) return { code: 45, icon: '🌫️', label: 'Sisli' };
+            if (s.includes('cloudy') && !s.includes('partly')) return { code: 3, icon: '☁️', label: 'Bulutlu' };
+            if (s.includes('partlycloudy')) return { code: 2, icon: '⛅', label: 'Parçalı Bulutlu' };
+            if (s.includes('fair')) return { code: 1, icon: '🌤️', label: 'Az Bulutlu' };
+            if (s.includes('clearsky')) return { code: 0, icon: '☀️', label: 'Açık' };
+            return { code: 2, icon: '⛅', label: 'Parçalı Bulutlu' };
+        }
+
+        async function fetchMetNorwayPoint(lat, lon) {
+            try {
+                const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                const ts = data?.properties?.timeseries?.[0];
+                const temp = ts?.data?.instant?.details?.air_temperature;
+                const sym = ts?.data?.next_1_hours?.summary?.symbol_code || ts?.data?.next_6_hours?.summary?.symbol_code || '';
+                if (!Number.isFinite(temp)) return null;
+                return { temp, ...decodeMetNorwaySymbol(sym) };
+            } catch (e) {
+                return null;
+            }
+        }
+
         async function fetchKayseriWeather(isManual = false) {
             const iconEl = document.getElementById('header-weather-icon');
             const textEl = document.getElementById('header-weather-text');
@@ -1281,17 +1513,34 @@
                 return;
             }
             try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover&timezone=Europe%2FIstanbul`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Weather error');
-                const data = await res.json();
-                const temp = Math.round(data.current?.temperature_2m ?? 3);
-                const verified = decodeVerifiedWeather(data.current?.weather_code ?? 3, data.current?.precipitation ?? 0, data.current?.cloud_cover ?? 75);
-                currentWeatherCode = verified.code;
-                iconEl.textContent = verified.icon;
-                textEl.textContent = `Kayseri Kampüs • ${temp}°C • ${verified.label}`;
+                const [omRes, metInfo] = await Promise.all([
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover&models=best_match&timezone=Europe%2FIstanbul`).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetchMetNorwayPoint(CAMPUS_LAT, CAMPUS_LON)
+                ]);
+
+                const omTemp = omRes?.current?.temperature_2m;
+                const omVerified = omRes?.current
+                    ? decodeVerifiedWeather(omRes.current.weather_code ?? 3, omRes.current.precipitation ?? 0, omRes.current.cloud_cover ?? 75)
+                    : null;
+
+                let finalTemp = null;
+                let finalSky = metInfo || omVerified || { code: 3, icon: '☁️', label: 'Bulutlu' };
+
+                if (metInfo && Number.isFinite(omTemp)) {
+                    finalTemp = Math.round((metInfo.temp * 0.55) + (omTemp * 0.45));
+                } else if (metInfo) {
+                    finalTemp = Math.round(metInfo.temp);
+                } else if (Number.isFinite(omTemp)) {
+                    finalTemp = Math.round(omTemp);
+                }
+
+                if (finalTemp === null) throw new Error('No weather data');
+
+                currentWeatherCode = finalSky.code;
+                iconEl.textContent = finalSky.icon;
+                textEl.textContent = `Kayseri Kampüs • ${finalTemp}°C • ${finalSky.label}`;
                 applyTheme();
-                if (isManual) showToast(`Hava durumu güncellendi: ${temp}°C • ${verified.label}`, 'success');
+                if (isManual) showToast(`Hava durumu güncellendi: ${finalTemp}°C • ${finalSky.label}`, 'success');
             } catch (e) {
                 iconEl.textContent = state.weatherIcon || '☁️';
                 textEl.textContent = state.weatherText || 'Kayseri Kampüs • 3°C • Bulutlu';
@@ -1302,16 +1551,34 @@
             try {
                 const lats = WORLD_CENTERS.map(c => c.lat).join(',');
                 const lons = WORLD_CENTERS.map(c => c.lon).join(',');
-                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,precipitation,cloud_cover`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const list = Array.isArray(data) ? data : [data];
-                list.forEach((entry, idx) => {
-                    if (!WORLD_CENTERS[idx] || !entry?.current) return;
-                    const v = decodeVerifiedWeather(entry.current.weather_code ?? 2, entry.current.precipitation ?? 0, entry.current.cloud_cover ?? 50);
-                    WORLD_CENTERS[idx].icon = v.icon;
-                    WORLD_CENTERS[idx].temp = Math.round(entry.current.temperature_2m ?? 0);
-                    WORLD_CENTERS[idx].desc = v.label;
+                const [omBatch, metList] = await Promise.all([
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,precipitation,cloud_cover&models=best_match`).then(r => r.ok ? r.json() : null).catch(() => null),
+                    Promise.all(WORLD_CENTERS.map(c => fetchMetNorwayPoint(c.lat, c.lon)))
+                ]);
+
+                const omList = Array.isArray(omBatch) ? omBatch : (omBatch ? [omBatch] : []);
+
+                WORLD_CENTERS.forEach((city, idx) => {
+                    const met = metList[idx];
+                    const omEntry = omList[idx]?.current;
+                    const omTemp = omEntry?.temperature_2m;
+                    const omSky = omEntry
+                        ? decodeVerifiedWeather(omEntry.weather_code ?? 2, omEntry.precipitation ?? 0, omEntry.cloud_cover ?? 50)
+                        : null;
+
+                    if (met && Number.isFinite(omTemp)) {
+                        city.temp = Math.round((met.temp * 0.55) + (omTemp * 0.45));
+                        city.icon = met.icon;
+                        city.desc = met.label;
+                    } else if (met) {
+                        city.temp = Math.round(met.temp);
+                        city.icon = met.icon;
+                        city.desc = met.label;
+                    } else if (Number.isFinite(omTemp)) {
+                        city.temp = Math.round(omTemp);
+                        city.icon = omSky.icon;
+                        city.desc = omSky.label;
+                    }
                 });
                 renderWorldCenters();
             } catch (e) { renderWorldCenters(); }
@@ -1455,16 +1722,74 @@
             const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
             const dateMenu = state.menuByDate?.[isoKey];
             const m = dateMenu || state.menuByDay?.[dayIdx] || state.menuByDay?.[String(dayIdx)] || DEFAULT_STATE.menuByDay[1];
-            const rows = [];
-            if (m.breakfast) rows.push({ icon: '🥐', label: 'Kahvaltı', val: m.breakfast });
-            rows.push(
-                { icon: '🥣', label: 'Çorba', val: m.soup },
-                { icon: '🍽️', label: 'Ana Yemek', val: m.main },
-                { icon: '🥗', label: 'Yardımcı', val: m.side },
-                { icon: '🍎', label: 'Tatlı / İçecek', val: m.extra }
+            const title = dateMenu
+                ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${DAY_NAMES[now.getDay()]}`
+                : `${DAY_NAMES[dayIdx]} Menüsü`;
+
+            const sideItems = [];
+            if (m.breakfast) sideItems.push({
+                icon: '🥐',
+                label: 'Sabah',
+                val: m.breakfast,
+                badgeCls: 'bg-amber-500/15 text-amber-700 dark:bg-amber-400/20 dark:text-amber-300 border-amber-400/30'
+            });
+            sideItems.push(
+                {
+                    icon: '🥣',
+                    label: 'Çorba',
+                    val: m.soup,
+                    badgeCls: 'bg-orange-500/15 text-orange-700 dark:bg-orange-400/20 dark:text-orange-300 border-orange-400/30'
+                },
+                {
+                    icon: '🥗',
+                    label: 'Yan Lezzet',
+                    val: m.side,
+                    badgeCls: 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300 border-emerald-400/30'
+                },
+                {
+                    icon: '🍎',
+                    label: 'Tatlı & İçecek',
+                    val: m.extra,
+                    badgeCls: 'bg-rose-500/15 text-rose-700 dark:bg-rose-400/20 dark:text-rose-300 border-rose-400/30'
+                }
             );
-            const title = dateMenu ? `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${DAY_NAMES[now.getDay()]} Menüsü` : `${DAY_NAMES[dayIdx]} Günün Yemek Menüsü`;
-            document.getElementById('daily-menu-panel').innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-brand-teal px-1">${title}</div>${rows.map(r => `<div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800"><span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 shrink-0"><span>${r.icon}</span><span>${r.label}</span></span><span class="text-[11px] font-bold text-brand-navy dark:text-white truncate text-right">${escapeHtml(r.val || '-')}</span></div>`).join('')}`;
+
+            document.getElementById('daily-menu-panel').innerHTML = `
+                <div class="flex items-center justify-between gap-2 px-0.5 shrink-0">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-brand-teal">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
+                        <span>Yemekhane • ${escapeHtml(title)}</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:bg-brand-teal/15 dark:text-brand-teal border border-emerald-500/25">Afiyet Olsun</span>
+                </div>
+
+                <!-- Öne Çıkan Ana Yemek Kartı -->
+                <div class="relative rounded-xl overflow-hidden bg-gradient-to-r from-[#1B2033] via-[#233258] to-[#0E4A45] text-white px-3 py-2 border border-brand-teal/35 shadow-sm shrink-0">
+                    <div class="absolute -right-4 -bottom-4 text-4xl opacity-15 select-none pointer-events-none">🍽️</div>
+                    <div class="flex items-center justify-between gap-2 relative z-10">
+                        <div class="min-w-0">
+                            <div class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-amber-300">
+                                <span>★</span><span>Günün Ana Yemeği</span>
+                            </div>
+                            <div class="font-display font-extrabold text-xs sm:text-[13px] text-white truncate mt-0.5">${escapeHtml(m.main || '-')}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-base shrink-0">🍽️</div>
+                    </div>
+                </div>
+
+                <!-- Diğer Öğünler Izgarası -->
+                <div class="grid grid-cols-1 gap-1 min-h-0">
+                    ${sideItems.map(r => `
+                        <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-slate-50/90 dark:bg-[#0F1422] border border-slate-200/75 dark:border-slate-800/90 hover:border-brand-teal/40 transition">
+                            <span class="inline-flex items-center gap-1.5 shrink-0">
+                                <span class="w-5 h-5 rounded-lg border ${r.badgeCls} flex items-center justify-center text-[11px] leading-none">${r.icon}</span>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">${r.label}</span>
+                            </span>
+                            <span class="text-[11px] font-bold text-brand-navy dark:text-slate-100 truncate text-right">${escapeHtml(r.val || '-')}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function renderWorldCenters() {
@@ -1485,8 +1810,15 @@
             const dotColors = { notices: 'bg-brand-red', news: 'bg-brand-blue', menu: 'bg-brand-teal', world: 'bg-amber-400', quiz: 'bg-purple-500' };
 
             RIGHT_PANELS.forEach(k => {
-                document.getElementById(panels[k]).classList.toggle('hidden', k !== panelName);
-                document.getElementById(`btn-panel-${k}`).className = k === panelName ? activeCls : idleCls;
+                const el = document.getElementById(panels[k]);
+                const isTarget = k === panelName;
+                el.classList.toggle('hidden', !isTarget);
+                if (isTarget) {
+                    el.classList.remove('panel-animate-in');
+                    void el.offsetWidth;
+                    el.classList.add('panel-animate-in');
+                }
+                document.getElementById(`btn-panel-${k}`).className = isTarget ? activeCls : idleCls;
             });
             document.getElementById('notices-news-dot').className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[panelName] || 'bg-brand-red'}`;
             if (panelName === 'world') renderWorldCenters();
@@ -1810,15 +2142,102 @@
         }
 
         function renderModalDevelopers() {
-            document.getElementById('modal-developers-grid').innerHTML = DEVELOPERS_LIST.map(dev => `
-                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl ${dev.color} text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(dev.initials)}</div>
-                    <div class="min-w-0">
-                        <div class="font-display font-bold text-sm text-brand-navy dark:text-white truncate">${escapeHtml(dev.name)}</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(dev.role)}</div>
+            const grid = document.getElementById('modal-developers-grid');
+            grid.innerHTML = DEVELOPERS_LIST.map(dev => {
+                const saved = modalDevProfilesDraft?.[dev.id] || {};
+                const activePhoto = saved.photo !== undefined ? saved.photo : (dev.photo || '');
+                const fx = saved.focusX ?? dev.focusX ?? 50;
+                const fy = saved.focusY ?? dev.focusY ?? 45;
+                const zm = saved.zoom ?? dev.zoom ?? 1.25;
+
+                return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="relative w-12 h-12 rounded-2xl ${dev.color} text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                                <span>${escapeHtml(dev.initials)}</span>
+                                ${activePhoto ? `<img data-dev-img="${escapeHtml(dev.id)}" src="${escapeHtml(activePhoto)}" alt="${escapeHtml(dev.name)}"
+                                    style="object-position: ${fx}% ${fy}%; transform: scale(${zm}); transform-origin: ${fx}% ${fy}%;"
+                                    class="absolute inset-0 w-full h-full object-cover">` : ''}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-display font-bold text-sm text-brand-navy dark:text-white truncate">${escapeHtml(dev.name)}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(dev.role)}</div>
+                            </div>
+                        </div>
+                        <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue dark:text-blue-300 text-[11px] font-bold transition shrink-0">
+                            Fotoğraf Seç
+                            <input type="file" accept="image/*" data-dev-photo="${escapeHtml(dev.id)}" class="hidden">
+                        </label>
                     </div>
-                </div>
-            `).join('');
+                    ${activePhoto ? `
+                    <div class="pt-2 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-3 gap-2 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                        <label class="flex flex-col gap-0.5">
+                            <span>Yatay (${fx}%)</span>
+                            <input type="range" min="0" max="100" value="${fx}" data-dev-align="${escapeHtml(dev.id)}" data-field="focusX" class="accent-brand-blue h-1.5">
+                        </label>
+                        <label class="flex flex-col gap-0.5">
+                            <span>Dikey (${fy}%)</span>
+                            <input type="range" min="0" max="100" value="${fy}" data-dev-align="${escapeHtml(dev.id)}" data-field="focusY" class="accent-brand-blue h-1.5">
+                        </label>
+                        <label class="flex flex-col gap-0.5">
+                            <span>Yakın (${Number(zm).toFixed(1)}x)</span>
+                            <input type="range" min="1" max="3.5" step="0.05" value="${zm}" data-dev-align="${escapeHtml(dev.id)}" data-field="zoom" class="accent-brand-blue h-1.5">
+                        </label>
+                    </div>` : ''}
+                </div>`;
+            }).join('');
+
+            grid.querySelectorAll('img[data-dev-img]').forEach(img => {
+                const dev = DEVELOPERS_LIST.find(d => d.id === img.dataset.devImg);
+                img.addEventListener('error', () => {
+                    if (dev?.fallbackPhoto && !img.dataset.triedFallback) {
+                        img.dataset.triedFallback = '1';
+                        img.src = dev.fallbackPhoto;
+                    } else {
+                        img.remove();
+                    }
+                });
+            });
+
+            grid.querySelectorAll('input[data-dev-align]').forEach(slider => {
+                slider.addEventListener('input', () => {
+                    const id = slider.dataset.devAlign;
+                    const field = slider.dataset.field;
+                    const base = DEVELOPERS_LIST.find(d => d.id === id) || {};
+                    if (!modalDevProfilesDraft[id]) {
+                        modalDevProfilesDraft[id] = {
+                            photo: base.photo || '',
+                            focusX: base.focusX ?? 50,
+                            focusY: base.focusY ?? 45,
+                            zoom: base.zoom ?? 1.25
+                        };
+                    }
+                    modalDevProfilesDraft[id][field] = parseFloat(slider.value);
+                    renderModalDevelopers();
+                });
+            });
+
+            grid.querySelectorAll('input[data-dev-photo]').forEach(inp => {
+                inp.addEventListener('change', (e) => {
+                    const file = e.target.files?.[0];
+                    const id = inp.dataset.devPhoto;
+                    if (!file) return;
+                    const r = new FileReader();
+                    r.onload = () => {
+                        const base = DEVELOPERS_LIST.find(d => d.id === id) || {};
+                        modalDevProfilesDraft[id] = {
+                            photo: String(r.result || ''),
+                            focusX: base.focusX ?? 30,
+                            focusY: base.focusY ?? 54,
+                            zoom: base.zoom ?? 2.35
+                        };
+                        renderModalDevelopers();
+                        showToast('Fotoğraf seçildi ve yüz hizalaması uygulandı.', 'success');
+                    };
+                    r.readAsDataURL(file);
+                });
+            });
         }
 
         function renderModalLogoPreview() {
@@ -1917,6 +2336,7 @@
             modalClassesDraft = deepClone(state.classPrograms);
             modalMenuDraft = deepClone(state.menuByDay);
             modalLogoDraft = state.customLogo || '';
+            modalDevProfilesDraft = deepClone(state.developerProfiles || {});
 
             document.getElementById('inp-school-name').value = state.schoolName || '';
             document.getElementById('inp-school-subtitle').value = state.schoolSubtitle || '';
@@ -1935,7 +2355,7 @@
             document.getElementById('inp-interval-news').value = state.intervals?.newsMin || 30;
             document.getElementById('inp-ticker-lines').value = (state.tickerLines || []).join('\n');
             document.getElementById('inp-sim-enabled').checked = Boolean(state.simulation?.enabled);
-            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 5);
+            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 2);
             document.getElementById('inp-sim-time').value = state.simulation?.time || '09:15';
 
             renderModalLogoPreview();
@@ -1960,6 +2380,7 @@
             state.weatherIcon = document.getElementById('inp-weather-icon').value;
             state.weatherText = document.getElementById('inp-weather-text').value.trim() || DEFAULT_STATE.weatherText;
             state.customLogo = modalLogoDraft;
+            state.developerProfiles = deepClone(modalDevProfilesDraft || {});
             state.silentBellBanner = document.getElementById('inp-silent-bell-banner').checked;
             state.qrProtection = document.getElementById('inp-qr-protection').checked;
             state.autoDark = {
@@ -1998,7 +2419,7 @@
             };
             state.simulation = {
                 enabled: document.getElementById('inp-sim-enabled').checked,
-                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 5,
+                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 2,
                 time: document.getElementById('inp-sim-time').value || '09:15'
             };
 
@@ -2050,11 +2471,11 @@
 
             document.getElementById('btn-weather-refresh').addEventListener('click', () => fetchKayseriWeather(true));
 
-            document.getElementById('btn-theme').addEventListener('click', () => {
+            document.getElementById('btn-theme').addEventListener('click', (e) => {
                 manualThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
                 state.theme = manualThemeOverride;
                 saveState();
-                applyTheme();
+                applyTheme(null, e);
             });
 
             document.getElementById('btn-fullscreen').addEventListener('click', async () => {
@@ -2179,9 +2600,17 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') { closeQrLockModal(); closeSettingsModal(); }
             });
+
+            let resizeDebounce = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(applyResponsiveViewportAlgorithm, 60);
+            });
+            window.addEventListener('orientationchange', applyResponsiveViewportAlgorithm);
         }
 
         window.onload = function () {
+            applyResponsiveViewportAlgorithm();
             bindEvents();
             renderHeaderBranding();
             renderTicker();
