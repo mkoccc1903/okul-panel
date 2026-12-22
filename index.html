@@ -447,12 +447,12 @@
 
             <div class="hidden sm:flex flex-col justify-center h-full px-3 bg-[#151A2B] border-l border-slate-700/80 text-[8.5px] lg:text-[9.5px] leading-[1.2] text-slate-300 shrink-0 z-10 select-none whitespace-nowrap">
                 <div><span class="text-slate-400">Powered by</span> <span class="font-semibold text-white">Ömer Pelin, Aras Karaca, Mert Albayrak, Recep Özbolat,</span></div>
-                <div class="font-semibold text-white">Burhanettin Alemdaroğlu, Rüzgar Işık, Berke Çobanoğlu</div>
+                <div class="font-semibold text-white">Burhanettin Alemdaroğlu, Rüzgar Işık, Berke Çobanoğlu, Yılmaz Satoğlu</div>
             </div>
 
             <div id="app-version-badge" title="Pano Sürümü" class="h-full px-3 bg-[#121726] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5 shrink-0 z-10 select-none">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.035 stable</span>
+                <span id="app-version-text">v2.036 stable</span>
             </div>
         </footer>
     </div>
@@ -870,7 +870,7 @@
                             <div class="font-display font-extrabold text-sm">Cihangir Okulları Dijital Pano Sistemi</div>
                             <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Ortaokul Bilişim &amp; Yazılım Ekibi</div>
                         </div>
-                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.035 stable</span>
+                        <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs shrink-0">v2.036 stable</span>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -889,8 +889,8 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 35;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2035';
+        const APP_VERSION_MINOR = 36;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2036';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         // Kampüs Tam Koordinatı: 38°45'08.4"N 35°29'08.0"E
@@ -971,6 +971,17 @@
                 initials: 'BÇ',
                 role: 'Geliştirici & Öğrenci Ekibi',
                 color: 'bg-violet-600',
+                photo: '',
+                focusX: 50,
+                focusY: 40,
+                zoom: 1.15
+            },
+            {
+                id: 'yilmaz-satoglu',
+                name: 'Yılmaz Satoğlu',
+                initials: 'YS',
+                role: 'Geliştirici & Öğrenci Ekibi',
+                color: 'bg-emerald-600',
                 photo: '',
                 focusX: 50,
                 focusY: 40,
