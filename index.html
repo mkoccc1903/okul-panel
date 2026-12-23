@@ -336,6 +336,11 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                     </button>
 
+                    <button id="btn-teacher-finder" type="button" title="Öğretmen & Sınıf Bulucu (Canlı Rehber)" class="h-9 px-2.5 sm:px-3 rounded-xl flex items-center gap-1.5 bg-brand-teal/15 hover:bg-brand-teal/25 dark:bg-brand-teal/20 dark:hover:bg-brand-teal/30 text-emerald-700 dark:text-brand-teal border border-brand-teal/30 text-xs font-bold transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <span class="hidden xl:inline">Öğretmen Bul</span>
+                    </button>
+
                     <button id="btn-settings" type="button" title="Pano Ayarları ve Test Modu" class="h-9 px-3 rounded-xl flex items-center gap-1.5 bg-brand-navy hover:bg-[#262d47] dark:bg-brand-blue dark:hover:bg-blue-600 text-white text-xs font-bold shadow-sm transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         <span class="hidden lg:inline">Ayarlar</span>
@@ -455,7 +460,12 @@
                             <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Günün Nöbetçileri</h2>
                             <button id="duty-page-indicator" type="button" title="Sonraki nöbet sayfası" class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 tabular-nums shrink-0 hover:bg-slate-200 dark:hover:bg-slate-700 transition">1/2</button>
                         </div>
-                        <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">22 Aralık Nöbeti</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="btn-duty-search" type="button" title="Öğretmen & Sınıf Bulucu" class="w-6 h-6 rounded-lg flex items-center justify-center bg-slate-100 hover:bg-brand-blue hover:text-white dark:bg-slate-800 dark:hover:bg-brand-blue text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            </button>
+                            <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">22 Aralık Nöbeti</span>
+                        </div>
                     </div>
                     <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
                 </div>
@@ -503,9 +513,43 @@
 
             <div id="app-version-badge" title="Sürüm Notlarını (Changelog) Görüntüle" class="h-full px-3 bg-[#121726] hover:bg-[#1a2238] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 hover:text-white flex items-center gap-1.5 shrink-0 z-10 cursor-pointer select-none transition">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.037 stable</span>
+                <span id="app-version-text">v2.038 stable</span>
             </div>
         </footer>
+    </div>
+
+    <!-- ==================== 3.2. ÖĞRETMEN & SINIF BULUCU (CANLI REHBER) MODALI ==================== -->
+    <div id="teacher-finder-modal" class="fixed inset-0 z-[65] hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1422] flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-brand-teal/15 text-emerald-700 dark:bg-brand-teal/20 dark:text-brand-teal border border-brand-teal/30 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-display font-extrabold text-base text-brand-navy dark:text-white truncate">Öğretmen &amp; Sınıf Bulucu (Canlı Rehber)</h3>
+                        <p id="teacher-finder-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Öğretmen seçin veya adıyla arayarak günlük ders ve nöbet yerini görün.</p>
+                    </div>
+                </div>
+                <button id="btn-close-teacher-finder" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Arama & Hızlı Öğretmen Çipleri -->
+            <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141928] space-y-2.5 shrink-0">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="inp-teacher-search" type="text" autocomplete="off" placeholder="Öğretmen adı, branş veya şube ara (Örn: Bekir, 7-A, Matematik)..."
+                        class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                    <button id="btn-clear-teacher-search" type="button" title="Aramayı Temizle" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs font-bold">✕</button>
+                </div>
+                <div id="teacher-finder-chips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 thin-scroll"></div>
+            </div>
+
+            <!-- Seçili Öğretmen Canlı Durum & Günlük Program Çizelgesi -->
+            <div id="teacher-finder-result" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 thin-scroll"></div>
+        </div>
     </div>
 
     <!-- ==================== 3.5. QR KOD GÜVENLİK DOĞRULAMA MODALI ==================== -->
@@ -943,12 +987,26 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 37;
+        const APP_VERSION_MINOR = 38;
         const STORAGE_KEY = 'cihangir_kayseri_pano_v2036';
         const SEEN_VERSION_KEY = 'cihangir_pano_seen_version';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         const CHANGELOG_RELEASES = [
+            {
+                version: 'v2.038 stable',
+                date: '23 Aralık 2026',
+                title: 'Öğretmen & Sınıf Bulucu (Canlı Rehber)',
+                added: [
+                    'Nöbetçi listesindeki herhangi bir öğretmenin adına, üst çubuktaki "Öğretmen Bul" düğmesine veya arama simgesine dokunulduğunda açılan Öğretmen & Sınıf Bulucu (Canlı Rehber) eklendi.',
+                    'Seçilen öğretmenin şu an hangi sınıfta derste olduğu, sıradaki dersi, gün boyu tüm 8 derslik sınıf programı ve o günkü nöbet yeri tek pencerede listelendi.',
+                    'Şube kartlarına tıklandığında ilgili dersin öğretmenine doğrudan rehber üzerinden erişim sağlandı.'
+                ],
+                changed: [
+                    'Günün Nöbetçileri satırları etkileşimli hale getirilerek tek dokunuşla öğretmen programına bağlandı.'
+                ],
+                removed: []
+            },
             {
                 version: 'v2.037 stable',
                 date: '22 Aralık 2026',
@@ -1794,14 +1852,241 @@
             const pageBtn = document.getElementById('duty-page-indicator');
             if (pageBtn) pageBtn.classList.add('hidden');
 
-            document.getElementById('duty-teachers-list').innerHTML = displayList.map(item => `
-                <div class="flex-1 min-h-0 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800">
+            const container = document.getElementById('duty-teachers-list');
+            container.innerHTML = displayList.map(item => {
+                const hasTeacher = Boolean(item.teacher && item.teacher.trim() && !/yok|tatil/i.test(item.teacher));
+                return `
+                <button type="button" ${hasTeacher ? `data-duty-teacher="${escapeHtml(item.teacher.trim())}"` : ''} title="${hasTeacher ? `${escapeHtml(item.teacher)} ders & nöbet programını gör` : ''}"
+                    class="w-full text-left flex-1 min-h-0 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/70 dark:border-slate-800 ${hasTeacher ? 'hover:border-brand-blue/50 hover:bg-brand-blue/5 dark:hover:bg-brand-blue/15 cursor-pointer group' : 'cursor-default'} transition">
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue dark:text-blue-300 shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>${escapeHtml(item.area)}
                     </span>
-                    <span class="text-xs font-bold text-slate-800 dark:text-white truncate text-right">${escapeHtml(item.teacher || '—')}</span>
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                        <span class="text-xs font-bold text-slate-800 dark:text-white group-hover:text-brand-blue dark:group-hover:text-blue-300 truncate text-right transition">${escapeHtml(item.teacher || '—')}</span>
+                        ${hasTeacher ? '<span class="text-[10px] text-slate-400 group-hover:text-brand-blue dark:group-hover:text-blue-300 shrink-0">›</span>' : ''}
+                    </span>
+                </button>`;
+            }).join('');
+
+            container.querySelectorAll('button[data-duty-teacher]').forEach(btn => {
+                btn.addEventListener('click', () => openTeacherFinder(btn.dataset.dutyTeacher));
+            });
+        }
+
+        function normalizeTrText(str) {
+            return String(str || '').toLocaleLowerCase('tr-TR').trim();
+        }
+
+        function collectAllTeachersDirectory(nowDate) {
+            const now = nowDate || getEffectiveNow();
+            const isoKey = formatDateKey(now);
+            const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
+            const map = new Map();
+
+            const registerTeacher = (rawName) => {
+                const clean = String(rawName || '').trim();
+                if (!clean || clean === '-' || /rehberlik|yok|tatil/i.test(clean)) return;
+                if (clean.includes('/')) {
+                    clean.split('/').forEach(part => registerTeacher(part));
+                    return;
+                }
+                const key = normalizeTrText(clean);
+                if (!map.has(key)) {
+                    map.set(key, { name: clean, duties: [], lessonsByPeriod: {} });
+                }
+            };
+
+            // 1. Günlük nöbetçilerden topla
+            const dateDuties = state.dutyByDate?.[isoKey];
+            const dutyList = dateDuties || state.dutyByDay?.[dayIdx] || state.dutyByDay?.[String(dayIdx)] || [];
+            dutyList.forEach(d => {
+                if (!d?.teacher) return;
+                registerTeacher(d.teacher);
+                const key = normalizeTrText(d.teacher);
+                if (map.has(key)) map.get(key).duties.push(d.area);
+            });
+
+            // 2. Tüm sınıfların o günkü ders programından topla
+            const programs = state.classPrograms || {};
+            Object.entries(programs).forEach(([clsName, daysObj]) => {
+                const dayLessons = daysObj?.[dayIdx] || daysObj?.[String(dayIdx)] || [];
+                dayLessons.forEach((lesson, pIdx) => {
+                    if (!lesson?.teacher) return;
+                    const parts = String(lesson.teacher).split('/').map(s => s.trim()).filter(Boolean);
+                    parts.forEach(tName => {
+                        registerTeacher(tName);
+                        const key = normalizeTrText(tName);
+                        if (!map.has(key)) return;
+                        const entry = map.get(key);
+                        if (!entry.lessonsByPeriod[pIdx]) entry.lessonsByPeriod[pIdx] = [];
+                        entry.lessonsByPeriod[pIdx].push({
+                            className: clsName,
+                            subject: lesson.subject || 'Ders'
+                        });
+                    });
+                });
+            });
+
+            return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+        }
+
+        let selectedFinderTeacherKey = '';
+
+        function renderTeacherFinderModal(searchQuery = '') {
+            const now = getEffectiveNow();
+            const bell = computeBellState(now);
+            const schedule = state.schedule || [];
+            const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
+            const directory = collectAllTeachersDirectory(now);
+            const q = normalizeTrText(searchQuery);
+
+            document.getElementById('teacher-finder-subtitle').textContent = `${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${DAY_NAMES[dayIdx]} • Canlı Ders & Nöbet Rehberi`;
+            document.getElementById('btn-clear-teacher-search').classList.toggle('hidden', !q);
+
+            const filtered = q
+                ? directory.filter(t => {
+                    if (normalizeTrText(t.name).includes(q)) return true;
+                    if (t.duties.some(d => normalizeTrText(d).includes(q))) return true;
+                    return Object.values(t.lessonsByPeriod).some(arr =>
+                        arr.some(l => normalizeTrText(l.className).includes(q) || normalizeTrText(l.subject).includes(q))
+                    );
+                })
+                : directory;
+
+            if (filtered.length && (!selectedFinderTeacherKey || !filtered.some(t => normalizeTrText(t.name) === selectedFinderTeacherKey))) {
+                selectedFinderTeacherKey = normalizeTrText(filtered[0].name);
+            }
+
+            const chipsEl = document.getElementById('teacher-finder-chips');
+            chipsEl.innerHTML = filtered.slice(0, 24).map(t => {
+                const isSel = normalizeTrText(t.name) === selectedFinderTeacherKey;
+                const hasDuty = t.duties.length > 0;
+                return `<button type="button" data-pick-teacher="${escapeHtml(t.name)}"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 border transition flex items-center gap-1.5 ${isSel
+                        ? 'bg-brand-navy text-white border-brand-navy dark:bg-brand-blue dark:border-brand-blue shadow-sm'
+                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700'}">
+                    ${hasDuty ? '<span class="w-1.5 h-1.5 rounded-full bg-brand-teal shrink-0"></span>' : ''}
+                    <span>${escapeHtml(t.name)}</span>
+                </button>`;
+            }).join('');
+
+            chipsEl.querySelectorAll('button[data-pick-teacher]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedFinderTeacherKey = normalizeTrText(btn.dataset.pickTeacher);
+                    renderTeacherFinderModal(document.getElementById('inp-teacher-search').value);
+                });
+            });
+
+            const resultEl = document.getElementById('teacher-finder-result');
+            const teacherObj = filtered.find(t => normalizeTrText(t.name) === selectedFinderTeacherKey) || filtered[0];
+
+            if (!teacherObj) {
+                resultEl.innerHTML = `<div class="py-10 text-center text-xs font-semibold text-slate-400">Aramanızla eşleşen öğretmen veya şube bulunamadı.</div>`;
+                return;
+            }
+
+            // Anlık durum tespiti
+            const activeIdx = bell?.activePeriodId ? bell.activePeriodId - 1 : -1;
+            const activeLessons = activeIdx >= 0 ? (teacherObj.lessonsByPeriod[activeIdx] || []) : [];
+            let liveStatusTitle = 'Şu An Dersi Bulunmuyor (Boş Saat)';
+            let liveStatusBadge = 'BOŞ SAAT';
+            let liveStatusCls = 'bg-slate-100 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+
+            if (bell?.mode === 'lesson' && activeLessons.length) {
+                const clsStr = activeLessons.map(l => `${l.className} (${l.subject})`).join(' • ');
+                liveStatusTitle = `Şu An Derste: ${clsStr}`;
+                liveStatusBadge = `${activeIdx + 1}. DERS • CANLI`;
+                liveStatusCls = 'bg-brand-blue/10 dark:bg-brand-blue/20 border-brand-blue/40 text-brand-navy dark:text-white';
+            } else if ((bell?.mode === 'break' || bell?.mode === 'before') && activeLessons.length) {
+                const clsStr = activeLessons.map(l => `${l.className} (${l.subject})`).join(' • ');
+                liveStatusTitle = `Sıradaki Dersi (${activeIdx + 1}. Ders): ${clsStr}`;
+                liveStatusBadge = bell.mode === 'break' ? 'TENEFFÜS' : 'GÜN BAŞLIYOR';
+                liveStatusCls = 'bg-amber-50 dark:bg-amber-500/15 border-amber-300/60 dark:border-amber-500/30 text-amber-900 dark:text-amber-200';
+            } else if (teacherObj.duties.length) {
+                liveStatusTitle = `Bugün Nöbetçi: ${teacherObj.duties.join(', ')}`;
+                liveStatusBadge = 'NÖBETÇİ';
+                liveStatusCls = 'bg-brand-teal/15 dark:bg-brand-teal/20 border-brand-teal/40 text-emerald-900 dark:text-emerald-200';
+            }
+
+            const totalPeriodsCount = Object.keys(teacherObj.lessonsByPeriod).length;
+
+            resultEl.innerHTML = `
+                <!-- Öğretmen Özet Başlık Kartı -->
+                <div class="p-3.5 rounded-2xl border ${liveStatusCls} flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-brand-navy text-white dark:bg-brand-blue">${escapeHtml(liveStatusBadge)}</span>
+                            ${teacherObj.duties.length
+                                ? `<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-brand-teal text-brand-navy">🛡️ Nöbet Yeri: ${escapeHtml(teacherObj.duties.join(', '))}</span>`
+                                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Bugün Nöbeti Yok</span>`}
+                        </div>
+                        <div class="font-display font-extrabold text-base sm:text-lg text-brand-navy dark:text-white truncate">${escapeHtml(teacherObj.name)}</div>
+                        <div class="text-xs font-semibold opacity-90">${escapeHtml(liveStatusTitle)}</div>
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-white/80 dark:bg-[#0D111D]/80 border border-slate-200/70 dark:border-slate-700/70 text-center shrink-0">
+                        <div class="font-display font-extrabold text-base text-brand-blue dark:text-blue-300 leading-none">${totalPeriodsCount}</div>
+                        <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1">Bugünkü Ders</div>
+                    </div>
                 </div>
-            `).join('');
+
+                <!-- Gün Boyu 8 Derslik Çizelge -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${DAY_NAMES[dayIdx]} Günü Ders &amp; Sınıf Çizelgesi</span>
+                        <span class="text-[10.5px] font-semibold text-slate-400">8 Ders Saati</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${schedule.map((slot, idx) => {
+                            const lessons = teacherObj.lessonsByPeriod[idx] || [];
+                            const isCurrent = bell?.mode === 'lesson' && activeIdx === idx;
+                            const isNext = (bell?.mode === 'break' || bell?.mode === 'before') && activeIdx === idx;
+                            const cardCls = isCurrent
+                                ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+                                : isNext
+                                    ? 'bg-amber-50/90 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40 text-slate-900 dark:text-white'
+                                    : lessons.length
+                                        ? 'bg-slate-50 dark:bg-[#0F1422] border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-white'
+                                        : 'bg-slate-50/50 dark:bg-[#0F1422]/50 border-slate-200/40 dark:border-slate-800/60 text-slate-400 dark:text-slate-500';
+
+                            return `
+                            <div class="p-2.5 rounded-xl border ${cardCls} flex items-center justify-between gap-2 min-w-0">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[11px] font-extrabold">${escapeHtml(slot.name)}</span>
+                                        <span class="text-[10px] tabular-nums ${isCurrent ? 'text-blue-100' : 'text-slate-400'}">(${escapeHtml(slot.start)} - ${escapeHtml(slot.end)})</span>
+                                    </div>
+                                    <div class="text-xs font-bold truncate mt-0.5">
+                                        ${lessons.length ? escapeHtml(lessons.map(l => l.subject).join(' / ')) : 'Boş Ders'}
+                                    </div>
+                                </div>
+                                <div class="shrink-0">
+                                    ${lessons.length
+                                        ? `<span class="px-2.5 py-1 rounded-lg font-display font-extrabold text-xs ${isCurrent ? 'bg-white text-brand-navy' : 'bg-brand-navy text-white dark:bg-brand-blue'}">${escapeHtml(lessons.map(l => l.className).join(', '))}</span>`
+                                        : `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200/60 dark:bg-slate-800 text-slate-400">—</span>`}
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openTeacherFinder(initialTeacherName = '') {
+            const modal = document.getElementById('teacher-finder-modal');
+            const input = document.getElementById('inp-teacher-search');
+            if (initialTeacherName) {
+                selectedFinderTeacherKey = normalizeTrText(initialTeacherName);
+                input.value = '';
+            } else {
+                input.value = '';
+            }
+            renderTeacherFinderModal('');
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closeTeacherFinder() {
+            document.getElementById('teacher-finder-modal').classList.add('hidden');
         }
 
         function renderNotices() {
@@ -2057,8 +2342,14 @@
 
             grid.innerHTML = classNames.slice(currentClassPage * 4, currentClassPage * 4 + 4).map(cls => {
                 const lesson = (programs[cls]?.[dayIdx] || programs[cls]?.[String(dayIdx)] || [])[periodIdx] || { subject: 'Serbest', teacher: '-' };
-                return `<div class="rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/80 dark:border-slate-800 p-2.5 flex flex-col justify-between min-w-0 overflow-hidden"><div class="flex items-center justify-between gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-brand-navy dark:bg-brand-blue text-white font-display font-extrabold text-xs shrink-0">${escapeHtml(cls)}</span><span class="w-1.5 h-1.5 rounded-full ${bell?.mode === 'lesson' ? 'bg-brand-teal' : 'bg-slate-300'} shrink-0"></span></div><div class="min-w-0 mt-1"><div class="font-display font-bold text-xs sm:text-sm text-brand-navy dark:text-white truncate">${escapeHtml(lesson.subject || 'Ders Yok')}</div><div class="text-[11px] font-medium text-slate-500 dark:text-slate-300 truncate">${escapeHtml(lesson.teacher || '-')}</div></div></div>`;
+                const tName = String(lesson.teacher || '').trim();
+                const clickable = tName && tName !== '-' && !/rehberlik/i.test(tName);
+                return `<div ${clickable ? `data-class-teacher="${escapeHtml(tName.split('/')[0].trim())}"` : ''} title="${clickable ? `${escapeHtml(tName)} programını gör` : ''}" class="rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/80 dark:border-slate-800 p-2.5 flex flex-col justify-between min-w-0 overflow-hidden ${clickable ? 'hover:border-brand-blue/50 cursor-pointer transition' : ''}"><div class="flex items-center justify-between gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-brand-navy dark:bg-brand-blue text-white font-display font-extrabold text-xs shrink-0">${escapeHtml(cls)}</span><span class="w-1.5 h-1.5 rounded-full ${bell?.mode === 'lesson' ? 'bg-brand-teal' : 'bg-slate-300'} shrink-0"></span></div><div class="min-w-0 mt-1"><div class="font-display font-bold text-xs sm:text-sm text-brand-navy dark:text-white truncate">${escapeHtml(lesson.subject || 'Ders Yok')}</div><div class="text-[11px] font-medium text-slate-500 dark:text-slate-300 truncate">${escapeHtml(lesson.teacher || '-')}</div></div></div>`;
             }).join('');
+
+            grid.querySelectorAll('div[data-class-teacher]').forEach(card => {
+                card.addEventListener('click', () => openTeacherFinder(card.dataset.classTeacher));
+            });
         }
 
         function renderSlide() {
@@ -2173,6 +2464,9 @@
                 renderDailyQuizPanel(now);
             }
             if (activeRightPanel === 'world') renderWorldCenters();
+            if (!document.getElementById('teacher-finder-modal').classList.contains('hidden')) {
+                renderTeacherFinderModal(document.getElementById('inp-teacher-search').value);
+            }
         }
 
         function stripQrTooltips(container) {
@@ -2603,6 +2897,15 @@
                 window.location.reload();
             });
 
+            document.getElementById('btn-weather-refresh').addEventListener('click', () => fetchKayseriWeather(true));
+
+            document.getElementById('btn-theme').addEventListener('click', (e) => {
+                manualThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                state.theme = manualThemeOverride;
+                saveState();
+                applyTheme(getEffectiveNow(), e.currentTarget);
+            });
+
             document.getElementById('btn-fullscreen').addEventListener('click', async () => {
                 try {
                     if (!document.fullscreenEnabled) { showToast('Tam ekran modu bu önizleme penceresinde kısıtlıdır.', 'info'); return; }
@@ -2612,6 +2915,22 @@
             });
 
             document.getElementById('btn-settings').addEventListener('click', openQrLockModal);
+            document.getElementById('btn-teacher-finder').addEventListener('click', () => openTeacherFinder(''));
+            document.getElementById('btn-duty-search').addEventListener('click', () => openTeacherFinder(''));
+            document.getElementById('btn-close-teacher-finder').addEventListener('click', closeTeacherFinder);
+            document.getElementById('teacher-finder-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'teacher-finder-modal') closeTeacherFinder();
+            });
+            document.getElementById('inp-teacher-search').addEventListener('input', (e) => {
+                renderTeacherFinderModal(e.target.value);
+            });
+            document.getElementById('btn-clear-teacher-search').addEventListener('click', () => {
+                const inp = document.getElementById('inp-teacher-search');
+                inp.value = '';
+                renderTeacherFinderModal('');
+                inp.focus();
+            });
+
             document.getElementById('btn-close-qr-modal').addEventListener('click', closeQrLockModal);
             document.getElementById('btn-cancel-qr').addEventListener('click', closeQrLockModal);
             document.getElementById('btn-refresh-qr').addEventListener('click', generateQrChallenge);
@@ -2723,7 +3042,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { closeQrLockModal(); closeSettingsModal(); closeChangelogModal(); }
+                if (e.key === 'Escape') { closeQrLockModal(); closeSettingsModal(); closeChangelogModal(); closeTeacherFinder(); }
             });
 
             let resizeDebounce = null;
