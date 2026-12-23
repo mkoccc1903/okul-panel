@@ -174,7 +174,8 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .board-col > div {
-            animation: card-entrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: card-entrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform;
         }
         .col-left > div:nth-child(1)   { animation-delay: 0.04s; }
         .col-left > div:nth-child(2)   { animation-delay: 0.10s; }
@@ -207,6 +208,9 @@
 </head>
 <body class="bg-[#F1F5F9] dark:bg-[#0D111D] text-slate-900 dark:text-white">
 
+    <!-- Çoklu Atmosfer & Hava Fiziği Katmanı -->
+    <canvas id="snow-physics-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[45]" aria-hidden="true"></canvas>
+
     <!-- Tema Geçiş Dalga Efekti -->
     <div id="theme-wave-overlay" aria-hidden="true"></div>
 
@@ -217,13 +221,11 @@
     <div id="update-toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[75] hidden w-[94%] max-w-lg rounded-2xl bg-brand-navy/95 dark:bg-[#141928]/95 text-white border-2 border-brand-blue/60 shadow-2xl backdrop-blur-md overflow-hidden cursor-pointer group transition hover:scale-[1.01]">
         <div class="px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-brand-blue/25 text-blue-300 border border-brand-blue/40 flex items-center justify-center text-lg shrink-0">
-                    🚀
-                </div>
+                <div class="w-10 h-10 rounded-xl bg-brand-blue/25 text-blue-300 border border-brand-blue/40 flex items-center justify-center text-lg shrink-0">🚀</div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-brand-teal text-brand-navy">Yeni Sürüm</span>
-                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.037 stable</span>
+                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.045 stable</span>
                     </div>
                     <div id="update-banner-title" class="font-display font-extrabold text-sm text-white truncate mt-0.5">Yeni güncelleme hazır • Yenilemek için dokun</div>
                     <div id="update-banner-summary" class="text-[11px] text-slate-300 truncate">Sürüm notlarını incelemek ve panoyu güncellemek için dokunun.</div>
@@ -245,9 +247,9 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h3 class="font-display font-extrabold text-base text-brand-navy dark:text-white truncate">Sürüm Notları &amp; Değişiklik Kaydı</h3>
-                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.037 stable</span>
+                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.045 stable</span>
                         </div>
-                        <p id="changelog-release-date" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cihangir Okulları Dijital Pano Sistemi • Resmi Güncelleme Bülteni</p>
+                        <p id="changelog-release-date" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cihangir Okulları Dijital Pano Sistemi • Otomatik Denetim: 15 dk</p>
                     </div>
                 </div>
                 <button id="btn-close-changelog" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition shrink-0">✕</button>
@@ -255,11 +257,16 @@
 
             <div id="changelog-body" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs thin-scroll"></div>
 
-            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1422] flex items-center justify-between gap-2 shrink-0">
-                <button id="btn-changelog-later" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">Kapat</button>
-                <button id="btn-changelog-reload" type="button" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-blue hover:bg-blue-600 text-white shadow-sm transition flex items-center gap-1.5">
-                    <span>↻</span><span>Şimdi Yenile ve Uygula</span>
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1422] flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button id="btn-manual-update-check" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-teal/15 hover:bg-brand-teal/25 text-emerald-700 dark:text-brand-teal border border-brand-teal/30 transition flex items-center gap-1.5">
+                    <span>🔍</span><span>Güncellemeyi Denetle</span>
                 </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-changelog-later" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">Kapat</button>
+                    <button id="btn-changelog-reload" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-blue hover:bg-blue-600 text-white shadow-sm transition flex items-center gap-1.5">
+                        <span>↻</span><span>Sayfayı Yenile</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -318,15 +325,25 @@
 
                 <div class="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800">
                     <div id="header-date" class="hidden sm:block text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                        22 Aralık Salı
+                        23 Aralık Çarşamba
                     </div>
                     <div class="hidden sm:block w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
                     <div id="header-clock" class="clock-fluid font-display font-extrabold text-brand-navy dark:text-white tracking-tight leading-none">
-                        14:58:00
+                        14:16:00
                     </div>
                 </div>
 
                 <div class="flex items-center gap-1.5">
+                    <div class="flex items-center rounded-xl bg-sky-500/10 dark:bg-sky-400/15 border border-sky-400/30 overflow-hidden">
+                        <button id="btn-snow-toggle" type="button" title="Atmosfer Efektini Değiştir (Oto / Bulut / Kar / Yağmur / Sis / Rüzgâr / Güneş / Kapalı)" class="h-9 px-2.5 flex items-center justify-center gap-1 text-sky-600 dark:text-sky-300 hover:bg-sky-500/15 transition">
+                            <span id="snow-toggle-icon" class="text-sm leading-none">🔄</span>
+                            <span id="snow-mode-label" class="hidden sm:inline text-[10px] font-extrabold uppercase tracking-tight">Oto</span>
+                        </button>
+                        <button id="btn-snow-speed" type="button" title="Atmosfer Efekt Hızını Değiştir (1x / 1.5x / 2.5x / 4x)" class="h-9 px-2 border-l border-sky-400/25 text-[10px] font-mono font-extrabold text-sky-700 dark:text-sky-200 hover:bg-sky-500/20 transition">
+                            1.5x
+                        </button>
+                    </div>
+
                     <button id="btn-theme" type="button" title="Açık / Koyu Tema" class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition">
                         <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -464,7 +481,7 @@
                             <button id="btn-duty-search" type="button" title="Öğretmen & Sınıf Bulucu" class="w-6 h-6 rounded-lg flex items-center justify-center bg-slate-100 hover:bg-brand-blue hover:text-white dark:bg-slate-800 dark:hover:bg-brand-blue text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </button>
-                            <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">22 Aralık Nöbeti</span>
+                            <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">23 Aralık Nöbeti</span>
                         </div>
                     </div>
                     <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
@@ -513,7 +530,7 @@
 
             <div id="app-version-badge" title="Sürüm Notlarını (Changelog) Görüntüle" class="h-full px-3 bg-[#121726] hover:bg-[#1a2238] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 hover:text-white flex items-center gap-1.5 shrink-0 z-10 cursor-pointer select-none transition">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.038 stable</span>
+                <span id="app-version-text">v2.045 stable</span>
             </div>
         </footer>
     </div>
@@ -536,18 +553,16 @@
                 </button>
             </div>
 
-            <!-- Arama & Hızlı Öğretmen Çipleri -->
             <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141928] space-y-2.5 shrink-0">
                 <div class="relative">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input id="inp-teacher-search" type="text" autocomplete="off" placeholder="Öğretmen adı, branş veya şube ara (Örn: Bekir, 7-A, Matematik)..."
+                    <input id="inp-teacher-search" type="text" autocomplete="off" placeholder="Öğretmen adı, branş veya şube ara (Örn: Bekir, Ayşe, 7-A, Matematik)..."
                         class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     <button id="btn-clear-teacher-search" type="button" title="Aramayı Temizle" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs font-bold">✕</button>
                 </div>
                 <div id="teacher-finder-chips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 thin-scroll"></div>
             </div>
 
-            <!-- Seçili Öğretmen Canlı Durum & Günlük Program Çizelgesi -->
             <div id="teacher-finder-result" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 thin-scroll"></div>
         </div>
     </div>
@@ -700,6 +715,43 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Dinamik Hava & Atmosfer Fiziği Kontrolü -->
+                    <div class="p-4 rounded-2xl bg-sky-500/5 dark:bg-sky-400/10 border border-sky-400/30 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-slate-800 dark:text-white text-sm">Dinamik Atmosfer &amp; Hava Fiziği</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-300">Canlı hava durumuna göre otomatik değişir veya buradan özel mod seçilebilir.</div>
+                            </div>
+                            <select id="inp-weather-fx-mode" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-navy dark:text-white">
+                                <option value="auto">🔄 Otomatik (Canlı Hava)</option>
+                                <option value="cloudy">☁️ Bulutlu (Süzülen Bulutlar)</option>
+                                <option value="snow">❄️ Kar Yağışı &amp; Birikim</option>
+                                <option value="rain">🌧️ Yağmur &amp; Su Göleti</option>
+                                <option value="fog">🌫️ Sisli &amp; Puslu Hava</option>
+                                <option value="wind">💨 Rüzgârlı &amp; Fırtına</option>
+                                <option value="sunny">☀️ Güneşli &amp; Işık Hüzmesi</option>
+                                <option value="off">⛔ Kapalı</option>
+                            </select>
+                        </div>
+                        <div class="pt-2 border-t border-sky-400/20 flex items-center justify-between gap-3">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Efekt Hızı &amp; Şiddeti</span>
+                            <div class="flex items-center gap-2.5 flex-1 max-w-xs">
+                                <input id="inp-snow-speed" type="range" min="0.5" max="4" step="0.25" value="1.5" class="flex-1 accent-sky-500">
+                                <span id="lbl-snow-speed" class="font-mono font-extrabold text-xs text-sky-600 dark:text-sky-300 w-10 text-right">1.5x</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-sky-400/20 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Rüzgârda Widget Salınımı</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Rüzgârlı/fırtınalı havada kartlar fiziksel olarak yan yatar ve salınır.</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input id="inp-widget-wind-sway" type="checkbox" class="sr-only peer">
+                                <div class="w-10 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
+                            </label>
                         </div>
                     </div>
 
@@ -960,14 +1012,15 @@
 
                 <!-- SEKME 8: GELİŞTİRİCİLER -->
                 <div id="tab-developers" class="tab-panel hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-brand-navy text-white flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-brand-navy text-white flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <div class="font-display font-extrabold text-sm">Cihangir Okulları Dijital Pano Sistemi</div>
-                            <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Ortaokul Bilişim &amp; Yazılım Ekibi</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Kayseri Merkez Kampüs • Otomatik Güncelleme Denetimi: Her 15 Dk</div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
+                            <button id="btn-dev-check-update" type="button" class="px-3 py-1.5 rounded-xl bg-brand-teal/20 hover:bg-brand-teal/30 text-brand-teal border border-brand-teal/30 text-xs font-bold transition">Güncellemeyi Denetle</button>
                             <button id="btn-open-changelog-from-dev" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Sürüm Notları</button>
-                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.037 stable</span>
+                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.045 stable</span>
                         </div>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -987,58 +1040,48 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 38;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2036';
+        const APP_VERSION_MINOR = 45;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2045';
         const SEEN_VERSION_KEY = 'cihangir_pano_seen_version';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         const CHANGELOG_RELEASES = [
             {
-                version: 'v2.038 stable',
+                version: 'v2.045 stable',
                 date: '23 Aralık 2026',
-                title: 'Öğretmen & Sınıf Bulucu (Canlı Rehber)',
+                title: 'Bulutlu Havada Süzülen Bulutlar & Widget Rüzgâr Salınımı',
                 added: [
-                    'Nöbetçi listesindeki herhangi bir öğretmenin adına, üst çubuktaki "Öğretmen Bul" düğmesine veya arama simgesine dokunulduğunda açılan Öğretmen & Sınıf Bulucu (Canlı Rehber) eklendi.',
-                    'Seçilen öğretmenin şu an hangi sınıfta derste olduğu, sıradaki dersi, gün boyu tüm 8 derslik sınıf programı ve o günkü nöbet yeri tek pencerede listelendi.',
-                    'Şube kartlarına tıklandığında ilgili dersin öğretmenine doğrudan rehber üzerinden erişim sağlandı.'
+                    'Bulutlu ve parçalı bulutlu havalarda widget kartlarının üzerinden yumuşak gölgeli çok katmanlı bulut kümelerinin süzülerek geçmesi eklendi.',
+                    'Üst çubuktaki atmosfer seçicisine ve Ayarlar menüsüne "☁️ Bulutlu" modu eklendi.'
                 ],
                 changed: [
-                    'Günün Nöbetçileri satırları etkileşimli hale getirilerek tek dokunuşla öğretmen programına bağlandı.'
+                    'Kart açılış animasyonunun CSS transform kilidi kaldırılarak rüzgârlı ve fırtınalı havalarda widget kartlarının fiziksel olarak yan yatıp salınması düzeltildi.'
                 ],
                 removed: []
             },
             {
-                version: 'v2.037 stable',
-                date: '22 Aralık 2026',
-                title: 'Güncelleme Bildirim Sistemi & Resmi Sürüm Notları',
+                version: 'v2.044 stable',
+                date: '23 Aralık 2026',
+                title: '15 Dakikalık Otomatik Yenileme & Manuel Güncelleme Denetimi',
                 added: [
-                    'Yeni sürüm yayınlandığında veya arka planda güncelleme algılandığında ekranın üst kısmında "Yenilemek için dokun" bildirim çubuğu eklendi.',
-                    'Eklenen, iyileştirilen ve kaldırılan özellikleri resmi dille listeleyen Sürüm Notları (Changelog) penceresi eklendi.',
-                    'Alt çubuktaki sürüm rozetine dokunarak geçmiş tüm sürüm kayıtlarına doğrudan erişim sağlandı.'
+                    'Arka planda her 15 dakikada bir yeni sürüm denetimi yapan ve yeni sürüm algılandığında sayfayı otomatik yenileyen güncelleme sistemi eklendi.',
+                    'Sürüm Notları (Changelog) penceresine ve Ayarlar → Geliştiriciler sekmesine "Güncellemeyi Denetle" manuel kontrol düğmesi eklendi.'
                 ],
                 changed: [
-                    '4K ve yüksek çözünürlüklü ekranlarda Yemek Menüsü panelinin kaydırma çubuğu oluşturmadan tek ekrana tam sığması sağlandı.',
-                    'Günün Nöbetçileri listesi sayfalama olmadan tek parça halinde dengeli yerleşime geçirildi.'
+                    'Çoklu Atmosfer ve Hava Fiziği Motoru tek parça temiz mimariyle kararlı hale getirildi.'
                 ],
-                removed: [
-                    'Günün Nöbetçileri kartındaki gereksiz sayfalama bölünmesi ve alt boşluk kaldırıldı.',
-                    'Yemek Menüsü panelindeki sabit yükseklik kaynaklı dikey taşma kaldırıldı.'
-                ]
+                removed: []
             },
             {
-                version: 'v2.036 stable',
-                date: '22 Aralık 2026',
-                title: 'Uyarlanabilir Ekran Ölçekleme & Yemek Menüsü Arayüzü',
+                version: 'v2.038 stable',
+                date: '23 Aralık 2026',
+                title: 'Öğretmen & Sınıf Bulucu (Canlı Rehber) & Ayşe Demirbilek Yağmur',
                 added: [
-                    'Mobil, tablet, 1080p ve 4K ekran çözünürlüklerine göre tipografi ve boşlukları otomatik dengeleyen ölçekleme algoritması devreye alındı.',
-                    'Geliştirici ekibi listesine yeni ekip üyeleri eklendi ve avatar yüz hizalama ayarları sunuldu.'
+                    'Nöbetçi listesindeki herhangi bir öğretmenin adına veya "Öğretmen Bul" düğmesine dokunulduğunda açılan canlı ders ve nöbet rehberi eklendi.',
+                    'AYH kısaltması Ayşe Demirbilek Yağmur olarak tanımlandı.'
                 ],
-                changed: [
-                    'Yemek Menüsü kartı, günün ana yemeğini öne çıkaran modern kart tasarımıyla yenilendi.'
-                ],
-                removed: [
-                    'Üçüncü parti HTML kazıyıcı bağımlılıkları kaldırılarak doğrudan çift istasyonlu meteoroloji doğrulamasına geçildi.'
-                ]
+                changed: [],
+                removed: []
             }
         ];
 
@@ -1051,7 +1094,7 @@
             const currentVer = targetVersion || formatAppVersion();
             const latest = CHANGELOG_RELEASES[0];
             document.getElementById('changelog-version-pill').textContent = currentVer;
-            document.getElementById('changelog-release-date').textContent = `Cihangir Okulları Dijital Pano Sistemi • Yayın Tarihi: ${latest?.date || ''}`;
+            document.getElementById('changelog-release-date').textContent = `Cihangir Okulları Dijital Pano Sistemi • Yayın Tarihi: ${latest?.date || ''} • Oto Denetim: 15 dk`;
 
             document.getElementById('changelog-body').innerHTML = CHANGELOG_RELEASES.map((rel, idx) => `
                 <div class="p-4 rounded-2xl ${idx === 0 ? 'bg-brand-blue/5 dark:bg-brand-blue/10 border border-brand-blue/30' : 'bg-slate-50 dark:bg-[#0F1422] border border-slate-200 dark:border-slate-800'} space-y-3">
@@ -1065,30 +1108,9 @@
                         </div>
                         <span class="text-[11px] font-semibold text-slate-400 shrink-0">${escapeHtml(rel.date)}</span>
                     </div>
-
-                    ${rel.added?.length ? `
-                    <div class="space-y-1">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-brand-teal">✦ Eklenen Özellikler</div>
-                        <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
-                            ${rel.added.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-                        </ul>
-                    </div>` : ''}
-
-                    ${rel.changed?.length ? `
-                    <div class="space-y-1">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blue dark:text-blue-300">✦ İyileştirmeler ve Düzenlemeler</div>
-                        <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
-                            ${rel.changed.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-                        </ul>
-                    </div>` : ''}
-
-                    ${rel.removed?.length ? `
-                    <div class="space-y-1">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-red dark:text-red-300">✦ Kaldırılan Bileşenler</div>
-                        <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
-                            ${rel.removed.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-                        </ul>
-                    </div>` : ''}
+                    ${rel.added?.length ? `<div class="space-y-1"><div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-brand-teal">✦ Eklenen Özellikler</div><ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">${rel.added.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
+                    ${rel.changed?.length ? `<div class="space-y-1"><div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blue dark:text-blue-300">✦ İyileştirmeler ve Düzenlemeler</div><ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">${rel.changed.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
+                    ${rel.removed?.length ? `<div class="space-y-1"><div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-red dark:text-red-300">✦ Kaldırılan Bileşenler</div><ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">${rel.removed.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
                 </div>
             `).join('');
         }
@@ -1113,6 +1135,44 @@
             document.getElementById('update-toast-banner').classList.remove('hidden');
         }
 
+        async function runUpdateCheck(isManual = false) {
+            if (isManual) showToast('Güncellemeler denetleniyor...', 'info');
+            if (!window.location.protocol.startsWith('http')) {
+                if (isManual) showToast(`Sistem güncel (${formatAppVersion()}). Yerel modda çalışılıyor.`, 'success');
+                return false;
+            }
+            try {
+                const res = await fetch(`${window.location.pathname}?_chk=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) {
+                    if (isManual) showToast('Sunucuya bağlanılamadı, mevcut sürüm aktif.', 'info');
+                    return false;
+                }
+                const html = await res.text();
+                const majMatch = html.match(/const\s+APP_VERSION_MAJOR\s*=\s*(\d+)/);
+                const minMatch = html.match(/const\s+APP_VERSION_MINOR\s*=\s*(\d+)/);
+                if (majMatch && minMatch) {
+                    const remoteMajor = parseInt(majMatch[1], 10);
+                    const remoteMinor = parseInt(minMatch[1], 10);
+                    if (remoteMajor > APP_VERSION_MAJOR || (remoteMajor === APP_VERSION_MAJOR && remoteMinor > APP_VERSION_MINOR)) {
+                        const padded = String(remoteMinor).padStart(3, '0').replace(/0+$/, '');
+                        const remoteVer = padded ? `v${remoteMajor}.${padded} stable` : `v${remoteMajor} stable`;
+                        showUpdateNotification(remoteVer, 'Yeni sürüm algılandı! Sayfa otomatik yenileniyor...');
+                        showToast(`Yeni sürüm (${remoteVer}) bulundu, sayfa yenileniyor...`, 'success');
+                        setTimeout(() => {
+                            try { localStorage.setItem(SEEN_VERSION_KEY, remoteVer); } catch (e) {}
+                            window.location.reload();
+                        }, 2500);
+                        return true;
+                    }
+                }
+                if (isManual) showToast(`Pano zaten en güncel sürümde (${formatAppVersion()}).`, 'success');
+                return false;
+            } catch (e) {
+                if (isManual) showToast(`Denetim tamamlandı: ${formatAppVersion()} aktif.`, 'info');
+                return false;
+            }
+        }
+
         function checkForAppUpdates() {
             const currentVer = formatAppVersion();
             try {
@@ -1123,31 +1183,9 @@
             } catch (e) {
                 showUpdateNotification(currentVer, CHANGELOG_RELEASES[0]?.title);
             }
-
-            // Sunucu üzerinde barındırıldığında arka planda yeni sürüm yayınlanıp yayınlanmadığını denetler
-            if (window.location.protocol.startsWith('http')) {
-                setInterval(async () => {
-                    try {
-                        const res = await fetch(`${window.location.pathname}?_chk=${Date.now()}`, { cache: 'no-store' });
-                        if (!res.ok) return;
-                        const html = await res.text();
-                        const majMatch = html.match(/const\s+APP_VERSION_MAJOR\s*=\s*(\d+)/);
-                        const minMatch = html.match(/const\s+APP_VERSION_MINOR\s*=\s*(\d+)/);
-                        if (majMatch && minMatch) {
-                            const remoteMinor = parseInt(minMatch[1], 10);
-                            const remoteMajor = parseInt(majMatch[1], 10);
-                            if (remoteMajor > APP_VERSION_MAJOR || (remoteMajor === APP_VERSION_MAJOR && remoteMinor > APP_VERSION_MINOR)) {
-                                const padded = String(remoteMinor).padStart(3, '0').replace(/0+$/, '');
-                                const remoteVer = padded ? `v${remoteMajor}.${padded} stable` : `v${remoteMajor} stable`;
-                                showUpdateNotification(remoteVer, 'Sistemde yeni bir sürüm yayınlandı. Uygulamak için dokunun.');
-                            }
-                        }
-                    } catch (e) {}
-                }, 5 * 60 * 1000);
-            }
+            setInterval(() => runUpdateCheck(false), 15 * 60 * 1000);
         }
 
-        // Kampüs Tam Koordinatı: 38°45'08.4"N 35°29'08.0"E
         const CAMPUS_LAT = 38.752333;
         const CAMPUS_LON = 35.485556;
 
@@ -1185,7 +1223,6 @@
             const w = window.innerWidth || document.documentElement.clientWidth || 1440;
             const h = window.innerHeight || document.documentElement.clientHeight || 820;
             const root = document.documentElement;
-
             let scale = 1;
             if (w >= 1025 && h >= 580) {
                 const wRatio = w / 1440;
@@ -1196,17 +1233,11 @@
             } else {
                 scale = Math.max(0.88, Math.min(1.0, w / 410));
             }
-
-            const gap = Math.round(Math.max(10, Math.min(26, 14 * scale)));
-            const pad = Math.round(Math.max(10, Math.min(28, 14 * scale)));
-            const headerH = Math.round(Math.max(58, Math.min(124, 68 * scale)));
-            const footerH = Math.round(Math.max(38, Math.min(76, 42 * scale)));
-
             root.style.setProperty('--ui-scale', scale.toFixed(3));
-            root.style.setProperty('--board-gap', `${gap}px`);
-            root.style.setProperty('--board-pad', `${pad}px`);
-            root.style.setProperty('--header-h', `${headerH}px`);
-            root.style.setProperty('--footer-h', `${footerH}px`);
+            root.style.setProperty('--board-gap', `${Math.round(Math.max(10, Math.min(26, 14 * scale)))}px`);
+            root.style.setProperty('--board-pad', `${Math.round(Math.max(10, Math.min(28, 14 * scale)))}px`);
+            root.style.setProperty('--header-h', `${Math.round(Math.max(58, Math.min(124, 68 * scale)))}px`);
+            root.style.setProperty('--footer-h', `${Math.round(Math.max(38, Math.min(76, 42 * scale)))}px`);
         }
 
         function buildDefaultClassPrograms() {
@@ -1222,7 +1253,7 @@
                 'MK': 'Mehmet Koç', 'HM': 'Hümeyra Mutlu', 'PY': 'Pembe Yürüm', 'SE': 'Selma Ersem',
                 'ZB': 'Zeynep Birsen Güven', 'MÇ': 'Murat Çobanoğlu', 'MC': 'Murat Çobanoğlu',
                 'BEÖ': 'Bulut Efe Öztürk', 'MM': 'Mustafa Mavuşgil', 'ÖFG': 'Ömer Faruk Güngör',
-                'KA': 'Kazım Altınöz', 'HY': 'Handan Yerer'
+                'KA': 'Kazım Altınöz', 'HY': 'Handan Yerer', 'AYH': 'Ayşe Demirbilek Yağmur'
             };
             function resolveTeacher(code, subjCode) {
                 if (!code) return '';
@@ -1326,6 +1357,9 @@
 
         const DEFAULT_STATE = {
             theme: 'light',
+            weatherFxMode: 'auto',
+            weatherFxSpeed: 1.5,
+            widgetWindSway: true,
             qrProtection: true,
             silentBellBanner: true,
             autoDark: { enabled: true, byWeather: true, byTime: true, startTime: '17:30', endTime: '07:30' },
@@ -1336,7 +1370,7 @@
             weatherText: 'Kayseri Kampüs • 3°C • Bulutlu',
             customLogo: '',
             developerProfiles: {},
-            simulation: { enabled: false, dayIdx: 2, time: '09:15' },
+            simulation: { enabled: false, dayIdx: 3, time: '09:15' },
             intervals: { slideSec: 12, panelSec: 12, newsMin: 30 },
             schedule: [
                 { id: 1, name: '1. Ders', start: '09:00', end: '09:40' },
@@ -1462,6 +1496,7 @@
         const RIGHT_PANELS = ['notices', 'news', 'menu', 'world', 'quiz'];
 
         let currentWeatherCode = 3;
+        let currentWindSpeedKmh = 12;
         let manualThemeOverride = null;
         let toastTimer = null;
         let silentBannerTimer = null;
@@ -1490,6 +1525,9 @@
             return {
                 ...def,
                 ...raw,
+                weatherFxMode: raw.weatherFxMode || def.weatherFxMode,
+                weatherFxSpeed: Number.isFinite(Number(raw.weatherFxSpeed)) ? Number(raw.weatherFxSpeed) : def.weatherFxSpeed,
+                widgetWindSway: raw.widgetWindSway !== undefined ? Boolean(raw.widgetWindSway) : def.widgetWindSway,
                 silentBellBanner: raw.silentBellBanner !== undefined ? Boolean(raw.silentBellBanner) : def.silentBellBanner,
                 developerProfiles: { ...def.developerProfiles, ...(raw.developerProfiles || {}) },
                 autoDark: { ...def.autoDark, ...(raw.autoDark || {}) },
@@ -1554,7 +1592,7 @@
             if (!state.simulation?.enabled) return realNow;
             const [hh, mm] = (state.simulation.time || '09:15').split(':').map(n => parseInt(n, 10) || 0);
             const simDate = new Date(realNow);
-            const targetDay = parseInt(state.simulation.dayIdx, 10) || 2;
+            const targetDay = parseInt(state.simulation.dayIdx, 10) || 3;
             simDate.setDate(simDate.getDate() + (targetDay - simDate.getDay()));
             simDate.setHours(hh, mm, realNow.getSeconds(), 0);
             return simDate;
@@ -1675,10 +1713,11 @@
                 const data = await res.json();
                 const first = data?.properties?.timeseries?.[0]?.data;
                 const temp = first?.instant?.details?.air_temperature;
+                const windMs = first?.instant?.details?.wind_speed;
                 const sym = first?.next_1_hours?.summary?.symbol_code || first?.next_6_hours?.summary?.symbol_code || '';
                 if (!Number.isFinite(temp)) return null;
                 const sky = decodeMetNorwaySymbol(sym);
-                return { temp, ...sky };
+                return { temp, windKmh: Number.isFinite(windMs) ? Math.round(windMs * 3.6) : null, ...sky };
             } catch (e) {
                 return null;
             }
@@ -1694,11 +1733,12 @@
             }
             try {
                 const [omRes, metInfo] = await Promise.all([
-                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover&models=best_match&timezone=Europe%2FIstanbul`).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CAMPUS_LAT}&longitude=${CAMPUS_LON}&current=temperature_2m,weather_code,precipitation,cloud_cover,wind_speed_10m&models=best_match&timezone=Europe%2FIstanbul`).then(r => r.ok ? r.json() : null).catch(() => null),
                     fetchMetNorwayPoint(CAMPUS_LAT, CAMPUS_LON)
                 ]);
 
                 const omTemp = omRes?.current?.temperature_2m;
+                const omWind = omRes?.current?.wind_speed_10m;
                 const omVerified = omRes?.current
                     ? decodeVerifiedWeather(omRes.current.weather_code ?? 3, omRes.current.precipitation ?? 0, omRes.current.cloud_cover ?? 75)
                     : null;
@@ -1717,6 +1757,9 @@
                 if (finalTemp === null) throw new Error('No weather data');
 
                 currentWeatherCode = finalSky.code;
+                if (Number.isFinite(omWind)) currentWindSpeedKmh = Math.round(omWind);
+                else if (metInfo && Number.isFinite(metInfo.windKmh)) currentWindSpeedKmh = metInfo.windKmh;
+
                 iconEl.textContent = finalSky.icon;
                 textEl.textContent = `Kayseri Kampüs • ${finalTemp}°C • ${finalSky.label}`;
                 applyTheme();
@@ -1735,9 +1778,7 @@
                     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,precipitation,cloud_cover&models=best_match`).then(r => r.ok ? r.json() : null).catch(() => null),
                     Promise.all(WORLD_CENTERS.map(c => fetchMetNorwayPoint(c.lat, c.lon)))
                 ]);
-
                 const omList = Array.isArray(omBatch) ? omBatch : (omBatch ? [omBatch] : []);
-
                 WORLD_CENTERS.forEach((city, idx) => {
                     const met = metList[idx];
                     const omEntry = omList[idx]?.current;
@@ -1745,7 +1786,6 @@
                     const omSky = omEntry
                         ? decodeVerifiedWeather(omEntry.weather_code ?? 2, omEntry.precipitation ?? 0, omEntry.cloud_cover ?? 50)
                         : null;
-
                     if (met && Number.isFinite(omTemp)) {
                         city.temp = Math.round((met.temp * 0.55) + (omTemp * 0.45));
                         city.icon = met.icon;
@@ -1896,7 +1936,6 @@
                 }
             };
 
-            // 1. Günlük nöbetçilerden topla
             const dateDuties = state.dutyByDate?.[isoKey];
             const dutyList = dateDuties || state.dutyByDay?.[dayIdx] || state.dutyByDay?.[String(dayIdx)] || [];
             dutyList.forEach(d => {
@@ -1906,7 +1945,6 @@
                 if (map.has(key)) map.get(key).duties.push(d.area);
             });
 
-            // 2. Tüm sınıfların o günkü ders programından topla
             const programs = state.classPrograms || {};
             Object.entries(programs).forEach(([clsName, daysObj]) => {
                 const dayLessons = daysObj?.[dayIdx] || daysObj?.[String(dayIdx)] || [];
@@ -1958,7 +1996,7 @@
             }
 
             const chipsEl = document.getElementById('teacher-finder-chips');
-            chipsEl.innerHTML = filtered.slice(0, 24).map(t => {
+            chipsEl.innerHTML = filtered.slice(0, 28).map(t => {
                 const isSel = normalizeTrText(t.name) === selectedFinderTeacherKey;
                 const hasDuty = t.duties.length > 0;
                 return `<button type="button" data-pick-teacher="${escapeHtml(t.name)}"
@@ -1985,7 +2023,6 @@
                 return;
             }
 
-            // Anlık durum tespiti
             const activeIdx = bell?.activePeriodId ? bell.activePeriodId - 1 : -1;
             const activeLessons = activeIdx >= 0 ? (teacherObj.lessonsByPeriod[activeIdx] || []) : [];
             let liveStatusTitle = 'Şu An Dersi Bulunmuyor (Boş Saat)';
@@ -2011,7 +2048,6 @@
             const totalPeriodsCount = Object.keys(teacherObj.lessonsByPeriod).length;
 
             resultEl.innerHTML = `
-                <!-- Öğretmen Özet Başlık Kartı -->
                 <div class="p-3.5 rounded-2xl border ${liveStatusCls} flex flex-wrap items-center justify-between gap-3">
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -2029,7 +2065,6 @@
                     </div>
                 </div>
 
-                <!-- Gün Boyu 8 Derslik Çizelge -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between px-1">
                         <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${DAY_NAMES[dayIdx]} Günü Ders &amp; Sınıf Çizelgesi</span>
@@ -2135,24 +2170,9 @@
                 badgeCls: 'bg-amber-500/15 text-amber-700 dark:bg-amber-400/20 dark:text-amber-300 border-amber-400/30'
             });
             sideItems.push(
-                {
-                    icon: '🥣',
-                    label: 'Çorba',
-                    val: m.soup,
-                    badgeCls: 'bg-orange-500/15 text-orange-700 dark:bg-orange-400/20 dark:text-orange-300 border-orange-400/30'
-                },
-                {
-                    icon: '🥗',
-                    label: 'Yan Lezzet',
-                    val: m.side,
-                    badgeCls: 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300 border-emerald-400/30'
-                },
-                {
-                    icon: '🍎',
-                    label: 'Tatlı & İçecek',
-                    val: m.extra,
-                    badgeCls: 'bg-rose-500/15 text-rose-700 dark:bg-rose-400/20 dark:text-rose-300 border-rose-400/30'
-                }
+                { icon: '🥣', label: 'Çorba', val: m.soup, badgeCls: 'bg-orange-500/15 text-orange-700 dark:bg-orange-400/20 dark:text-orange-300 border-orange-400/30' },
+                { icon: '🥗', label: 'Yan Lezzet', val: m.side, badgeCls: 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300 border-emerald-400/30' },
+                { icon: '🍎', label: 'Tatlı & İçecek', val: m.extra, badgeCls: 'bg-rose-500/15 text-rose-700 dark:bg-rose-400/20 dark:text-rose-300 border-rose-400/30' }
             );
 
             document.getElementById('daily-menu-panel').innerHTML = `
@@ -2164,7 +2184,6 @@
                     <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:bg-brand-teal/15 dark:text-brand-teal border border-emerald-500/25">Afiyet Olsun</span>
                 </div>
 
-                <!-- Öne Çıkan Ana Yemek Kartı -->
                 <div class="relative rounded-xl overflow-hidden bg-gradient-to-r from-[#1B2033] via-[#233258] to-[#0E4A45] text-white px-3 py-1.5 border border-brand-teal/35 shadow-sm shrink-0">
                     <div class="absolute -right-4 -bottom-4 text-4xl opacity-15 select-none pointer-events-none">🍽️</div>
                     <div class="flex items-center justify-between gap-2 relative z-10">
@@ -2178,7 +2197,6 @@
                     </div>
                 </div>
 
-                <!-- Diğer Öğünler Izgarası -->
                 <div class="flex-1 min-h-0 flex flex-col justify-between gap-1">
                     ${sideItems.map(r => `
                         <div class="flex-1 min-h-0 flex items-center justify-between gap-2 px-2.5 py-0.5 rounded-xl bg-slate-50/90 dark:bg-[#0F1422] border border-slate-200/75 dark:border-slate-800/90 hover:border-brand-teal/40 transition">
@@ -2616,12 +2634,7 @@
                     const field = slider.dataset.field;
                     const base = DEVELOPERS_LIST.find(d => d.id === id) || {};
                     if (!modalDevProfilesDraft[id]) {
-                        modalDevProfilesDraft[id] = {
-                            photo: base.photo || '',
-                            focusX: base.focusX ?? 50,
-                            focusY: base.focusY ?? 45,
-                            zoom: base.zoom ?? 1.25
-                        };
+                        modalDevProfilesDraft[id] = { photo: base.photo || '', focusX: base.focusX ?? 50, focusY: base.focusY ?? 45, zoom: base.zoom ?? 1.25 };
                     }
                     modalDevProfilesDraft[id][field] = parseFloat(slider.value);
                     renderModalDevelopers();
@@ -2636,12 +2649,7 @@
                     const r = new FileReader();
                     r.onload = () => {
                         const base = DEVELOPERS_LIST.find(d => d.id === id) || {};
-                        modalDevProfilesDraft[id] = {
-                            photo: String(r.result || ''),
-                            focusX: base.focusX ?? 30,
-                            focusY: base.focusY ?? 54,
-                            zoom: base.zoom ?? 2.35
-                        };
+                        modalDevProfilesDraft[id] = { photo: String(r.result || ''), focusX: base.focusX ?? 30, focusY: base.focusY ?? 54, zoom: base.zoom ?? 2.35 };
                         renderModalDevelopers();
                         showToast('Fotoğraf seçildi ve yüz hizalaması uygulandı.', 'success');
                     };
@@ -2758,6 +2766,11 @@
             document.getElementById('inp-autodark-time').checked = Boolean(state.autoDark?.byTime);
             document.getElementById('inp-autodark-start').value = state.autoDark?.startTime || '17:30';
             document.getElementById('inp-autodark-end').value = state.autoDark?.endTime || '07:30';
+            document.getElementById('inp-weather-fx-mode').value = state.weatherFxMode || 'auto';
+            const spd = Number(state.weatherFxSpeed) || 1.5;
+            document.getElementById('inp-snow-speed').value = String(spd);
+            document.getElementById('lbl-snow-speed').textContent = `${spd}x`;
+            document.getElementById('inp-widget-wind-sway').checked = state.widgetWindSway !== false;
             document.getElementById('inp-silent-bell-banner').checked = Boolean(state.silentBellBanner);
             document.getElementById('inp-qr-protection').checked = Boolean(state.qrProtection);
             document.getElementById('inp-interval-slide').value = state.intervals?.slideSec || 12;
@@ -2765,7 +2778,7 @@
             document.getElementById('inp-interval-news').value = state.intervals?.newsMin || 30;
             document.getElementById('inp-ticker-lines').value = (state.tickerLines || []).join('\n');
             document.getElementById('inp-sim-enabled').checked = Boolean(state.simulation?.enabled);
-            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 2);
+            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 3);
             document.getElementById('inp-sim-time').value = state.simulation?.time || '09:15';
 
             renderModalLogoPreview();
@@ -2791,6 +2804,9 @@
             state.weatherText = document.getElementById('inp-weather-text').value.trim() || DEFAULT_STATE.weatherText;
             state.customLogo = modalLogoDraft;
             state.developerProfiles = deepClone(modalDevProfilesDraft || {});
+            state.weatherFxMode = document.getElementById('inp-weather-fx-mode').value || 'auto';
+            state.weatherFxSpeed = parseFloat(document.getElementById('inp-snow-speed').value) || 1.5;
+            state.widgetWindSway = document.getElementById('inp-widget-wind-sway').checked;
             state.silentBellBanner = document.getElementById('inp-silent-bell-banner').checked;
             state.qrProtection = document.getElementById('inp-qr-protection').checked;
             state.autoDark = {
@@ -2829,12 +2845,13 @@
             };
             state.simulation = {
                 enabled: document.getElementById('inp-sim-enabled').checked,
-                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 2,
+                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 3,
                 time: document.getElementById('inp-sim-time').value || '09:15'
             };
 
             saveState();
             lastDayKey = '';
+            updateWeatherFxButtons();
             renderHeaderBranding();
             renderTicker();
             renderNotices();
@@ -2865,6 +2882,7 @@
                     state = mergeWithDefaults(parsed.settings || parsed);
                     saveState();
                     lastDayKey = '';
+                    updateWeatherFxButtons();
                     renderHeaderBranding(); renderTicker(); renderNotices();
                     fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
                     openSettingsModal();
@@ -2873,6 +2891,648 @@
             };
             reader.readAsText(file);
         }
+
+        /* ==================== GERÇEKÇİ ÇOKLU ATMOSFER & HAVA FİZİĞİ MOTORU ==================== */
+        const FX_MODES_ORDER = ['auto', 'cloudy', 'snow', 'rain', 'fog', 'wind', 'sunny', 'off'];
+        const FX_MODE_META = {
+            auto:   { icon: '🔄', label: 'Oto' },
+            cloudy: { icon: '☁️', label: 'Bulut' },
+            snow:   { icon: '❄️', label: 'Kar' },
+            rain:   { icon: '🌧️', label: 'Yağmur' },
+            fog:    { icon: '🌫️', label: 'Sis' },
+            wind:   { icon: '💨', label: 'Rüzgâr' },
+            sunny:  { icon: '☀️', label: 'Güneş' },
+            off:    { icon: '⛔', label: 'Kapalı' }
+        };
+
+        function resolveActiveWeatherEffect() {
+            const m = state.weatherFxMode || 'auto';
+            if (m !== 'auto') return m;
+            if (currentWeatherCode >= 71 && currentWeatherCode <= 77) return 'snow';
+            if ((currentWeatherCode >= 51 && currentWeatherCode <= 67) || (currentWeatherCode >= 80 && currentWeatherCode <= 82)) return 'rain';
+            if (currentWeatherCode >= 95 || currentWindSpeedKmh >= 34) return 'wind';
+            if (currentWeatherCode === 45 || currentWeatherCode === 48) return 'fog';
+            if (currentWeatherCode === 2 || currentWeatherCode === 3) return 'cloudy';
+            if (currentWeatherCode === 0 || currentWeatherCode === 1) return 'sunny';
+            return 'cloudy';
+        }
+
+        function updateWeatherFxButtons() {
+            const mode = state.weatherFxMode || 'auto';
+            const meta = FX_MODE_META[mode] || FX_MODE_META.auto;
+            const iconEl = document.getElementById('snow-toggle-icon');
+            const lblEl = document.getElementById('snow-mode-label');
+            const spdBtn = document.getElementById('btn-snow-speed');
+            if (iconEl) iconEl.textContent = meta.icon;
+            if (lblEl) lblEl.textContent = meta.label;
+            if (spdBtn) spdBtn.textContent = `${Number(state.weatherFxSpeed) || 1.5}x`;
+        }
+
+        const AtmosphereEngine = (() => {
+            let canvas = null, ctx = null;
+            let width = 0, height = 0, dpr = 1;
+            let flakes = [], drops = [], bursts = [], ripples = [], fogClouds = [], leaves = [], driftingClouds = [];
+            let surfaces = [];
+            let lastTime = 0, windPhase = 0, lightningAlpha = 0, lastActiveFx = '';
+            let lastSurfaceScan = 0;
+
+            const FLAKES_COUNT = 125;
+            const DROPS_COUNT = 150;
+
+            function init() {
+                canvas = document.getElementById('snow-physics-canvas');
+                if (!canvas) return;
+                ctx = canvas.getContext('2d');
+                resize();
+                spawnEntities();
+                scanSurfaces(true);
+
+                window.addEventListener('resize', () => { resize(); scanSurfaces(true); });
+                window.addEventListener('scroll', () => scanSurfaces(false), { passive: true });
+                document.addEventListener('pointerdown', (e) => handleBlast(e.clientX, e.clientY), { passive: true });
+
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function resize() {
+                if (!canvas) return;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function createDriftingCloud(randomX) {
+                const scale = 0.78 + Math.random() * 0.85;
+                const w = 240 * scale;
+                const puffs = [
+                    { dx: -w * 0.28, dy: 8 * scale, r: 48 * scale },
+                    { dx: -w * 0.08, dy: -14 * scale, r: 64 * scale },
+                    { dx: w * 0.14,  dy: -6 * scale, r: 56 * scale },
+                    { dx: w * 0.32,  dy: 10 * scale, r: 44 * scale }
+                ];
+                return {
+                    x: randomX ? Math.random() * (width + 400) - 200 : -w - 80 - Math.random() * 240,
+                    y: 50 + Math.random() * Math.max(240, height * 0.72),
+                    w,
+                    scale,
+                    vx: 0.32 + Math.random() * 0.42,
+                    alpha: 0.18 + Math.random() * 0.14,
+                    puffs
+                };
+            }
+
+            function spawnEntities() {
+                flakes = [];
+                for (let i = 0; i < FLAKES_COUNT; i++) flakes.push(createFlake(true));
+                drops = [];
+                for (let i = 0; i < DROPS_COUNT; i++) drops.push(createDrop(true));
+                driftingClouds = [];
+                for (let i = 0; i < 6; i++) driftingClouds.push(createDriftingCloud(true));
+                fogClouds = [];
+                for (let i = 0; i < 9; i++) {
+                    fogClouds.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: 180 + Math.random() * 240,
+                        vx: (0.18 + Math.random() * 0.25) * (Math.random() < 0.5 ? 1 : -1),
+                        alpha: 0.06 + Math.random() * 0.07
+                    });
+                }
+                leaves = [];
+                for (let i = 0; i < 24; i++) {
+                    leaves.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: 4.5 + Math.random() * 4.5,
+                        vy: 0.6 + Math.random() * 1.4,
+                        rot: Math.random() * Math.PI * 2,
+                        vrot: (Math.random() - 0.5) * 0.14,
+                        size: 3.5 + Math.random() * 3.5,
+                        hue: Math.random() < 0.5 ? 'rgba(217, 119, 6, 0.55)' : 'rgba(180, 83, 9, 0.45)'
+                    });
+                }
+            }
+
+            function createFlake(randomY) {
+                const layer = Math.random();
+                const isForeground = layer > 0.82;
+                const radius = isForeground ? (3.2 + Math.random() * 2.4) : (1.3 + layer * 2.2);
+                return {
+                    x: Math.random() * width,
+                    y: randomY ? Math.random() * height : -12 - Math.random() * 50,
+                    r: radius,
+                    vy: (0.65 + layer * 1.55) * (0.85 + Math.random() * 0.35),
+                    vx: (Math.random() - 0.5) * 0.45,
+                    swayAmp: 0.35 + Math.random() * 1.1,
+                    swayFreq: 0.001 + Math.random() * 0.0018,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: isForeground ? (0.72 + Math.random() * 0.25) : (0.4 + layer * 0.5),
+                    crystal: isForeground
+                };
+            }
+
+            function createDrop(randomY) {
+                const depth = 0.4 + Math.random() * 0.6;
+                return {
+                    x: Math.random() * (width + 160) - 80,
+                    y: randomY ? Math.random() * height : -20 - Math.random() * 90,
+                    vy: 9.5 + depth * 9.5,
+                    vx: 1.4 + depth * 1.2,
+                    len: 10 + depth * 14,
+                    alpha: 0.22 + depth * 0.32
+                };
+            }
+
+            function scanSurfaces(resetHeights) {
+                const selectors = '.board-col > div, footer';
+                const els = document.querySelectorAll(selectors);
+                const nextSurfaces = [];
+
+                els.forEach((el, idx) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.width < 60 || rect.height < 20) return;
+                    const id = el.id || `surf-${idx}`;
+                    const existing = surfaces.find(s => s.id === id);
+                    const cols = Math.max(12, Math.round(rect.width / 8));
+                    let heights = existing && existing.heights.length === cols && !resetHeights
+                        ? existing.heights
+                        : new Float32Array(cols);
+                    let water = existing && existing.water.length === cols && !resetHeights
+                        ? existing.water
+                        : new Float32Array(cols);
+
+                    if (resetHeights || !existing) {
+                        const seed = (idx + 1) * 1.73;
+                        for (let c = 0; c < cols; c++) {
+                            const n = Math.sin(c * 0.22 + seed) * 0.5 + Math.cos(c * 0.51 - seed) * 0.5;
+                            heights[c] = Math.max(0, 1.5 + n * 1.6);
+                            water[c] = 1.2 + Math.max(0, n) * 1.4;
+                        }
+                    }
+
+                    nextSurfaces.push({
+                        id,
+                        left: rect.left,
+                        right: rect.right,
+                        top: rect.top,
+                        width: rect.width,
+                        cols,
+                        heights,
+                        water,
+                        maxDepth: el.tagName === 'FOOTER' ? 22 : 15
+                    });
+                });
+                surfaces = nextSurfaces;
+            }
+
+            function handleBlast(clientX, clientY) {
+                const fx = resolveActiveWeatherEffect();
+                if (fx === 'off' || fx === 'sunny' || fx === 'cloudy') return;
+
+                if (fx === 'snow') {
+                    flakes.forEach(f => {
+                        const dx = f.x - clientX, dy = f.y - clientY;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 130 && dist > 1) {
+                            const push = (1 - dist / 130) * 6.5;
+                            f.vx += (dx / dist) * push;
+                            f.vy -= Math.abs(dy / dist) * push * 0.7 + 1.8;
+                        }
+                    });
+                    surfaces.forEach(s => {
+                        if (clientX >= s.left - 25 && clientX <= s.right + 25 && Math.abs(clientY - s.top) < 55) {
+                            const colW = s.width / s.cols;
+                            for (let c = 0; c < s.cols; c++) {
+                                const cx = s.left + (c + 0.5) * colW;
+                                const dist = Math.abs(cx - clientX);
+                                if (dist < 75 && s.heights[c] > 0.5) {
+                                    const carved = s.heights[c] * (1 - dist / 75) * 0.85;
+                                    s.heights[c] = Math.max(0, s.heights[c] - carved);
+                                    const count = Math.min(4, Math.ceil(carved));
+                                    for (let k = 0; k < count; k++) {
+                                        bursts.push({
+                                            kind: 'snow',
+                                            x: cx + (Math.random() - 0.5) * 6,
+                                            y: s.top - 2,
+                                            vx: (cx - clientX) * 0.06 + (Math.random() - 0.5) * 2.8,
+                                            vy: -1.4 - Math.random() * 2.6,
+                                            r: 1.8 + Math.random() * 2.2,
+                                            alpha: 0.92
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (fx === 'rain') {
+                    ripples.push({ x: clientX, y: clientY, r: 4, maxR: 46, alpha: 0.75 });
+                    for (let k = 0; k < 14; k++) {
+                        const ang = -Math.PI + Math.random() * Math.PI;
+                        const spd = 2.2 + Math.random() * 3.8;
+                        bursts.push({
+                            kind: 'water',
+                            x: clientX,
+                            y: clientY,
+                            vx: Math.cos(ang) * spd,
+                            vy: Math.sin(ang) * spd - 1.2,
+                            r: 1.6 + Math.random() * 1.4,
+                            alpha: 0.85
+                        });
+                    }
+                }
+            }
+
+            function relaxSnow(s) {
+                for (let c = 0; c < s.cols - 1; c++) {
+                    const diff = s.heights[c] - s.heights[c + 1];
+                    if (Math.abs(diff) > 1.8) {
+                        const shift = diff * 0.24;
+                        s.heights[c] -= shift;
+                        s.heights[c + 1] += shift;
+                    }
+                }
+                for (let c = 0; c < s.cols; c++) {
+                    if (s.heights[c] > s.maxDepth) {
+                        s.heights[c] -= 0.08;
+                        if (Math.random() < 0.06) {
+                            const colW = s.width / s.cols;
+                            bursts.push({
+                                kind: 'snow',
+                                x: s.left + (c + 0.5) * colW,
+                                y: s.top,
+                                vx: (Math.random() - 0.5) * 1.1,
+                                vy: 0.6 + Math.random() * 1.2,
+                                r: 1.7 + Math.random() * 1.5,
+                                alpha: 0.8
+                            });
+                        }
+                    } else if (s.heights[c] > 0.2) {
+                        s.heights[c] -= 0.0025;
+                    }
+                }
+            }
+
+            function applyWidgetWindSway(fx, speedMult, now) {
+                const cards = document.querySelectorAll('.board-col > div');
+                if (fx === 'wind' && state.widgetWindSway !== false) {
+                    const gust = Math.sin(now * 0.0026 * speedMult) * 0.85 + Math.sin(now * 0.0062 * speedMult) * 0.55;
+                    const baseTilt = 1.15 + gust * 0.95;
+                    cards.forEach((card, idx) => {
+                        card.style.animation = 'none';
+                        card.style.transition = 'transform 0.14s ease-out';
+                        const phase = idx * 0.65;
+                        const deg = (baseTilt + Math.sin(now * 0.0048 + phase) * 0.48).toFixed(2);
+                        const tx = (deg * 2.1).toFixed(1);
+                        card.style.transform = `translateX(${tx}px) rotate(${deg}deg)`;
+                    });
+                } else {
+                    cards.forEach(card => {
+                        if (card.style.transform) {
+                            card.style.transform = '';
+                            card.style.transition = '';
+                        }
+                    });
+                }
+            }
+
+            function drawSnowSurface(s, isDark) {
+                const colW = s.width / s.cols;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(s.left, s.top);
+                for (let c = 0; c < s.cols; c++) {
+                    const x = s.left + (c + 0.5) * colW;
+                    const y = s.top - s.heights[c];
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(s.right, s.top);
+                ctx.closePath();
+
+                ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(15, 23, 42, 0.22)';
+                ctx.shadowBlur = 7;
+                ctx.shadowOffsetY = 3;
+
+                const grad = ctx.createLinearGradient(0, s.top - s.maxDepth, 0, s.top + 2);
+                if (isDark) {
+                    grad.addColorStop(0, '#FFFFFF');
+                    grad.addColorStop(0.65, '#E2E8F0');
+                    grad.addColorStop(1, '#94A3B8');
+                } else {
+                    grad.addColorStop(0, '#FFFFFF');
+                    grad.addColorStop(0.7, '#F1F5F9');
+                    grad.addColorStop(1, '#CBD5E1');
+                }
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawWaterPuddle(s, isDark, now) {
+                const colW = s.width / s.cols;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(s.left, s.top);
+                for (let c = 0; c < s.cols; c++) {
+                    const x = s.left + (c + 0.5) * colW;
+                    const wave = Math.sin(now * 0.006 + c * 0.45) * 0.65;
+                    const y = s.top - Math.min(6, s.water[c]) + wave;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(s.right, s.top);
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(0, s.top - 6, 0, s.top + 2);
+                if (isDark) {
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+                    grad.addColorStop(1, 'rgba(14, 165, 233, 0.25)');
+                } else {
+                    grad.addColorStop(0, 'rgba(14, 165, 233, 0.48)');
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0.22)');
+                }
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.strokeStyle = isDark ? 'rgba(186, 230, 253, 0.65)' : 'rgba(255, 255, 255, 0.8)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function loop(now) {
+                const dt = Math.min(40, now - lastTime) / 16.67;
+                lastTime = now;
+
+                if (now - lastSurfaceScan > 900) {
+                    lastSurfaceScan = now;
+                    scanSurfaces(false);
+                }
+
+                const fx = resolveActiveWeatherEffect();
+                const speedMult = Number(state.weatherFxSpeed) || 1.5;
+                const isDark = document.documentElement.classList.contains('dark');
+
+                if (fx !== lastActiveFx) {
+                    lastActiveFx = fx;
+                    applyWidgetWindSway(fx, speedMult, now);
+                } else if (fx === 'wind') {
+                    applyWidgetWindSway(fx, speedMult, now);
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                if (fx === 'off') {
+                    requestAnimationFrame(loop);
+                    return;
+                }
+
+                windPhase += 0.012 * dt * speedMult;
+
+                // 1. GÜNEŞLİ HAVA IŞIK HÜZMELERİ
+                if (fx === 'sunny') {
+                    ctx.save();
+                    const sunX = width * 0.88, sunY = height * 0.06;
+                    const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(width, height) * 0.55);
+                    glow.addColorStop(0, isDark ? 'rgba(251, 191, 36, 0.14)' : 'rgba(253, 224, 71, 0.24)');
+                    glow.addColorStop(0.5, isDark ? 'rgba(245, 158, 11, 0.05)' : 'rgba(254, 240, 138, 0.09)');
+                    glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.restore();
+                }
+
+                // 2. SİSLİ / PUSLU HAVA
+                if (fx === 'fog') {
+                    ctx.save();
+                    fogClouds.forEach(c => {
+                        c.x += c.vx * speedMult * dt;
+                        if (c.x - c.r > width) c.x = -c.r;
+                        if (c.x + c.r < 0) c.x = width + c.r;
+                        const g = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, c.r);
+                        const baseCol = isDark ? '203, 213, 225' : '255, 255, 255';
+                        g.addColorStop(0, `rgba(${baseCol}, ${c.alpha * 1.45})`);
+                        g.addColorStop(1, `rgba(${baseCol}, 0)`);
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                }
+
+                // 2.5. BULUTLU HAVA (WİDGETLERİN ÜSTÜNDEN GEÇEN BULUTLAR)
+                if (fx === 'cloudy') {
+                    ctx.save();
+                    driftingClouds.forEach((cl, idx) => {
+                        cl.x += cl.vx * speedMult * dt;
+                        if (cl.x - cl.w > width + 140) {
+                            driftingClouds[idx] = createDriftingCloud(false);
+                            return;
+                        }
+                        ctx.save();
+                        ctx.translate(cl.x, cl.y);
+                        ctx.shadowColor = isDark ? 'rgba(2, 6, 23, 0.48)' : 'rgba(15, 23, 42, 0.16)';
+                        ctx.shadowBlur = 24 * cl.scale;
+                        ctx.shadowOffsetY = 14 * cl.scale;
+
+                        cl.puffs.forEach(p => {
+                            const g = ctx.createRadialGradient(p.dx, p.dy - p.r * 0.25, p.r * 0.12, p.dx, p.dy, p.r);
+                            if (isDark) {
+                                g.addColorStop(0, `rgba(226, 232, 240, ${cl.alpha * 0.95})`);
+                                g.addColorStop(0.65, `rgba(148, 163, 184, ${cl.alpha * 0.55})`);
+                                g.addColorStop(1, 'rgba(148, 163, 184, 0)');
+                            } else {
+                                g.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.46, cl.alpha * 1.55)})`);
+                                g.addColorStop(0.65, `rgba(226, 232, 240, ${cl.alpha * 0.78})`);
+                                g.addColorStop(1, 'rgba(226, 232, 240, 0)');
+                            }
+                            ctx.fillStyle = g;
+                            ctx.beginPath();
+                            ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                        ctx.restore();
+                    });
+                    ctx.restore();
+                }
+
+                // 3. RÜZGÂRLI & FIRTINALI HAVA
+                if (fx === 'wind') {
+                    if (Math.random() < 0.004 * speedMult) lightningAlpha = 0.28;
+                    if (lightningAlpha > 0.01) {
+                        ctx.fillStyle = `rgba(224, 242, 254, ${lightningAlpha})`;
+                        ctx.fillRect(0, 0, width, height);
+                        lightningAlpha *= 0.86;
+                    }
+                    ctx.save();
+                    leaves.forEach(lf => {
+                        lf.x += lf.vx * speedMult * dt;
+                        lf.y += (lf.vy + Math.sin(now * 0.005 + lf.rot) * 1.2) * dt;
+                        lf.rot += lf.vrot * speedMult * dt;
+                        if (lf.x > width + 30) { lf.x = -20; lf.y = Math.random() * height; }
+                        if (lf.y > height + 20) lf.y = -10;
+                        ctx.save();
+                        ctx.translate(lf.x, lf.y);
+                        ctx.rotate(lf.rot);
+                        ctx.fillStyle = lf.hue;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, lf.size * 1.6, lf.size * 0.75, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                    ctx.restore();
+                }
+
+                // 4. YAĞMUR & KART ÜSTÜ GÖLETLER
+                if (fx === 'rain') {
+                    surfaces.forEach(s => {
+                        for (let c = 0; c < s.cols; c++) {
+                            if (s.water[c] > 1.2) s.water[c] -= 0.004 * dt;
+                        }
+                        drawWaterPuddle(s, isDark, now);
+                    });
+
+                    ctx.save();
+                    ctx.lineCap = 'round';
+                    drops.forEach((d, idx) => {
+                        d.x += d.vx * speedMult * dt;
+                        d.y += d.vy * speedMult * dt;
+
+                        for (let i = 0; i < surfaces.length; i++) {
+                            const s = surfaces[i];
+                            if (d.x >= s.left && d.x <= s.right && d.y >= s.top - 3 && d.y <= s.top + 8) {
+                                const col = Math.min(s.cols - 1, Math.max(0, Math.floor((d.x - s.left) / (s.width / s.cols))));
+                                s.water[col] = Math.min(6, s.water[col] + 0.35);
+                                if (Math.random() < 0.28) {
+                                    ripples.push({ x: d.x, y: s.top - 1, r: 2, maxR: 18, alpha: 0.55 });
+                                }
+                                drops[idx] = createDrop(false);
+                                return;
+                            }
+                        }
+
+                        if (d.y > height + 20 || d.x > width + 60) {
+                            drops[idx] = createDrop(false);
+                            return;
+                        }
+
+                        ctx.strokeStyle = isDark ? `rgba(125, 211, 252, ${d.alpha})` : `rgba(2, 132, 199, ${d.alpha})`;
+                        ctx.lineWidth = 1.25;
+                        ctx.beginPath();
+                        ctx.moveTo(d.x, d.y);
+                        ctx.lineTo(d.x - d.vx * 1.1, d.y - d.len);
+                        ctx.stroke();
+                    });
+                    ctx.restore();
+                }
+
+                // 5. KAR YAĞIŞI & KART ÜSTÜ BİRİKİM
+                if (fx === 'snow') {
+                    surfaces.forEach(s => {
+                        relaxSnow(s);
+                        drawSnowSurface(s, isDark);
+                    });
+
+                    const globalWind = Math.sin(windPhase) * 0.65 * Math.min(2.2, speedMult);
+                    ctx.save();
+                    flakes.forEach((f, idx) => {
+                        const sway = Math.sin(now * f.swayFreq + f.phase) * f.swayAmp;
+                        f.x += (f.vx + sway + globalWind) * dt;
+                        f.y += f.vy * speedMult * dt;
+                        f.vx *= 0.96;
+
+                        if (f.x < -20) f.x = width + 15;
+                        if (f.x > width + 20) f.x = -15;
+
+                        for (let i = 0; i < surfaces.length; i++) {
+                            const s = surfaces[i];
+                            if (f.x >= s.left && f.x <= s.right) {
+                                const col = Math.min(s.cols - 1, Math.max(0, Math.floor((f.x - s.left) / (s.width / s.cols))));
+                                const surfaceY = s.top - s.heights[col];
+                                if (f.y >= surfaceY && f.y <= s.top + 8 && f.vy > 0) {
+                                    if (Math.random() < 0.58) {
+                                        s.heights[col] = Math.min(s.maxDepth + 2, s.heights[col] + f.r * 0.34);
+                                        if (col > 0) s.heights[col - 1] += f.r * 0.14;
+                                        if (col < s.cols - 1) s.heights[col + 1] += f.r * 0.14;
+                                    }
+                                    flakes[idx] = createFlake(false);
+                                    return;
+                                }
+                            }
+                        }
+
+                        if (f.y > height + 15) {
+                            flakes[idx] = createFlake(false);
+                            return;
+                        }
+
+                        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
+                        g.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+                        g.addColorStop(0.55, `rgba(241, 245, 249, ${f.alpha * 0.65})`);
+                        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (f.crystal) {
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${f.alpha * 0.85})`;
+                            ctx.lineWidth = 0.9;
+                            ctx.beginPath();
+                            ctx.moveTo(f.x - f.r, f.y); ctx.lineTo(f.x + f.r, f.y);
+                            ctx.moveTo(f.x, f.y - f.r); ctx.lineTo(f.x, f.y + f.r);
+                            ctx.stroke();
+                        }
+                    });
+                    ctx.restore();
+                }
+
+                // 6. PARÇALANMA & SIÇRAMA PARÇACIKLARI + SU HALKALARI
+                for (let i = bursts.length - 1; i >= 0; i--) {
+                    const b = bursts[i];
+                    b.x += b.vx * dt;
+                    b.y += b.vy * dt;
+                    b.vy += 0.14 * dt;
+                    b.alpha -= 0.018 * dt;
+                    if (b.alpha <= 0 || b.y > height + 20) {
+                        bursts.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = b.kind === 'water'
+                        ? `rgba(56, 189, 248, ${b.alpha})`
+                        : `rgba(255, 255, 255, ${b.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 0.85 * dt;
+                    rp.alpha -= 0.022 * dt;
+                    if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+                    ctx.strokeStyle = isDark ? `rgba(125, 211, 252, ${rp.alpha})` : `rgba(2, 132, 199, ${rp.alpha})`;
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.35, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                requestAnimationFrame(loop);
+            }
+
+            return { init, scanSurfaces };
+        })();
 
         function bindEvents() {
             document.getElementById('bell-silent-banner').addEventListener('click', () => {
@@ -2890,6 +3550,8 @@
             });
             document.getElementById('app-version-badge').addEventListener('click', () => openChangelogModal(formatAppVersion()));
             document.getElementById('btn-open-changelog-from-dev').addEventListener('click', () => openChangelogModal(formatAppVersion()));
+            document.getElementById('btn-dev-check-update').addEventListener('click', () => runUpdateCheck(true));
+            document.getElementById('btn-manual-update-check').addEventListener('click', () => runUpdateCheck(true));
             document.getElementById('btn-close-changelog').addEventListener('click', closeChangelogModal);
             document.getElementById('btn-changelog-later').addEventListener('click', closeChangelogModal);
             document.getElementById('btn-changelog-reload').addEventListener('click', () => {
@@ -2898,6 +3560,39 @@
             });
 
             document.getElementById('btn-weather-refresh').addEventListener('click', () => fetchKayseriWeather(true));
+
+            document.getElementById('btn-snow-toggle').addEventListener('click', () => {
+                const cur = state.weatherFxMode || 'auto';
+                const next = FX_MODES_ORDER[(FX_MODES_ORDER.indexOf(cur) + 1) % FX_MODES_ORDER.length];
+                state.weatherFxMode = next;
+                saveState();
+                updateWeatherFxButtons();
+                const labels = {
+                    auto: 'Otomatik (Canlı Hava Durumuna Göre)',
+                    cloudy: 'Bulutlu (Widget Üstünden Geçen Bulutlar)',
+                    snow: 'Kar Yağışı & Birikim',
+                    rain: 'Yağmur & Su Göleti',
+                    fog: 'Sisli & Puslu Hava',
+                    wind: 'Rüzgârlı & Fırtına (Widget Salınımı)',
+                    sunny: 'Güneşli & Işık Hüzmesi',
+                    off: 'Atmosfer Efekti Kapalı'
+                };
+                showToast(`Atmosfer Modu: ${labels[next]}`, 'info');
+            });
+
+            document.getElementById('btn-snow-speed').addEventListener('click', () => {
+                const speeds = [1, 1.5, 2.5, 4];
+                const cur = Number(state.weatherFxSpeed) || 1.5;
+                const next = speeds[(speeds.indexOf(cur) + 1) % speeds.length];
+                state.weatherFxSpeed = next;
+                saveState();
+                updateWeatherFxButtons();
+                showToast(`Atmosfer hızı: ${next}x`, 'info');
+            });
+
+            document.getElementById('inp-snow-speed').addEventListener('input', (e) => {
+                document.getElementById('lbl-snow-speed').textContent = `${e.target.value}x`;
+            });
 
             document.getElementById('btn-theme').addEventListener('click', (e) => {
                 manualThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
@@ -3035,6 +3730,7 @@
                 manualThemeOverride = null;
                 saveState();
                 lastDayKey = '';
+                updateWeatherFxButtons();
                 renderHeaderBranding(); renderTicker(); renderNotices();
                 fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
                 closeSettingsModal();
@@ -3056,6 +3752,7 @@
         window.onload = function () {
             applyResponsiveViewportAlgorithm();
             bindEvents();
+            updateWeatherFxButtons();
             renderHeaderBranding();
             renderTicker();
             renderNotices();
@@ -3065,6 +3762,7 @@
             setRightPanel('notices');
 
             tickBoard();
+            AtmosphereEngine.init();
             setInterval(tickBoard, 1000);
             setInterval(() => { currentClassPage++; tickBoard(); }, 7000);
             setInterval(() => { currentDutyPage++; renderDutyList(getEffectiveNow()); }, 8000);
