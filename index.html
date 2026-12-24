@@ -225,7 +225,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-brand-teal text-brand-navy">Yeni Sürüm</span>
-                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.045 stable</span>
+                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.046 stable</span>
                     </div>
                     <div id="update-banner-title" class="font-display font-extrabold text-sm text-white truncate mt-0.5">Yeni güncelleme hazır • Yenilemek için dokun</div>
                     <div id="update-banner-summary" class="text-[11px] text-slate-300 truncate">Sürüm notlarını incelemek ve panoyu güncellemek için dokunun.</div>
@@ -247,7 +247,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h3 class="font-display font-extrabold text-base text-brand-navy dark:text-white truncate">Sürüm Notları &amp; Değişiklik Kaydı</h3>
-                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.045 stable</span>
+                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.046 stable</span>
                         </div>
                         <p id="changelog-release-date" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cihangir Okulları Dijital Pano Sistemi • Otomatik Denetim: 15 dk</p>
                     </div>
@@ -329,7 +329,7 @@
                     </div>
                     <div class="hidden sm:block w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
                     <div id="header-clock" class="clock-fluid font-display font-extrabold text-brand-navy dark:text-white tracking-tight leading-none">
-                        14:16:00
+                        14:30:00
                     </div>
                 </div>
 
@@ -374,16 +374,22 @@
                 <div class="rounded-2xl bg-brand-navy text-white p-4 shadow-sm border border-slate-800/40 shrink-0 flex flex-col justify-between gap-3 relative overflow-hidden">
                     <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-brand-blue/20 blur-2xl pointer-events-none"></div>
 
-                    <div class="flex items-center justify-between gap-2 relative z-10">
-                        <span id="bell-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40">
-                            <span id="bell-status-dot" class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
-                            <span id="bell-status-label">7. DERS</span>
-                        </span>
-                        <span id="bell-range-label" class="text-xs font-medium text-slate-300 tabular-nums">14:40 - 15:20</span>
+                    <div class="flex items-center justify-between gap-1.5 relative z-10">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="bell-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40 shrink-0">
+                                <span id="bell-status-dot" class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
+                                <span id="bell-status-label">6. DERS</span>
+                            </span>
+                            <div class="flex items-center gap-0.5 bg-white/10 p-0.5 rounded-lg border border-white/10 shrink-0">
+                                <button id="btn-bell-ortaokul" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition">Ortaokul</button>
+                                <button id="btn-bell-lise" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition">Lise</button>
+                            </div>
+                        </div>
+                        <span id="bell-range-label" class="text-xs font-medium text-slate-300 tabular-nums shrink-0">13:50 - 14:30</span>
                     </div>
 
                     <div class="text-center py-1 relative z-10">
-                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">22:00</div>
+                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">00:00</div>
                         <div id="bell-sub-label" class="text-[11px] font-medium text-slate-400 mt-1">Teneffüse kalan süre</div>
                     </div>
 
@@ -392,16 +398,19 @@
                             <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 45%;"></div>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-300 font-medium">
-                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 15:20</span>
+                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 14:30</span>
                             <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%45</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex-1 min-h-0 rounded-2xl bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-800 shadow-sm p-3.5 flex flex-col overflow-hidden">
-                    <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
-                        <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200">Günlük Ders Saatleri</h2>
-                        <span class="text-[11px] font-semibold text-brand-blue dark:text-blue-400">8 Ders</span>
+                    <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                        <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Günlük Ders Saatleri</h2>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button id="btn-sched-ortaokul" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap">Ortaokul</button>
+                            <button id="btn-sched-lise" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap">Lise</button>
+                        </div>
                     </div>
                     <div id="schedule-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-y-auto thin-scroll pr-0.5"></div>
                 </div>
@@ -530,7 +539,7 @@
 
             <div id="app-version-badge" title="Sürüm Notlarını (Changelog) Görüntüle" class="h-full px-3 bg-[#121726] hover:bg-[#1a2238] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 hover:text-white flex items-center gap-1.5 shrink-0 z-10 cursor-pointer select-none transition">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.045 stable</span>
+                <span id="app-version-text">v2.046 stable</span>
             </div>
         </footer>
     </div>
@@ -851,8 +860,14 @@
                         <div id="modal-duty-editor" class="space-y-2"></div>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2">Günlük Ders Saatleri</label>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Günlük Ders Saatleri</label>
+                            <select id="inp-modal-sched-level" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                <option value="ortaokul" selected>Ortaokul Ders Saatleri</option>
+                                <option value="lise">Lise Ders Saatleri</option>
+                            </select>
+                        </div>
                         <div id="modal-schedule-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                     </div>
                 </div>
@@ -1020,7 +1035,7 @@
                         <div class="flex items-center gap-2 shrink-0">
                             <button id="btn-dev-check-update" type="button" class="px-3 py-1.5 rounded-xl bg-brand-teal/20 hover:bg-brand-teal/30 text-brand-teal border border-brand-teal/30 text-xs font-bold transition">Güncellemeyi Denetle</button>
                             <button id="btn-open-changelog-from-dev" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Sürüm Notları</button>
-                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.045 stable</span>
+                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.046 stable</span>
                         </div>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1040,12 +1055,35 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 45;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2045';
+        const APP_VERSION_MINOR = 47;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2047';
         const SEEN_VERSION_KEY = 'cihangir_pano_seen_version';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         const CHANGELOG_RELEASES = [
+            {
+                version: 'v2.047 stable',
+                date: '24 Aralık 2026',
+                title: 'Ortaokul & Lise Ders Saati Geçiş Sekmeleri',
+                added: [
+                    'Günlük Ders Saatleri kartına sağ üstteki bilgi kartıyla uyumlu ORTAOKUL ve LİSE geçiş butonları eklendi.',
+                    'Özel Cihangir Lisesi Giriş Çıkış Zaman Çizelgesi (1. Ders 09:00-09:50, 5. Ders sonrası 13:10-14:00 Yemek Arası ve 8. Ders 15:40-16:15) sisteme tanımlandı.',
+                    '30 saniye hareketsizlik sonrasında aktif kademenin otomatik olarak Ortaokul saatlerine sıfırlanması ve Ayarlar menüsünden her iki kademenin ayrı ayrı düzenlenebilmesi sağlandı.'
+                ],
+                changed: [],
+                removed: []
+            },
+            {
+                version: 'v2.046 stable',
+                date: '23 Aralık 2026',
+                title: '30 Saniye Hareketsizlikte Otomatik Ana Ekrana Dönüş',
+                added: [
+                    'Ayarlar, Öğretmen & Sınıf Bulucu, QR Güvenlik Kilidi veya Sürüm Notları menülerinde 30 saniye boyunca herhangi bir işlem yapılmadığında pencereleri otomatik kapatıp ana widget ekranına dönen zamanlayıcı eklendi.',
+                    'Alt sekmelerde (Haberler, Yemek Menüsü, Dünya, Günün Sorusu) işlem yapılmadan 30 saniye beklendiğinde sağ bilgi kartının otomatik olarak ana Duyurular görünümüne sıfırlanması sağlandı.'
+                ],
+                changed: [],
+                removed: []
+            },
             {
                 version: 'v2.045 stable',
                 date: '23 Aralık 2026',
@@ -1197,7 +1235,8 @@
             { id: 'burhanettin-alemdaroglu', name: 'Burhanettin Alemdaroğlu', initials: 'BA', role: 'Geliştirici & İçerik Yönetimi', color: 'bg-rose-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 },
             { id: 'ruzgar-isik', name: 'Rüzgar Işık', initials: 'RI', role: 'Geliştirici & Arayüz Desteği', color: 'bg-emerald-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 },
             { id: 'berke-cobanoglu', name: 'Berke Çobanoğlu', initials: 'BÇ', role: 'Geliştirici & İçerik & Test', color: 'bg-sky-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 },
-            { id: 'yilmaz-satoglu', name: 'Yılmaz Satoğlu', initials: 'YS', role: 'Geliştirici & Sistem Destek', color: 'bg-violet-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 }
+            { id: 'yilmaz-satoglu', name: 'Yılmaz Satoğlu', initials: 'YS', role: 'Geliştirici & Sistem Destek', color: 'bg-violet-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 },
+            { id: 'talha-ekinci', name: 'Talha Ekinci', initials: 'TE', role: 'Geliştirici & Öğrenci Ekibi', color: 'bg-cyan-600', photo: '', focusX: 50, focusY: 45, zoom: 1.25 }
         ];
 
         const DAY_NAMES = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
@@ -1253,7 +1292,8 @@
                 'MK': 'Mehmet Koç', 'HM': 'Hümeyra Mutlu', 'PY': 'Pembe Yürüm', 'SE': 'Selma Ersem',
                 'ZB': 'Zeynep Birsen Güven', 'MÇ': 'Murat Çobanoğlu', 'MC': 'Murat Çobanoğlu',
                 'BEÖ': 'Bulut Efe Öztürk', 'MM': 'Mustafa Mavuşgil', 'ÖFG': 'Ömer Faruk Güngör',
-                'KA': 'Kazım Altınöz', 'HY': 'Handan Yerer', 'AYH': 'Ayşe Demirbilek Yağmur'
+                'KA': 'Kazım Altınöz', 'HY': 'Handan Yerer', 'AYH': 'Ayşe Demirbilek Yağmur',
+                'AH': 'Asuman Aytekin', 'ÖT': 'Gülay Yüksel'
             };
             function resolveTeacher(code, subjCode) {
                 if (!code) return '';
@@ -1382,6 +1422,17 @@
                 { id: 7, name: '7. Ders', start: '14:40', end: '15:20' },
                 { id: 8, name: '8. Ders', start: '15:30', end: '16:10' }
             ],
+            liseSchedule: [
+                { id: 1, name: '1. Ders', start: '09:00', end: '09:50' },
+                { id: 2, name: '2. Ders', start: '10:00', end: '10:40' },
+                { id: 3, name: '3. Ders', start: '10:50', end: '11:30' },
+                { id: 4, name: '4. Ders', start: '11:40', end: '12:20' },
+                { id: 5, name: '5. Ders', start: '12:30', end: '13:10' },
+                { id: 'lunch', name: 'Yemek Arası', start: '13:10', end: '14:00', isLunch: true },
+                { id: 6, name: '6. Ders', start: '14:00', end: '14:40' },
+                { id: 7, name: '7. Ders', start: '14:50', end: '15:30' },
+                { id: 8, name: '8. Ders', start: '15:40', end: '16:15' }
+            ],
             dutyByDate: DECEMBER_2026_DUTY_BY_DATE,
             dutyByDay: {
                 1: DECEMBER_2026_DUTY_BY_DATE['2026-11-30'],
@@ -1493,6 +1544,7 @@
         let proverbOffset = 0;
         let wordOffset = 0;
         let activeRightPanel = 'notices';
+        let activeScheduleLevel = 'ortaokul';
         const RIGHT_PANELS = ['notices', 'news', 'menu', 'world', 'quiz'];
 
         let currentWeatherCode = 3;
@@ -1511,7 +1563,12 @@
         let qrExpireSeconds = 120;
         let qrCountdownId = null;
 
+        const INACTIVITY_TIMEOUT_MS = 30 * 1000;
+        let inactivityTimerId = null;
+
         let modalDutyDraft = null;
+        let modalScheduleDraft = null;
+        let modalLiseScheduleDraft = null;
         let modalClassesDraft = null;
         let modalMenuDraft = null;
         let modalLogoDraft = '';
@@ -1534,6 +1591,7 @@
                 simulation: { ...def.simulation, ...(raw.simulation || {}) },
                 intervals: { ...def.intervals, ...(raw.intervals || {}) },
                 schedule: Array.isArray(raw.schedule) && raw.schedule.length ? raw.schedule : def.schedule,
+                liseSchedule: Array.isArray(raw.liseSchedule) && raw.liseSchedule.length ? raw.liseSchedule : def.liseSchedule,
                 dutyByDate: { ...def.dutyByDate, ...(raw.dutyByDate || {}) },
                 dutyByDay: raw.dutyByDay && typeof raw.dutyByDay === 'object' ? { ...def.dutyByDay, ...raw.dutyByDay } : def.dutyByDay,
                 notices: Array.isArray(raw.notices) && raw.notices.length ? raw.notices : def.notices,
@@ -2244,10 +2302,31 @@
             if (panelName === 'quiz') renderDailyQuizPanel(getEffectiveNow());
         }
 
-        function computeBellState(now) {
+        function setScheduleLevel(level) {
+            activeScheduleLevel = level === 'lise' ? 'lise' : 'ortaokul';
+            const activeCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap';
+            const idleCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap';
+            const btnOrt = document.getElementById('btn-sched-ortaokul');
+            const btnLis = document.getElementById('btn-sched-lise');
+            if (btnOrt) btnOrt.className = activeScheduleLevel === 'ortaokul' ? activeCls : idleCls;
+            if (btnLis) btnLis.className = activeScheduleLevel === 'lise' ? activeCls : idleCls;
+
+            const bellActiveCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition';
+            const bellIdleCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition';
+            const btnBellOrt = document.getElementById('btn-bell-ortaokul');
+            const btnBellLis = document.getElementById('btn-bell-lise');
+            if (btnBellOrt) btnBellOrt.className = activeScheduleLevel === 'ortaokul' ? bellActiveCls : bellIdleCls;
+            if (btnBellLis) btnBellLis.className = activeScheduleLevel === 'lise' ? bellActiveCls : bellIdleCls;
+
+            renderBellAndSchedule(getEffectiveNow());
+        }
+
+        function computeBellState(now, targetLevel = 'ortaokul') {
             const day = now.getDay();
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const schedule = state.schedule || [];
+            const schedule = targetLevel === 'lise'
+                ? (state.liseSchedule || DEFAULT_STATE.liseSchedule)
+                : (state.schedule || DEFAULT_STATE.schedule);
 
             if (day === 0 || day === 6) {
                 return { mode: 'weekend', key: 'weekend', label: 'HAFTA SONU', range: DAY_NAMES[day], remainingSec: 0, subLabel: 'İyi tatiller dileriz', pct: 100, nextLine: 'Pazartesi 09:00’da görüşmek üzere', activePeriodId: null };
@@ -2261,7 +2340,7 @@
 
             if (nowSec < firstStart) {
                 const rem = firstStart - nowSec;
-                return { mode: 'before', key: 'before', label: 'GÜN BAŞLIYOR', range: `İlk Ders ${schedule[0].start}`, remainingSec: rem, subLabel: '1. Ders ziline kalan süre', pct: Math.max(5, Math.min(95, Math.round((1 - rem / 1800) * 100))), nextLine: `Sıradaki: ${schedule[0].name} • ${schedule[0].start}`, activePeriodId: 1 };
+                return { mode: 'before', key: `${targetLevel}-before`, label: 'GÜN BAŞLIYOR', range: `İlk Ders ${schedule[0].start}`, remainingSec: rem, subLabel: '1. Ders ziline kalan süre', pct: Math.max(5, Math.min(95, Math.round((1 - rem / 1800) * 100))), nextLine: `Sıradaki: ${schedule[0].name} • ${schedule[0].start}`, activePeriodId: 1 };
             }
 
             for (let i = 0; i < schedule.length; i++) {
@@ -2273,9 +2352,28 @@
                     const elapsed = nowSec - pStart;
                     const rem = pEnd - nowSec;
                     const nextP = schedule[i + 1];
-                    const isLunchNext = nextP && (parseHHMMToSec(nextP.start) - pEnd) >= 2400;
-                    const nextLabel = nextP ? (isLunchNext ? `Öğle Arası • ${p.end}` : `Teneffüs • ${p.end}`) : `Çıkış Zili • ${p.end}`;
-                    return { mode: 'lesson', key: `lesson-${p.id}`, label: p.name.toUpperCase(), range: `${p.start} - ${p.end}`, remainingSec: rem, subLabel: nextP ? (isLunchNext ? 'Öğle arasına kalan süre' : 'Teneffüse kalan süre') : 'Çıkışa kalan', pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))), nextLine: `Sıradaki: ${nextLabel}`, activePeriodId: p.id, periodName: p.name };
+                    const isCurrentLunch = Boolean(p.isLunch);
+                    const isLunchNext = nextP && (Boolean(nextP.isLunch) || (parseHHMMToSec(nextP.start) - pEnd) >= 2400);
+                    const nextLabel = nextP
+                        ? (isCurrentLunch ? `${nextP.name} • ${p.end}` : (isLunchNext ? `Yemek Arası • ${p.end}` : `Teneffüs • ${p.end}`))
+                        : `Çıkış Zili • ${p.end}`;
+                    const subLabel = nextP
+                        ? (isCurrentLunch ? `${nextP.name} ziline kalan süre` : (isLunchNext ? 'Yemek arasına kalan süre' : 'Teneffüse kalan süre'))
+                        : 'Çıkışa kalan';
+                    return {
+                        mode: isCurrentLunch ? 'break' : 'lesson',
+                        key: `${targetLevel}-${isCurrentLunch ? 'lunch' : 'lesson'}-${p.id}`,
+                        label: p.name.toUpperCase(),
+                        range: `${p.start} - ${p.end}`,
+                        remainingSec: rem,
+                        subLabel,
+                        pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))),
+                        nextLine: `Sıradaki: ${nextLabel}`,
+                        activePeriodId: typeof p.id === 'number' ? p.id : (typeof nextP?.id === 'number' ? nextP.id : null),
+                        periodName: p.name,
+                        isLunch: isCurrentLunch,
+                        nextPeriodName: nextP?.name || ''
+                    };
                 }
                 const nextP = schedule[i + 1];
                 if (nextP) {
@@ -2285,29 +2383,30 @@
                         const elapsed = nowSec - pEnd;
                         const rem = nextStart - nowSec;
                         const isLunch = total >= 2400;
-                        return { mode: 'break', key: `break-${p.id}`, label: isLunch ? 'ÖĞLE ARASI' : 'TENEFFÜS', range: `${p.end} - ${nextP.start}`, remainingSec: rem, subLabel: `${nextP.name} ziline kalan süre`, pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))), nextLine: `Sıradaki: ${nextP.name} • ${nextP.start}`, activePeriodId: nextP.id, isLunch, nextPeriodName: nextP.name };
+                        return { mode: 'break', key: `${targetLevel}-break-${p.id}`, label: isLunch ? 'ÖĞLE ARASI' : 'TENEFFÜS', range: `${p.end} - ${nextP.start}`, remainingSec: rem, subLabel: `${nextP.name} ziline kalan süre`, pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))), nextLine: `Sıradaki: ${nextP.name} • ${nextP.start}`, activePeriodId: typeof nextP.id === 'number' ? nextP.id : null, isLunch, nextPeriodName: nextP.name };
                     }
                 }
             }
 
             if (nowSec >= lastEnd) {
-                return { mode: 'after', key: 'after', label: 'DERSLER BİTTİ', range: `Çıkış ${schedule[schedule.length - 1].end}`, remainingSec: 0, subLabel: 'Bugünkü dersler tamamlandı', pct: 100, nextLine: 'İyi akşamlar dileriz', activePeriodId: null };
+                return { mode: 'after', key: `${targetLevel}-after`, label: 'DERSLER BİTTİ', range: `Çıkış ${schedule[schedule.length - 1].end}`, remainingSec: 0, subLabel: 'Bugünkü dersler tamamlandı', pct: 100, nextLine: 'İyi akşamlar dileriz', activePeriodId: null };
             }
-            return { mode: 'after', key: 'idle', label: 'BEKLEMEDE', range: '', remainingSec: 0, subLabel: '', pct: 0, nextLine: '', activePeriodId: null };
+            return { mode: 'after', key: `${targetLevel}-idle`, label: 'BEKLEMEDE', range: '', remainingSec: 0, subLabel: '', pct: 0, nextLine: '', activePeriodId: null };
         }
 
         function renderBellAndSchedule(now) {
-            const bell = computeBellState(now);
-            if (lastBellModeKey !== null && lastBellModeKey !== bell.key) {
-                if (bell.mode === 'break') {
-                    triggerSilentBellBanner(bell.isLunch ? '🍽️' : '☕', bell.isLunch ? 'Öğle Arası Başladı' : 'Teneffüs Başladı', `${bell.nextPeriodName} saat ${bell.range.split('-')[1]?.trim() || ''}’da başlayacak.`);
-                } else if (bell.mode === 'lesson') {
-                    triggerSilentBellBanner('📚', `${bell.periodName} Başladı`, `Ders saati: ${bell.range} • İyi dersler dileriz.`);
-                } else if (bell.mode === 'after' && lastBellModeKey.startsWith('lesson-')) {
+            const bell = computeBellState(now, activeScheduleLevel);
+            const ortaokulBell = computeBellState(now, 'ortaokul');
+            if (lastBellModeKey !== null && lastBellModeKey !== ortaokulBell.key) {
+                if (ortaokulBell.mode === 'break') {
+                    triggerSilentBellBanner(ortaokulBell.isLunch ? '🍽️' : '☕', ortaokulBell.isLunch ? 'Öğle Arası Başladı' : 'Teneffüs Başladı', `${ortaokulBell.nextPeriodName} saat ${ortaokulBell.range.split('-')[1]?.trim() || ''}’da başlayacak.`);
+                } else if (ortaokulBell.mode === 'lesson') {
+                    triggerSilentBellBanner('📚', `${ortaokulBell.periodName} Başladı`, `Ders saati: ${ortaokulBell.range} • İyi dersler dileriz.`);
+                } else if (ortaokulBell.mode === 'after' && lastBellModeKey.includes('lesson-')) {
                     triggerSilentBellBanner('🏠', 'Günlük Dersler Tamamlandı', 'Tüm öğrencilerimize iyi akşamlar dileriz.');
                 }
             }
-            lastBellModeKey = bell.key;
+            lastBellModeKey = ortaokulBell.key;
 
             document.getElementById('bell-status-label').textContent = bell.label;
             document.getElementById('bell-range-label').textContent = bell.range;
@@ -2320,26 +2419,51 @@
             const pill = document.getElementById('bell-status-pill');
             const bar = document.getElementById('bell-progress-bar');
             if (bell.mode === 'break') {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-teal/25 text-emerald-200 border border-brand-teal/40';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-teal/25 text-emerald-200 border border-brand-teal/40 shrink-0';
                 bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-1000 ease-linear';
             } else if (bell.mode === 'after' || bell.mode === 'weekend') {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-700/70 text-slate-200 border border-slate-600';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-700/70 text-slate-200 border border-slate-600 shrink-0';
                 bar.className = 'h-full bg-slate-400 rounded-full transition-all duration-1000 ease-linear';
             } else {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40 shrink-0';
                 bar.className = 'h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear';
             }
 
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
             const isWeekday = now.getDay() >= 1 && now.getDay() <= 5;
-            document.getElementById('schedule-list').innerHTML = (state.schedule || []).map(p => {
+            const activeList = activeScheduleLevel === 'lise'
+                ? (state.liseSchedule || DEFAULT_STATE.liseSchedule)
+                : (state.schedule || DEFAULT_STATE.schedule);
+            const isCompact = activeList.length > 8;
+
+            document.getElementById('schedule-list').innerHTML = activeList.map(p => {
                 const s = parseHHMMToSec(p.start), e = parseHHMMToSec(p.end);
                 const isActive = isWeekday && nowSec >= s && nowSec < e;
                 const isPast = isWeekday && nowSec >= e;
-                const rowCls = isActive ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : isPast ? 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent' : 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
-                return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition ${rowCls}"><span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white animate-pulse' : isPast ? 'bg-slate-300 dark:bg-slate-600' : 'bg-brand-blue/60'} shrink-0"></span><span class="truncate">${escapeHtml(p.name)}</span></span><span class="tabular-nums text-[11px] ${isActive ? 'text-blue-100 font-bold' : ''}">${escapeHtml(p.start)} - ${escapeHtml(p.end)}</span></div>`;
+                const isLunch = Boolean(p.isLunch);
+                const padCls = isCompact ? 'px-2.5 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs';
+                let rowCls;
+                if (isActive) {
+                    rowCls = isLunch
+                        ? 'bg-brand-teal text-white border-brand-teal shadow-sm'
+                        : 'bg-brand-blue text-white border-brand-blue shadow-sm';
+                } else if (isPast) {
+                    rowCls = 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent';
+                } else if (isLunch) {
+                    rowCls = 'bg-emerald-50/80 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border-emerald-200/80 dark:border-emerald-500/25';
+                } else {
+                    rowCls = 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
+                }
+                const dotCls = isActive
+                    ? 'bg-white animate-pulse'
+                    : isPast
+                        ? 'bg-slate-300 dark:bg-slate-600'
+                        : isLunch
+                            ? 'bg-brand-teal'
+                            : 'bg-brand-blue/60';
+                return `<div class="flex items-center justify-between ${padCls} rounded-xl border font-semibold transition ${rowCls}"><span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full ${dotCls} shrink-0"></span><span class="truncate">${escapeHtml(p.name)}</span></span><span class="tabular-nums text-[10.5px] ${isActive ? 'text-white font-bold' : ''}">${escapeHtml(p.start)} - ${escapeHtml(p.end)}</span></div>`;
             }).join('');
-            return bell;
+            return ortaokulBell;
         }
 
         function renderClassesGrid(now, bell) {
@@ -2458,7 +2582,10 @@
         function restartRotationTimers() {
             clearInterval(slideTimerId); clearInterval(panelTimerId); clearInterval(newsTimerId);
             slideTimerId = setInterval(() => { currentSlideIdx++; renderSlide(); }, Math.max(3, parseInt(state.intervals?.slideSec, 10) || 12) * 1000);
-            panelTimerId = setInterval(() => { setRightPanel(RIGHT_PANELS[(RIGHT_PANELS.indexOf(activeRightPanel) + 1) % RIGHT_PANELS.length]); }, Math.max(3, parseInt(state.intervals?.panelSec, 10) || 12) * 1000);
+            panelTimerId = setInterval(() => {
+                setRightPanel(RIGHT_PANELS[(RIGHT_PANELS.indexOf(activeRightPanel) + 1) % RIGHT_PANELS.length]);
+                setScheduleLevel(activeScheduleLevel === 'ortaokul' ? 'lise' : 'ortaokul');
+            }, Math.max(3, parseInt(state.intervals?.panelSec, 10) || 12) * 1000);
             newsTimerId = setInterval(() => fetchDailyInternetContent(false), Math.max(5, parseInt(state.intervals?.newsMin, 10) || 30) * 60 * 1000);
         }
 
@@ -2679,14 +2806,23 @@
         }
 
         function renderModalScheduleEditor() {
-            document.getElementById('modal-schedule-editor').innerHTML = (state.schedule || []).map((p, idx) => `
+            const lvl = document.getElementById('inp-modal-sched-level')?.value || 'ortaokul';
+            const list = lvl === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
+            document.getElementById('modal-schedule-editor').innerHTML = (list || []).map((p, idx) => `
                 <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700">
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300 w-14 shrink-0">${escapeHtml(p.name)}</span>
-                    <input type="time" data-sched-idx="${idx}" data-sched-field="start" value="${escapeHtml(p.start)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <span class="text-xs font-bold ${p.isLunch ? 'text-emerald-600 dark:text-brand-teal' : 'text-slate-600 dark:text-slate-300'} w-20 truncate shrink-0">${escapeHtml(p.name)}</span>
+                    <input type="time" data-sched-lvl="${lvl}" data-sched-idx="${idx}" data-sched-field="start" value="${escapeHtml(p.start)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                     <span class="text-xs text-slate-400">-</span>
-                    <input type="time" data-sched-idx="${idx}" data-sched-field="end" value="${escapeHtml(p.end)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <input type="time" data-sched-lvl="${lvl}" data-sched-idx="${idx}" data-sched-field="end" value="${escapeHtml(p.end)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                 </div>
             `).join('');
+            document.querySelectorAll('#modal-schedule-editor input[data-sched-idx]').forEach(inp => {
+                inp.addEventListener('input', () => {
+                    const target = inp.dataset.schedLvl === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
+                    const i = parseInt(inp.dataset.schedIdx, 10);
+                    if (target[i]) target[i][inp.dataset.schedField] = inp.value;
+                });
+            });
         }
 
         function renderModalClassSelect() {
@@ -2751,6 +2887,8 @@
             resetConfirmPending = false;
             document.getElementById('btn-reset-all').textContent = 'Varsayılana Sıfırla';
             modalDutyDraft = deepClone(state.dutyByDay);
+            modalScheduleDraft = deepClone(state.schedule || DEFAULT_STATE.schedule);
+            modalLiseScheduleDraft = deepClone(state.liseSchedule || DEFAULT_STATE.liseSchedule);
             modalClassesDraft = deepClone(state.classPrograms);
             modalMenuDraft = deepClone(state.menuByDay);
             modalLogoDraft = state.customLogo || '';
@@ -2818,13 +2956,10 @@
             };
             manualThemeOverride = null;
             state.dutyByDay = deepClone(modalDutyDraft);
+            state.schedule = deepClone(modalScheduleDraft);
+            state.liseSchedule = deepClone(modalLiseScheduleDraft);
             state.classPrograms = deepClone(modalClassesDraft);
             state.menuByDay = deepClone(modalMenuDraft);
-
-            document.querySelectorAll('#modal-schedule-editor input[data-sched-idx]').forEach(inp => {
-                const i = parseInt(inp.dataset.schedIdx, 10);
-                if (state.schedule[i]) state.schedule[i][inp.dataset.schedField] = inp.value;
-            });
 
             const colors = ['red', 'blue', 'teal'];
             const updatedNotices = [0, 1, 2].map(i => ({
@@ -3534,6 +3669,55 @@
             return { init, scanSurfaces };
         })();
 
+        function isAnySubMenuOpen() {
+            const modalIds = ['settings-modal', 'teacher-finder-modal', 'qr-lock-modal', 'changelog-modal'];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        function returnToMainDashboard() {
+            const hadModalOpen = isAnySubMenuOpen();
+            const wasSecondaryPanel = activeRightPanel !== 'notices';
+            const wasSecondarySchedule = activeScheduleLevel !== 'ortaokul';
+
+            if (!hadModalOpen && !wasSecondaryPanel && !wasSecondarySchedule) return;
+
+            closeQrLockModal();
+            closeSettingsModal();
+            closeChangelogModal();
+            closeTeacherFinder();
+
+            if (activeRightPanel !== 'notices') {
+                setRightPanel('notices');
+            }
+            if (activeScheduleLevel !== 'ortaokul') {
+                setScheduleLevel('ortaokul');
+            }
+            if (currentClassPage !== 0) {
+                currentClassPage = 0;
+                tickBoard();
+            }
+
+            if (hadModalOpen) {
+                showToast('30 sn işlem yapılmadığı için ana widget ekranına dönüldü.', 'info');
+            }
+        }
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimerId);
+            inactivityTimerId = setTimeout(returnToMainDashboard, INACTIVITY_TIMEOUT_MS);
+        }
+
+        function bindInactivityWatchdog() {
+            const activityEvents = ['pointerdown', 'pointermove', 'keydown', 'input', 'wheel', 'touchstart', 'scroll'];
+            activityEvents.forEach(evtName => {
+                window.addEventListener(evtName, resetInactivityTimer, { passive: true });
+            });
+            resetInactivityTimer();
+        }
+
         function bindEvents() {
             document.getElementById('bell-silent-banner').addEventListener('click', () => {
                 document.getElementById('bell-silent-banner').classList.add('hidden');
@@ -3640,6 +3824,11 @@
             qrPinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyQrPin(); });
 
             RIGHT_PANELS.forEach(k => document.getElementById(`btn-panel-${k}`).addEventListener('click', () => setRightPanel(k)));
+            document.getElementById('btn-sched-ortaokul').addEventListener('click', () => setScheduleLevel('ortaokul'));
+            document.getElementById('btn-sched-lise').addEventListener('click', () => setScheduleLevel('lise'));
+            document.getElementById('btn-bell-ortaokul').addEventListener('click', () => setScheduleLevel('ortaokul'));
+            document.getElementById('btn-bell-lise').addEventListener('click', () => setScheduleLevel('lise'));
+            document.getElementById('inp-modal-sched-level').addEventListener('change', renderModalScheduleEditor);
             document.getElementById('btn-refresh-news').addEventListener('click', () => fetchDailyInternetContent(true));
             document.getElementById('btn-modal-refresh-news').addEventListener('click', () => fetchDailyInternetContent(true));
 
@@ -3752,6 +3941,7 @@
         window.onload = function () {
             applyResponsiveViewportAlgorithm();
             bindEvents();
+            bindInactivityWatchdog();
             updateWeatherFxButtons();
             renderHeaderBranding();
             renderTicker();
