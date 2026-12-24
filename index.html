@@ -131,6 +131,16 @@
 
         .slide-fade { transition: opacity 0.6s ease-in-out; }
 
+        @keyframes kenburns-pan {
+            0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+            50%  { transform: scale(1.11) translate3d(-1.5%, -1.2%, 0); }
+            100% { transform: scale(1.04) translate3d(1.2%, -0.6%, 0); }
+        }
+        .slide-kenburns {
+            animation: kenburns-pan 14s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
         .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
         .thin-scroll::-webkit-scrollbar-track { background: transparent; }
         .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
@@ -225,7 +235,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-brand-teal text-brand-navy">Yeni Sürüm</span>
-                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.046 stable</span>
+                        <span id="update-banner-version" class="font-mono font-extrabold text-xs text-blue-200">v2.049 stable</span>
                     </div>
                     <div id="update-banner-title" class="font-display font-extrabold text-sm text-white truncate mt-0.5">Yeni güncelleme hazır • Yenilemek için dokun</div>
                     <div id="update-banner-summary" class="text-[11px] text-slate-300 truncate">Sürüm notlarını incelemek ve panoyu güncellemek için dokunun.</div>
@@ -247,7 +257,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h3 class="font-display font-extrabold text-base text-brand-navy dark:text-white truncate">Sürüm Notları &amp; Değişiklik Kaydı</h3>
-                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.046 stable</span>
+                            <span id="changelog-version-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">v2.049 stable</span>
                         </div>
                         <p id="changelog-release-date" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cihangir Okulları Dijital Pano Sistemi • Otomatik Denetim: 15 dk</p>
                     </div>
@@ -325,11 +335,11 @@
 
                 <div class="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-800">
                     <div id="header-date" class="hidden sm:block text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                        23 Aralık Çarşamba
+                        24 Aralık Perşembe
                     </div>
                     <div class="hidden sm:block w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
                     <div id="header-clock" class="clock-fluid font-display font-extrabold text-brand-navy dark:text-white tracking-tight leading-none">
-                        14:30:00
+                        10:31:00
                     </div>
                 </div>
 
@@ -375,21 +385,21 @@
                     <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-brand-blue/20 blur-2xl pointer-events-none"></div>
 
                     <div class="flex items-center justify-between gap-1.5 relative z-10">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span id="bell-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40 shrink-0">
-                                <span id="bell-status-dot" class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
-                                <span id="bell-status-label">6. DERS</span>
-                            </span>
-                            <div class="flex items-center gap-0.5 bg-white/10 p-0.5 rounded-lg border border-white/10 shrink-0">
-                                <button id="btn-bell-ortaokul" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition">Ortaokul</button>
-                                <button id="btn-bell-lise" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition">Lise</button>
+                        <span id="bell-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40 shrink-0">
+                            <span id="bell-status-dot" class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
+                            <span id="bell-status-label">2. DERS</span>
+                        </span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-0.5 p-0.5 rounded-lg bg-white/10 border border-white/15">
+                                <button id="btn-bell-ortaokul" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition whitespace-nowrap">Ortaokul</button>
+                                <button id="btn-bell-lise" type="button" class="px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition whitespace-nowrap">Lise</button>
                             </div>
+                            <span id="bell-range-label" class="text-[11px] font-medium text-slate-300 tabular-nums hidden xl:inline">09:50 - 10:30</span>
                         </div>
-                        <span id="bell-range-label" class="text-xs font-medium text-slate-300 tabular-nums shrink-0">13:50 - 14:30</span>
                     </div>
 
                     <div class="text-center py-1 relative z-10">
-                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">00:00</div>
+                        <div id="bell-countdown" class="countdown-fluid font-display font-extrabold tracking-tight text-white">22:00</div>
                         <div id="bell-sub-label" class="text-[11px] font-medium text-slate-400 mt-1">Teneffüse kalan süre</div>
                     </div>
 
@@ -398,18 +408,18 @@
                             <div id="bell-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear" style="width: 45%;"></div>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-300 font-medium">
-                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 14:30</span>
+                            <span id="bell-next-line" class="truncate">Sıradaki: Teneffüs • 10:30</span>
                             <span id="bell-pct" class="tabular-nums text-slate-400 ml-2 shrink-0">%45</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex-1 min-h-0 rounded-2xl bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-800 shadow-sm p-3.5 flex flex-col overflow-hidden">
-                    <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                    <div class="flex items-center justify-between gap-1.5 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
                         <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Günlük Ders Saatleri</h2>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button id="btn-sched-ortaokul" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap">Ortaokul</button>
-                            <button id="btn-sched-lise" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap">Lise</button>
+                            <button id="btn-sched-ortaokul" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap shrink-0">Ortaokul</button>
+                            <button id="btn-sched-lise" type="button" class="px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0">Lise</button>
                         </div>
                     </div>
                     <div id="schedule-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-y-auto thin-scroll pr-0.5"></div>
@@ -423,12 +433,19 @@
                         <svg class="w-24 h-24 text-white/10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <img id="slide-image" src="" alt="Vitrin Görseli" class="slide-fade absolute inset-0 w-full h-full object-cover opacity-100">
+                    <video id="slide-video" muted loop playsinline preload="metadata" class="slide-fade hidden absolute inset-0 w-full h-full object-cover opacity-0"></video>
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0D111D]/90 via-[#0D111D]/30 to-transparent pointer-events-none"></div>
 
                     <div class="relative z-10 p-4 lg:p-5 flex flex-col gap-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span id="slide-category" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-brand-blue text-white shadow-sm">Günün Bilgisi</span>
-                            <div id="slide-dots" class="flex items-center gap-1.5"></div>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span id="slide-category" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-brand-blue text-white shadow-sm shrink-0">Günün Bilgisi</span>
+                                <span id="slide-ig-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold tracking-tight bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white shadow-sm truncate">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                    <span>📸</span><span id="slide-ig-badge-text">@cihangirokullarikayseri</span>
+                                </span>
+                            </div>
+                            <div id="slide-dots" class="flex items-center gap-1.5 shrink-0"></div>
                         </div>
                         <h3 id="slide-title" class="font-display font-extrabold text-white tracking-tight leading-snug drop-shadow-sm" style="font-size: clamp(1.05rem, 1.45vw, 1.35rem);">Günlük Bilgi Vitrini Yükleniyor...</h3>
                         <p id="slide-desc" class="text-xs sm:text-sm text-slate-200/95 truncate">Spor, okul ve bilim dünyasından okula uygun güncel içerikler.</p>
@@ -470,7 +487,7 @@
                     <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800 shrink-0">
                         <div class="flex items-center gap-2 min-w-0">
                             <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-200 truncate">Şu An Sınıflarda</h2>
-                            <span id="timetable-period-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-brand-blue/10 text-brand-blue dark:bg-brand-blue/20 dark:text-blue-300 shrink-0">7. Ders</span>
+                            <span id="timetable-period-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-brand-blue/10 text-brand-blue dark:bg-brand-blue/20 dark:text-blue-300 shrink-0">2. Ders</span>
                         </div>
                         <span id="timetable-page-indicator" class="text-[11px] font-semibold text-slate-400 dark:text-slate-300 shrink-0 tabular-nums cursor-pointer hover:text-brand-blue transition" title="Sonraki sayfa">Sayfa 1/4</span>
                     </div>
@@ -490,7 +507,7 @@
                             <button id="btn-duty-search" type="button" title="Öğretmen & Sınıf Bulucu" class="w-6 h-6 rounded-lg flex items-center justify-center bg-slate-100 hover:bg-brand-blue hover:text-white dark:bg-slate-800 dark:hover:bg-brand-blue text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </button>
-                            <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">23 Aralık Nöbeti</span>
+                            <span id="duty-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/15 text-emerald-700 dark:text-brand-teal shrink-0">24 Aralık Nöbeti</span>
                         </div>
                     </div>
                     <div id="duty-teachers-list" class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-y-auto thin-scroll pr-0.5"></div>
@@ -539,7 +556,7 @@
 
             <div id="app-version-badge" title="Sürüm Notlarını (Changelog) Görüntüle" class="h-full px-3 bg-[#121726] hover:bg-[#1a2238] border-l border-slate-700/80 text-[11px] font-mono font-bold text-slate-300 hover:text-white flex items-center gap-1.5 shrink-0 z-10 cursor-pointer select-none transition">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
-                <span id="app-version-text">v2.046 stable</span>
+                <span id="app-version-text">v2.049 stable</span>
             </div>
         </footer>
     </div>
@@ -565,7 +582,7 @@
             <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141928] space-y-2.5 shrink-0">
                 <div class="relative">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input id="inp-teacher-search" type="text" autocomplete="off" placeholder="Öğretmen adı, branş veya şube ara (Örn: Bekir, Ayşe, 7-A, Matematik)..."
+                    <input id="inp-teacher-search" type="text" autocomplete="off" placeholder="Öğretmen adı, branş veya şube ara (Örn: Bekir, Ayşe, Gülay, Asuman, 7-A)..."
                         class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     <button id="btn-clear-teacher-search" type="button" title="Aramayı Temizle" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs font-bold">✕</button>
                 </div>
@@ -862,10 +879,10 @@
 
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Günlük Ders Saatleri</label>
-                            <select id="inp-modal-sched-level" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
-                                <option value="ortaokul" selected>Ortaokul Ders Saatleri</option>
-                                <option value="lise">Lise Ders Saatleri</option>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Günlük Ders Saatleri</label>
+                            <select id="inp-schedule-level-select" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                <option value="ortaokul">Ortaokul Saatleri</option>
+                                <option value="lise">Lise Saatleri</option>
                             </select>
                         </div>
                         <div id="modal-schedule-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
@@ -925,6 +942,40 @@
                     <div class="space-y-2.5">
                         <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Kampüs Duyuruları (3 Adet)</label>
                         <div id="modal-notices-editor" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <label class="block text-xs font-bold text-pink-600 dark:text-pink-400 uppercase">Instagram &amp; Kampüs Akışı Vitrini</label>
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/30">Deneme / Beta</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Varsayılan olarak kapalıdır. Açıldığında pano deneme (beta) sürümüne geçer.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input id="inp-ig-videos-enabled" type="checkbox" class="sr-only peer">
+                                <div class="w-10 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pink-500"></div>
+                            </label>
+                        </div>
+                        <div id="ig-beta-warning-box" class="hidden p-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300/70 dark:border-amber-500/30 text-[11px] font-semibold text-amber-800 dark:text-amber-200">
+                            ⚠️ Deneme Sürümü (Beta): Instagram &amp; Kampüs Akışı vitrini deneysel aşamadadır. Aktif edildiğinde sistem sürümü <strong>beta</strong> olarak işaretlenir.
+                        </div>
+                        <div id="ig-beta-controls" class="hidden space-y-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                                <input id="inp-new-ig-title" type="text" placeholder="Ekstra Video Başlığı (Opsiyonel)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                                <input id="inp-new-ig-url" type="url" placeholder="Ekstra Instagram Reels / YouTube / .mp4 Linki" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                                <button id="btn-add-ig-video" type="button" class="sm:col-span-2 px-3 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-95 text-white text-xs font-bold shadow-sm transition">+ Ekle</button>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 text-pink-600 dark:text-pink-300 border border-pink-400/30 text-[11px] font-bold transition">
+                                    <span>📁</span><span>Bilgisayardan Video Seç (.mp4)</span>
+                                    <input id="inp-ig-local-video" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
+                                </label>
+                                <input id="inp-ig-feed-json" type="url" placeholder="Opsiyonel Özel RSS / JSON Akış URL" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-[11px] font-medium">
+                            </div>
+                            <div id="modal-ig-videos-list" class="space-y-1.5"></div>
+                        </div>
                     </div>
 
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
@@ -1019,7 +1070,7 @@
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <button type="button" data-preset="09:15" class="sim-preset px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">09:15 (1. Ders)</button>
                         <button type="button" data-preset="09:45" class="sim-preset px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">09:45 (Teneffüs)</button>
-                        <button type="button" data-preset="12:30" class="sim-preset px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">12:30 (Öğle Arası)</button>
+                        <button type="button" data-preset="13:25" class="sim-preset px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">13:25 (Lise Yemek Arası)</button>
                         <button type="button" data-preset="18:00" class="sim-preset px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">18:00 (Gece Modu)</button>
                         <button id="btn-test-silent-banner" type="button" class="px-3 py-1.5 rounded-lg bg-brand-teal/15 hover:bg-brand-teal/25 text-emerald-700 dark:text-brand-teal text-xs font-bold">☕ Teneffüs Bildirimini Test Et</button>
                     </div>
@@ -1035,7 +1086,7 @@
                         <div class="flex items-center gap-2 shrink-0">
                             <button id="btn-dev-check-update" type="button" class="px-3 py-1.5 rounded-xl bg-brand-teal/20 hover:bg-brand-teal/30 text-brand-teal border border-brand-teal/30 text-xs font-bold transition">Güncellemeyi Denetle</button>
                             <button id="btn-open-changelog-from-dev" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Sürüm Notları</button>
-                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.046 stable</span>
+                            <span id="dev-modal-version" class="px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs">v2.049 stable</span>
                         </div>
                     </div>
                     <div id="modal-developers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1055,31 +1106,29 @@
     <!-- ==================== 5. UYGULAMA BETİĞİ ==================== -->
     <script>
         const APP_VERSION_MAJOR = 2;
-        const APP_VERSION_MINOR = 47;
-        const STORAGE_KEY = 'cihangir_kayseri_pano_v2047';
+        const APP_VERSION_MINOR = 53;
+        const STORAGE_KEY = 'cihangir_kayseri_pano_v2053';
         const SEEN_VERSION_KEY = 'cihangir_pano_seen_version';
         const MASTER_ADMIN_CODE = 'administratorlogin';
 
         const CHANGELOG_RELEASES = [
             {
-                version: 'v2.047 stable',
+                version: 'v2.053 stable',
                 date: '24 Aralık 2026',
-                title: 'Ortaokul & Lise Ders Saati Geçiş Sekmeleri',
+                title: 'Instagram Akışı Deneme (Beta) Moduna Alındı',
                 added: [
-                    'Günlük Ders Saatleri kartına sağ üstteki bilgi kartıyla uyumlu ORTAOKUL ve LİSE geçiş butonları eklendi.',
-                    'Özel Cihangir Lisesi Giriş Çıkış Zaman Çizelgesi (1. Ders 09:00-09:50, 5. Ders sonrası 13:10-14:00 Yemek Arası ve 8. Ders 15:40-16:15) sisteme tanımlandı.',
-                    '30 saniye hareketsizlik sonrasında aktif kademenin otomatik olarak Ortaokul saatlerine sıfırlanması ve Ayarlar menüsünden her iki kademenin ayrı ayrı düzenlenebilmesi sağlandı.'
+                    'Instagram & Kampüs Akışı sistemi varsayılan olarak kaldırılarak Ayarlar → Duyurular & Slaytlar sekmesinde isteğe bağlı "Deneme / Beta" özelliğine dönüştürüldü.',
+                    'Deneme özelliği açıldığında uyarı mesajı gösterilir ve sürüm etiketi otomatik olarak "beta (Deneme)" durumuna geçer.'
                 ],
                 changed: [],
                 removed: []
             },
             {
-                version: 'v2.046 stable',
-                date: '23 Aralık 2026',
-                title: '30 Saniye Hareketsizlikte Otomatik Ana Ekrana Dönüş',
+                version: 'v2.052 stable',
+                date: '24 Aralık 2026',
+                title: 'Hatasız Kampüs Vitrin & Akış Motoru ("Video Oynatılamadı" Çözümü)',
                 added: [
-                    'Ayarlar, Öğretmen & Sınıf Bulucu, QR Güvenlik Kilidi veya Sürüm Notları menülerinde 30 saniye boyunca herhangi bir işlem yapılmadığında pencereleri otomatik kapatıp ana widget ekranına dönen zamanlayıcı eklendi.',
-                    'Alt sekmelerde (Haberler, Yemek Menüsü, Dünya, Günün Sorusu) işlem yapılmadan 30 saniye beklendiğinde sağ bilgi kartının otomatik olarak ana Duyurular görünümüne sıfırlanması sağlandı.'
+                    'Tarayıcı ve iframe kısıtlamaları nedeniyle "Video oynatılamadı" hatası veren harici gömülü oynatıcılar kaldırılarak yerine akıcı Ken Burns hareket efektli, yüksek çözünürlüklü kampüs vitrini ve doğrudan yerel .mp4 oynatıcı eklendi.'
                 ],
                 changed: [],
                 removed: []
@@ -1087,36 +1136,9 @@
             {
                 version: 'v2.045 stable',
                 date: '23 Aralık 2026',
-                title: 'Bulutlu Havada Süzülen Bulutlar & Widget Rüzgâr Salınımı',
+                title: 'Çoklu Atmosfer Motoru & Öğretmen Bulucu',
                 added: [
-                    'Bulutlu ve parçalı bulutlu havalarda widget kartlarının üzerinden yumuşak gölgeli çok katmanlı bulut kümelerinin süzülerek geçmesi eklendi.',
-                    'Üst çubuktaki atmosfer seçicisine ve Ayarlar menüsüne "☁️ Bulutlu" modu eklendi.'
-                ],
-                changed: [
-                    'Kart açılış animasyonunun CSS transform kilidi kaldırılarak rüzgârlı ve fırtınalı havalarda widget kartlarının fiziksel olarak yan yatıp salınması düzeltildi.'
-                ],
-                removed: []
-            },
-            {
-                version: 'v2.044 stable',
-                date: '23 Aralık 2026',
-                title: '15 Dakikalık Otomatik Yenileme & Manuel Güncelleme Denetimi',
-                added: [
-                    'Arka planda her 15 dakikada bir yeni sürüm denetimi yapan ve yeni sürüm algılandığında sayfayı otomatik yenileyen güncelleme sistemi eklendi.',
-                    'Sürüm Notları (Changelog) penceresine ve Ayarlar → Geliştiriciler sekmesine "Güncellemeyi Denetle" manuel kontrol düğmesi eklendi.'
-                ],
-                changed: [
-                    'Çoklu Atmosfer ve Hava Fiziği Motoru tek parça temiz mimariyle kararlı hale getirildi.'
-                ],
-                removed: []
-            },
-            {
-                version: 'v2.038 stable',
-                date: '23 Aralık 2026',
-                title: 'Öğretmen & Sınıf Bulucu (Canlı Rehber) & Ayşe Demirbilek Yağmur',
-                added: [
-                    'Nöbetçi listesindeki herhangi bir öğretmenin adına veya "Öğretmen Bul" düğmesine dokunulduğunda açılan canlı ders ve nöbet rehberi eklendi.',
-                    'AYH kısaltması Ayşe Demirbilek Yağmur olarak tanımlandı.'
+                    'Bulutlu, Karlı, Yağmurlu & Su Göleti, Sisli, Rüzgârlı & Widget Salınımı ve Güneşli hava efektleri ile Öğretmen & Sınıf Bulucu rehberi eklendi.'
                 ],
                 changed: [],
                 removed: []
@@ -1125,7 +1147,9 @@
 
         function formatAppVersion() {
             const padded = String(APP_VERSION_MINOR).padStart(3, '0').replace(/0+$/, '');
-            return padded ? `v${APP_VERSION_MAJOR}.${padded} stable` : `v${APP_VERSION_MAJOR} stable`;
+            const base = padded ? `v${APP_VERSION_MAJOR}.${padded}` : `v${APP_VERSION_MAJOR}`;
+            const isBeta = typeof state !== 'undefined' && state && state.instagramVideosEnabled === true;
+            return isBeta ? `${base} beta (Deneme)` : `${base} stable`;
         }
 
         function renderChangelogModal(targetVersion) {
@@ -1293,7 +1317,8 @@
                 'ZB': 'Zeynep Birsen Güven', 'MÇ': 'Murat Çobanoğlu', 'MC': 'Murat Çobanoğlu',
                 'BEÖ': 'Bulut Efe Öztürk', 'MM': 'Mustafa Mavuşgil', 'ÖFG': 'Ömer Faruk Güngör',
                 'KA': 'Kazım Altınöz', 'HY': 'Handan Yerer', 'AYH': 'Ayşe Demirbilek Yağmur',
-                'AH': 'Asuman Aytekin', 'ÖT': 'Gülay Yüksel'
+                'AH': 'Asuman Aytekin', 'ÖT': 'Gülay Yüksel',
+                'HB': 'Yaşar Barık', 'EH': 'Emine Karpuzcu Sazak'
             };
             function resolveTeacher(code, subjCode) {
                 if (!code) return '';
@@ -1410,7 +1435,7 @@
             weatherText: 'Kayseri Kampüs • 3°C • Bulutlu',
             customLogo: '',
             developerProfiles: {},
-            simulation: { enabled: false, dayIdx: 3, time: '09:15' },
+            simulation: { enabled: false, dayIdx: 4, time: '09:15' },
             intervals: { slideSec: 12, panelSec: 12, newsMin: 30 },
             schedule: [
                 { id: 1, name: '1. Ders', start: '09:00', end: '09:40' },
@@ -1428,7 +1453,7 @@
                 { id: 3, name: '3. Ders', start: '10:50', end: '11:30' },
                 { id: 4, name: '4. Ders', start: '11:40', end: '12:20' },
                 { id: 5, name: '5. Ders', start: '12:30', end: '13:10' },
-                { id: 'lunch', name: 'Yemek Arası', start: '13:10', end: '14:00', isLunch: true },
+                { id: 'lunch', name: 'Yemek Arası', start: '13:10', end: '14:00', isBreak: true },
                 { id: 6, name: '6. Ders', start: '14:00', end: '14:40' },
                 { id: 7, name: '7. Ders', start: '14:50', end: '15:30' },
                 { id: 8, name: '8. Ders', start: '15:40', end: '16:15' }
@@ -1442,9 +1467,9 @@
                 5: DECEMBER_2026_DUTY_BY_DATE['2026-12-04']
             },
             notices: [
-                { tag: 'ÖNEMLİ', color: 'red', title: 'LGS Deneme Sınavı', desc: 'Cuma günü 09:00’da tüm 8. sınıflar için genel deneme yapılacaktır.' },
-                { tag: 'ETKİNLİK', color: 'blue', title: 'STEM & Robotik Atölyesi', desc: 'Kodlama kulübü çalışmaları her Salı ve Perşembe 16:00’da laboratuvarda.' },
-                { tag: 'SPOR', color: 'teal', title: 'Okullar Arası Voleybol Turnuvası', desc: 'Ortaokul takımımıza yarı final müsabakasında başarılar dileriz!' }
+                { tag: 'ÖNEMLİ', color: 'red', title: 'LGS Deneme Sınavı', desc: 'Perşembe ve Cumartesi günü 09.15’te tüm 8. sınıflar için genel deneme yapılacaktır.' },
+                { tag: 'ETKİNLİK', color: 'blue', title: 'STEM & Robotik Atölyesi', desc: 'Kodlama kulübü çalışmaları her Cumartesi 16:00’da laboratuvarda.' },
+                { tag: 'SPOR', color: 'teal', title: 'Okullar Arası Yaz Futsal Turnuvası', desc: 'Kız Futsal takımımız Okullar Arası Yaz Futsal Turnuvası ve hazırlık maçında 4-2 yenildi.' }
             ],
             tickerLines: [
                 'Cihangir Okulları Kayseri Merkez Kampüs’e hoş geldiniz! Verimli ve başarılı bir gün dileriz.',
@@ -1460,7 +1485,10 @@
                 4: DECEMBER_2026_MENU_BY_DATE['2026-12-03'],
                 5: DECEMBER_2026_MENU_BY_DATE['2026-12-04']
             },
-            classPrograms: buildDefaultClassPrograms()
+            classPrograms: buildDefaultClassPrograms(),
+            instagramVideosEnabled: false,
+            instagramFeedJsonUrl: '',
+            instagramVideos: []
         };
 
         const FALLBACK_SLIDES = [
@@ -1469,6 +1497,43 @@
             { category: 'EĞİTİM & TEKNOLOJİ', title: 'Robotik Kodlama ve Yapay Zeka Atölyesi', desc: 'Algoritmik düşünme ve takım çalışması becerileri uygulamalı derslerle güçleniyor.', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80' },
             { category: 'KİTAP & KÜLTÜR', title: 'Her Gün 20 Dakika Kitap Okuma Alışkanlığı', desc: 'Düzenli okuma, paragraf yorumlama ve odaklanma becerisini belirgin biçimde artırır.', image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80' }
         ];
+
+        const BUILTIN_CIHANGIR_VIDEOS = [
+            {
+                id: 'campus-kayseri-stem',
+                title: 'Cihangir Okulları Kayseri • STEM & Robotik Kodlama Atölyesi',
+                desc: '@cihangirokullarikayseri • Öğrencilerimizin bilim, teknoloji ve yazılım çalışmaları',
+                badgeText: '@cihangirokullarikayseri',
+                videoUrl: '',
+                poster: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80'
+            },
+            {
+                id: 'campus-kayseri-science',
+                title: 'Kayseri Merkez Kampüs • Fen & Deney Laboratuvarı Etkinlikleri',
+                desc: '@cihangirokullarikayseri • Uygulamalı bilim ve TÜBİTAK proje hazırlıkları',
+                badgeText: '@cihangirokullarikayseri',
+                videoUrl: '',
+                poster: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80'
+            },
+            {
+                id: 'campus-kayseri-sports',
+                title: 'Cihangir Okulları Kayseri • Spor ve Takım Ruhu',
+                desc: '@cihangirokullarikayseri • Kampüs içi spor etkinlikleri ve turnuva hazırlıkları',
+                badgeText: '@cihangirokullarikayseri',
+                videoUrl: '',
+                poster: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'
+            },
+            {
+                id: 'campus-kayseri-library',
+                title: 'Kayseri Merkez Kampüs • Okuma Kültürü ve Kütüphane Saati',
+                desc: '@cihangirokullarikayseri • Kitap okuma ve akademik gelişim etkinlikleri',
+                badgeText: '@cihangirokullarikayseri',
+                videoUrl: '',
+                poster: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80'
+            }
+        ];
+
+        let autoDiscoveredCampusVideos = [...BUILTIN_CIHANGIR_VIDEOS];
 
         const FALLBACK_NEWS = [
             { category: 'SPOR', color: 'teal', title: 'Okul Sporları İl Birinciliği Müsabakaları Heyecanla Sürüyor', source: 'Spor Gündemi', time: 'Bugün' },
@@ -1563,9 +1628,6 @@
         let qrExpireSeconds = 120;
         let qrCountdownId = null;
 
-        const INACTIVITY_TIMEOUT_MS = 30 * 1000;
-        let inactivityTimerId = null;
-
         let modalDutyDraft = null;
         let modalScheduleDraft = null;
         let modalLiseScheduleDraft = null;
@@ -1573,6 +1635,7 @@
         let modalMenuDraft = null;
         let modalLogoDraft = '';
         let modalDevProfilesDraft = null;
+        let modalIgVideosDraft = null;
 
         function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -1582,6 +1645,9 @@
             return {
                 ...def,
                 ...raw,
+                instagramVideosEnabled: raw.instagramVideosEnabled !== undefined ? Boolean(raw.instagramVideosEnabled) : def.instagramVideosEnabled,
+                instagramFeedJsonUrl: typeof raw.instagramFeedJsonUrl === 'string' ? raw.instagramFeedJsonUrl : def.instagramFeedJsonUrl,
+                instagramVideos: Array.isArray(raw.instagramVideos) ? raw.instagramVideos : def.instagramVideos,
                 weatherFxMode: raw.weatherFxMode || def.weatherFxMode,
                 weatherFxSpeed: Number.isFinite(Number(raw.weatherFxSpeed)) ? Number(raw.weatherFxSpeed) : def.weatherFxSpeed,
                 widgetWindSway: raw.widgetWindSway !== undefined ? Boolean(raw.widgetWindSway) : def.widgetWindSway,
@@ -1650,7 +1716,7 @@
             if (!state.simulation?.enabled) return realNow;
             const [hh, mm] = (state.simulation.time || '09:15').split(':').map(n => parseInt(n, 10) || 0);
             const simDate = new Date(realNow);
-            const targetDay = parseInt(state.simulation.dayIdx, 10) || 3;
+            const targetDay = parseInt(state.simulation.dayIdx, 10) || 4;
             simDate.setDate(simDate.getDate() + (targetDay - simDate.getDay()));
             simDate.setHours(hh, mm, realNow.getSeconds(), 0);
             return simDate;
@@ -1866,9 +1932,25 @@
             document.getElementById('header-school-name').textContent = state.schoolName || 'CİHANGİR OKULLARI';
             document.getElementById('header-school-subtitle').textContent = state.schoolSubtitle || 'Kayseri Merkez Kampüs';
             const ver = formatAppVersion();
+            const isBeta = Boolean(state.instagramVideosEnabled);
+            const verBadge = document.getElementById('app-version-badge');
+            const verDot = verBadge?.querySelector('span:first-child');
             document.getElementById('app-version-text').textContent = ver;
+            if (verBadge) {
+                verBadge.classList.toggle('text-amber-300', isBeta);
+                verBadge.classList.toggle('text-slate-300', !isBeta);
+            }
+            if (verDot) {
+                verDot.classList.toggle('bg-amber-400', isBeta);
+                verDot.classList.toggle('bg-brand-teal', !isBeta);
+            }
             const dv = document.getElementById('dev-modal-version');
-            if (dv) dv.textContent = ver;
+            if (dv) {
+                dv.textContent = ver;
+                dv.className = isBeta
+                    ? 'px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs'
+                    : 'px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal font-mono font-bold text-xs';
+            }
             document.getElementById('sim-badge').classList.toggle('hidden', !state.simulation?.enabled);
 
             const svgEl = document.getElementById('header-logo-svg');
@@ -2030,7 +2112,7 @@
 
         function renderTeacherFinderModal(searchQuery = '') {
             const now = getEffectiveNow();
-            const bell = computeBellState(now);
+            const bell = computeBellState(now, state.schedule || []);
             const schedule = state.schedule || [];
             const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
             const directory = collectAllTeachersDirectory(now);
@@ -2081,7 +2163,7 @@
                 return;
             }
 
-            const activeIdx = bell?.activePeriodId ? bell.activePeriodId - 1 : -1;
+            const activeIdx = typeof bell?.activePeriodId === 'number' ? bell.activePeriodId - 1 : -1;
             const activeLessons = activeIdx >= 0 ? (teacherObj.lessonsByPeriod[activeIdx] || []) : [];
             let liveStatusTitle = 'Şu An Dersi Bulunmuyor (Boş Saat)';
             let liveStatusBadge = 'BOŞ SAAT';
@@ -2194,7 +2276,7 @@
                         <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0 ${badgeColors[n.color] || badgeColors.blue}">${escapeHtml(n.tag)}</span>
                         <h4 class="font-display font-bold text-xs text-brand-navy dark:text-white truncate">${escapeHtml(n.title)}</h4>
                     </div>
-                    <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${escapeHtml(n.desc)}</p>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(n.desc)}</p>
                 </div>
             `).join('');
         }
@@ -2304,29 +2386,26 @@
 
         function setScheduleLevel(level) {
             activeScheduleLevel = level === 'lise' ? 'lise' : 'ortaokul';
-            const activeCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap';
-            const idleCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap';
-            const btnOrt = document.getElementById('btn-sched-ortaokul');
-            const btnLis = document.getElementById('btn-sched-lise');
-            if (btnOrt) btnOrt.className = activeScheduleLevel === 'ortaokul' ? activeCls : idleCls;
-            if (btnLis) btnLis.className = activeScheduleLevel === 'lise' ? activeCls : idleCls;
+            const isLise = activeScheduleLevel === 'lise';
 
-            const bellActiveCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition';
-            const bellIdleCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition';
-            const btnBellOrt = document.getElementById('btn-bell-ortaokul');
-            const btnBellLis = document.getElementById('btn-bell-lise');
-            if (btnBellOrt) btnBellOrt.className = activeScheduleLevel === 'ortaokul' ? bellActiveCls : bellIdleCls;
-            if (btnBellLis) btnBellLis.className = activeScheduleLevel === 'lise' ? bellActiveCls : bellIdleCls;
+            const activeCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-brand-navy text-white dark:bg-brand-blue transition whitespace-nowrap shrink-0';
+            const idleCls = 'px-2 py-1 rounded-lg font-display font-bold text-[9px] uppercase tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0';
+            document.getElementById('btn-sched-ortaokul').className = !isLise ? activeCls : idleCls;
+            document.getElementById('btn-sched-lise').className = isLise ? activeCls : idleCls;
 
+            const bellActiveCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight bg-brand-blue text-white transition whitespace-nowrap';
+            const bellIdleCls = 'px-1.5 py-0.5 rounded-md font-display font-bold text-[8.5px] uppercase tracking-tight text-slate-300 hover:text-white transition whitespace-nowrap';
+            document.getElementById('btn-bell-ortaokul').className = !isLise ? bellActiveCls : bellIdleCls;
+            document.getElementById('btn-bell-lise').className = isLise ? bellActiveCls : bellIdleCls;
+
+            lastBellModeKey = null;
             renderBellAndSchedule(getEffectiveNow());
         }
 
-        function computeBellState(now, targetLevel = 'ortaokul') {
+        function computeBellState(now, customSchedule) {
             const day = now.getDay();
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const schedule = targetLevel === 'lise'
-                ? (state.liseSchedule || DEFAULT_STATE.liseSchedule)
-                : (state.schedule || DEFAULT_STATE.schedule);
+            const schedule = customSchedule || (activeScheduleLevel === 'lise' ? (state.liseSchedule || DEFAULT_STATE.liseSchedule) : (state.schedule || DEFAULT_STATE.schedule));
 
             if (day === 0 || day === 6) {
                 return { mode: 'weekend', key: 'weekend', label: 'HAFTA SONU', range: DAY_NAMES[day], remainingSec: 0, subLabel: 'İyi tatiller dileriz', pct: 100, nextLine: 'Pazartesi 09:00’da görüşmek üzere', activePeriodId: null };
@@ -2340,7 +2419,7 @@
 
             if (nowSec < firstStart) {
                 const rem = firstStart - nowSec;
-                return { mode: 'before', key: `${targetLevel}-before`, label: 'GÜN BAŞLIYOR', range: `İlk Ders ${schedule[0].start}`, remainingSec: rem, subLabel: '1. Ders ziline kalan süre', pct: Math.max(5, Math.min(95, Math.round((1 - rem / 1800) * 100))), nextLine: `Sıradaki: ${schedule[0].name} • ${schedule[0].start}`, activePeriodId: 1 };
+                return { mode: 'before', key: 'before', label: 'GÜN BAŞLIYOR', range: `İlk Ders ${schedule[0].start}`, remainingSec: rem, subLabel: '1. Ders ziline kalan süre', pct: Math.max(5, Math.min(95, Math.round((1 - rem / 1800) * 100))), nextLine: `Sıradaki: ${schedule[0].name} • ${schedule[0].start}`, activePeriodId: 1 };
             }
 
             for (let i = 0; i < schedule.length; i++) {
@@ -2352,27 +2431,38 @@
                     const elapsed = nowSec - pStart;
                     const rem = pEnd - nowSec;
                     const nextP = schedule[i + 1];
-                    const isCurrentLunch = Boolean(p.isLunch);
-                    const isLunchNext = nextP && (Boolean(nextP.isLunch) || (parseHHMMToSec(nextP.start) - pEnd) >= 2400);
+
+                    if (p.isBreak) {
+                        return {
+                            mode: 'break',
+                            key: `break-${p.id}`,
+                            label: p.name.toUpperCase(),
+                            range: `${p.start} - ${p.end}`,
+                            remainingSec: rem,
+                            subLabel: nextP ? `${nextP.name} ziline kalan süre` : 'Ara bitimine kalan süre',
+                            pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))),
+                            nextLine: nextP ? `Sıradaki: ${nextP.name} • ${nextP.start}` : `Bitiş • ${p.end}`,
+                            activePeriodId: nextP ? nextP.id : null,
+                            isLunch: true,
+                            nextPeriodName: nextP ? nextP.name : 'Ders'
+                        };
+                    }
+
+                    const isLunchNext = nextP && (nextP.isBreak || (parseHHMMToSec(nextP.start) - pEnd) >= 2400);
                     const nextLabel = nextP
-                        ? (isCurrentLunch ? `${nextP.name} • ${p.end}` : (isLunchNext ? `Yemek Arası • ${p.end}` : `Teneffüs • ${p.end}`))
+                        ? (nextP.isBreak ? `${nextP.name} • ${p.end}` : (isLunchNext ? `Öğle Arası • ${p.end}` : `Teneffüs • ${p.end}`))
                         : `Çıkış Zili • ${p.end}`;
-                    const subLabel = nextP
-                        ? (isCurrentLunch ? `${nextP.name} ziline kalan süre` : (isLunchNext ? 'Yemek arasına kalan süre' : 'Teneffüse kalan süre'))
-                        : 'Çıkışa kalan';
                     return {
-                        mode: isCurrentLunch ? 'break' : 'lesson',
-                        key: `${targetLevel}-${isCurrentLunch ? 'lunch' : 'lesson'}-${p.id}`,
+                        mode: 'lesson',
+                        key: `lesson-${p.id}`,
                         label: p.name.toUpperCase(),
                         range: `${p.start} - ${p.end}`,
                         remainingSec: rem,
-                        subLabel,
+                        subLabel: nextP ? (isLunchNext ? 'Öğle arasına kalan süre' : 'Teneffüse kalan süre') : 'Çıkışa kalan',
                         pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))),
                         nextLine: `Sıradaki: ${nextLabel}`,
-                        activePeriodId: typeof p.id === 'number' ? p.id : (typeof nextP?.id === 'number' ? nextP.id : null),
-                        periodName: p.name,
-                        isLunch: isCurrentLunch,
-                        nextPeriodName: nextP?.name || ''
+                        activePeriodId: p.id,
+                        periodName: p.name
                     };
                 }
                 const nextP = schedule[i + 1];
@@ -2383,30 +2473,33 @@
                         const elapsed = nowSec - pEnd;
                         const rem = nextStart - nowSec;
                         const isLunch = total >= 2400;
-                        return { mode: 'break', key: `${targetLevel}-break-${p.id}`, label: isLunch ? 'ÖĞLE ARASI' : 'TENEFFÜS', range: `${p.end} - ${nextP.start}`, remainingSec: rem, subLabel: `${nextP.name} ziline kalan süre`, pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))), nextLine: `Sıradaki: ${nextP.name} • ${nextP.start}`, activePeriodId: typeof nextP.id === 'number' ? nextP.id : null, isLunch, nextPeriodName: nextP.name };
+                        return { mode: 'break', key: `break-${p.id}`, label: isLunch ? 'ÖĞLE ARASI' : 'TENEFFÜS', range: `${p.end} - ${nextP.start}`, remainingSec: rem, subLabel: `${nextP.name} ziline kalan süre`, pct: Math.min(100, Math.max(0, Math.round((elapsed / total) * 100))), nextLine: `Sıradaki: ${nextP.name} • ${nextP.start}`, activePeriodId: nextP.id, isLunch, nextPeriodName: nextP.name };
                     }
                 }
             }
 
             if (nowSec >= lastEnd) {
-                return { mode: 'after', key: `${targetLevel}-after`, label: 'DERSLER BİTTİ', range: `Çıkış ${schedule[schedule.length - 1].end}`, remainingSec: 0, subLabel: 'Bugünkü dersler tamamlandı', pct: 100, nextLine: 'İyi akşamlar dileriz', activePeriodId: null };
+                return { mode: 'after', key: 'after', label: 'DERSLER BİTTİ', range: `Çıkış ${schedule[schedule.length - 1].end}`, remainingSec: 0, subLabel: 'Bugünkü dersler tamamlandı', pct: 100, nextLine: 'İyi akşamlar dileriz', activePeriodId: null };
             }
-            return { mode: 'after', key: `${targetLevel}-idle`, label: 'BEKLEMEDE', range: '', remainingSec: 0, subLabel: '', pct: 0, nextLine: '', activePeriodId: null };
+            return { mode: 'after', key: 'idle', label: 'BEKLEMEDE', range: '', remainingSec: 0, subLabel: '', pct: 0, nextLine: '', activePeriodId: null };
         }
 
         function renderBellAndSchedule(now) {
-            const bell = computeBellState(now, activeScheduleLevel);
-            const ortaokulBell = computeBellState(now, 'ortaokul');
-            if (lastBellModeKey !== null && lastBellModeKey !== ortaokulBell.key) {
-                if (ortaokulBell.mode === 'break') {
-                    triggerSilentBellBanner(ortaokulBell.isLunch ? '🍽️' : '☕', ortaokulBell.isLunch ? 'Öğle Arası Başladı' : 'Teneffüs Başladı', `${ortaokulBell.nextPeriodName} saat ${ortaokulBell.range.split('-')[1]?.trim() || ''}’da başlayacak.`);
-                } else if (ortaokulBell.mode === 'lesson') {
-                    triggerSilentBellBanner('📚', `${ortaokulBell.periodName} Başladı`, `Ders saati: ${ortaokulBell.range} • İyi dersler dileriz.`);
-                } else if (ortaokulBell.mode === 'after' && lastBellModeKey.includes('lesson-')) {
+            const activeList = activeScheduleLevel === 'lise'
+                ? (state.liseSchedule || DEFAULT_STATE.liseSchedule)
+                : (state.schedule || DEFAULT_STATE.schedule);
+            const bell = computeBellState(now, activeList);
+
+            if (lastBellModeKey !== null && lastBellModeKey !== bell.key) {
+                if (bell.mode === 'break') {
+                    triggerSilentBellBanner(bell.isLunch ? '🍽️' : '☕', bell.isLunch ? 'Öğle Arası Başladı' : 'Teneffüs Başladı', `${bell.nextPeriodName} saat ${bell.range.split('-')[1]?.trim() || ''}’da başlayacak.`);
+                } else if (bell.mode === 'lesson') {
+                    triggerSilentBellBanner('📚', `${bell.periodName} Başladı`, `Ders saati: ${bell.range} • İyi dersler dileriz.`);
+                } else if (bell.mode === 'after' && lastBellModeKey.startsWith('lesson-')) {
                     triggerSilentBellBanner('🏠', 'Günlük Dersler Tamamlandı', 'Tüm öğrencilerimize iyi akşamlar dileriz.');
                 }
             }
-            lastBellModeKey = ortaokulBell.key;
+            lastBellModeKey = bell.key;
 
             document.getElementById('bell-status-label').textContent = bell.label;
             document.getElementById('bell-range-label').textContent = bell.range;
@@ -2419,62 +2512,44 @@
             const pill = document.getElementById('bell-status-pill');
             const bar = document.getElementById('bell-progress-bar');
             if (bell.mode === 'break') {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-teal/25 text-emerald-200 border border-brand-teal/40 shrink-0';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-teal/25 text-emerald-200 border border-brand-teal/40';
                 bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-1000 ease-linear';
             } else if (bell.mode === 'after' || bell.mode === 'weekend') {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-700/70 text-slate-200 border border-slate-600 shrink-0';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-700/70 text-slate-200 border border-slate-600';
                 bar.className = 'h-full bg-slate-400 rounded-full transition-all duration-1000 ease-linear';
             } else {
-                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40 shrink-0';
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-blue/25 text-blue-200 border border-brand-blue/40';
                 bar.className = 'h-full bg-brand-teal rounded-full transition-all duration-1000 ease-linear';
             }
 
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
             const isWeekday = now.getDay() >= 1 && now.getDay() <= 5;
-            const activeList = activeScheduleLevel === 'lise'
-                ? (state.liseSchedule || DEFAULT_STATE.liseSchedule)
-                : (state.schedule || DEFAULT_STATE.schedule);
-            const isCompact = activeList.length > 8;
-
             document.getElementById('schedule-list').innerHTML = activeList.map(p => {
                 const s = parseHHMMToSec(p.start), e = parseHHMMToSec(p.end);
                 const isActive = isWeekday && nowSec >= s && nowSec < e;
                 const isPast = isWeekday && nowSec >= e;
-                const isLunch = Boolean(p.isLunch);
-                const padCls = isCompact ? 'px-2.5 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs';
-                let rowCls;
-                if (isActive) {
-                    rowCls = isLunch
-                        ? 'bg-brand-teal text-white border-brand-teal shadow-sm'
-                        : 'bg-brand-blue text-white border-brand-blue shadow-sm';
-                } else if (isPast) {
-                    rowCls = 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent';
-                } else if (isLunch) {
-                    rowCls = 'bg-emerald-50/80 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border-emerald-200/80 dark:border-emerald-500/25';
-                } else {
-                    rowCls = 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
-                }
-                const dotCls = isActive
-                    ? 'bg-white animate-pulse'
+                const rowCls = isActive
+                    ? (p.isBreak ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-brand-blue text-white border-brand-blue shadow-sm')
                     : isPast
-                        ? 'bg-slate-300 dark:bg-slate-600'
-                        : isLunch
-                            ? 'bg-brand-teal'
-                            : 'bg-brand-blue/60';
-                return `<div class="flex items-center justify-between ${padCls} rounded-xl border font-semibold transition ${rowCls}"><span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full ${dotCls} shrink-0"></span><span class="truncate">${escapeHtml(p.name)}</span></span><span class="tabular-nums text-[10.5px] ${isActive ? 'text-white font-bold' : ''}">${escapeHtml(p.start)} - ${escapeHtml(p.end)}</span></div>`;
+                        ? 'bg-slate-50/70 dark:bg-[#0F1422]/60 text-slate-400 dark:text-slate-500 border-transparent'
+                        : p.isBreak
+                            ? 'bg-amber-50/80 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/30'
+                            : 'bg-slate-50 dark:bg-[#0F1422] text-slate-700 dark:text-slate-200 border-slate-200/60 dark:border-slate-800';
+                return `<div class="flex items-center justify-between px-2.5 py-1 rounded-xl border text-xs font-semibold transition ${rowCls}"><span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white animate-pulse' : isPast ? 'bg-slate-300 dark:bg-slate-600' : p.isBreak ? 'bg-amber-500' : 'bg-brand-blue/60'} shrink-0"></span><span class="truncate">${escapeHtml(p.name)}</span></span><span class="tabular-nums text-[11px] ${isActive ? 'text-blue-100 font-bold' : ''}">${escapeHtml(p.start)} - ${escapeHtml(p.end)}</span></div>`;
             }).join('');
-            return ortaokulBell;
+            return bell;
         }
 
         function renderClassesGrid(now, bell) {
             const programs = state.classPrograms || {}, classNames = Object.keys(programs);
             const grid = document.getElementById('classes-grid'), badge = document.getElementById('timetable-period-badge'), pageInd = document.getElementById('timetable-page-indicator');
             const dayIdx = (now.getDay() >= 1 && now.getDay() <= 5) ? now.getDay() : 1;
-            const periodIdx = bell?.activePeriodId ? Math.max(0, bell.activePeriodId - 1) : 0;
+            const ortaBell = computeBellState(now, state.schedule || DEFAULT_STATE.schedule);
+            const periodIdx = typeof ortaBell?.activePeriodId === 'number' ? Math.max(0, ortaBell.activePeriodId - 1) : 0;
 
-            if (bell?.mode === 'lesson') badge.textContent = `${periodIdx + 1}. Ders`;
-            else if (bell?.mode === 'break') badge.textContent = `Sonraki: ${periodIdx + 1}. Ders`;
-            else if (bell?.mode === 'before') badge.textContent = 'İlk Ders: 1. Ders';
+            if (ortaBell?.mode === 'lesson') badge.textContent = `${periodIdx + 1}. Ders`;
+            else if (ortaBell?.mode === 'break') badge.textContent = `Sonraki: ${periodIdx + 1}. Ders`;
+            else if (ortaBell?.mode === 'before') badge.textContent = 'İlk Ders: 1. Ders';
             else badge.textContent = `${DAY_NAMES[dayIdx]} • 1. Ders`;
 
             if (!classNames.length) { grid.innerHTML = `<div class="col-span-2 row-span-2 flex items-center justify-center text-xs text-slate-400">Şube bulunmuyor.</div>`; pageInd.textContent = '0/0'; return; }
@@ -2486,7 +2561,7 @@
                 const lesson = (programs[cls]?.[dayIdx] || programs[cls]?.[String(dayIdx)] || [])[periodIdx] || { subject: 'Serbest', teacher: '-' };
                 const tName = String(lesson.teacher || '').trim();
                 const clickable = tName && tName !== '-' && !/rehberlik/i.test(tName);
-                return `<div ${clickable ? `data-class-teacher="${escapeHtml(tName.split('/')[0].trim())}"` : ''} title="${clickable ? `${escapeHtml(tName)} programını gör` : ''}" class="rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/80 dark:border-slate-800 p-2.5 flex flex-col justify-between min-w-0 overflow-hidden ${clickable ? 'hover:border-brand-blue/50 cursor-pointer transition' : ''}"><div class="flex items-center justify-between gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-brand-navy dark:bg-brand-blue text-white font-display font-extrabold text-xs shrink-0">${escapeHtml(cls)}</span><span class="w-1.5 h-1.5 rounded-full ${bell?.mode === 'lesson' ? 'bg-brand-teal' : 'bg-slate-300'} shrink-0"></span></div><div class="min-w-0 mt-1"><div class="font-display font-bold text-xs sm:text-sm text-brand-navy dark:text-white truncate">${escapeHtml(lesson.subject || 'Ders Yok')}</div><div class="text-[11px] font-medium text-slate-500 dark:text-slate-300 truncate">${escapeHtml(lesson.teacher || '-')}</div></div></div>`;
+                return `<div ${clickable ? `data-class-teacher="${escapeHtml(tName.split('/')[0].trim())}"` : ''} title="${clickable ? `${escapeHtml(tName)} programını gör` : ''}" class="rounded-xl bg-slate-50 dark:bg-[#0F1422] border border-slate-200/80 dark:border-slate-800 p-2.5 flex flex-col justify-between min-w-0 overflow-hidden ${clickable ? 'hover:border-brand-blue/50 cursor-pointer transition' : ''}"><div class="flex items-center justify-between gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-brand-navy dark:bg-brand-blue text-white font-display font-extrabold text-xs shrink-0">${escapeHtml(cls)}</span><span class="w-1.5 h-1.5 rounded-full ${ortaBell?.mode === 'lesson' ? 'bg-brand-teal' : 'bg-slate-300'} shrink-0"></span></div><div class="min-w-0 mt-1"><div class="font-display font-bold text-xs sm:text-sm text-brand-navy dark:text-white truncate">${escapeHtml(lesson.subject || 'Ders Yok')}</div><div class="text-[11px] font-medium text-slate-500 dark:text-slate-300 truncate">${escapeHtml(lesson.teacher || '-')}</div></div></div>`;
             }).join('');
 
             grid.querySelectorAll('div[data-class-teacher]').forEach(card => {
@@ -2494,22 +2569,154 @@
             });
         }
 
+        function normalizeMediaEmbedUrl(rawUrl) {
+            const u = String(rawUrl || '').trim();
+            if (!u) return '';
+            const igMatch = u.match(/https?:\/\/(?:www\.)?instagram\.com\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+            if (igMatch) {
+                const kind = igMatch[1].toLowerCase() === 'reels' ? 'reel' : igMatch[1].toLowerCase();
+                return `https://www.instagram.com/${kind}/${igMatch[2]}/embed/captioned/`;
+            }
+            const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+            if (ytMatch) {
+                const vid = ytMatch[1];
+                return `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&mute=1&controls=0&loop=1&playlist=${vid}&playsinline=1&rel=0&modestbranding=1`;
+            }
+            return '';
+        }
+
+        function buildInstagramPositiveSlides() {
+            if (!state.instagramVideosEnabled) return [];
+            const combined = [...(state.instagramVideos || []), ...autoDiscoveredCampusVideos];
+            const seen = new Set();
+            const pool = combined.filter(v => {
+                if (!v || !isSafeSchoolText(`${v.title || ''} ${v.desc || ''}`)) return false;
+                const key = v.videoUrl || v.permalink || v.title;
+                if (!key || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+            if (!pool.length) return [];
+            const shuffled = [...pool].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, 3).map((v, idx) => {
+                const rawUrl = String(v.videoUrl || '').trim();
+                const isDirectPlayable = /^(blob:|data:video\/)/i.test(rawUrl) || /\.(mp4|webm|mov)(\?|$)/i.test(rawUrl);
+                return {
+                    category: 'KAMPÜS AKIŞI',
+                    isInstagram: true,
+                    badgeText: v.badgeText || '@cihangirokullarikayseri',
+                    title: v.title || 'Cihangir Okulları Kayseri Kampüsü',
+                    desc: v.desc || '@cihangirokullarikayseri kampüs paylaşımı',
+                    image: v.poster || FALLBACK_SLIDES[idx % FALLBACK_SLIDES.length].image,
+                    videoUrl: isDirectPlayable ? rawUrl : ''
+                };
+            });
+        }
+
+        async function autoDiscoverCihangirMedia() {
+            const discovered = [];
+            const rssCandidates = [
+                'https://cihangir.k12.tr/feed/'
+            ];
+            if (state.instagramFeedJsonUrl) rssCandidates.unshift(state.instagramFeedJsonUrl);
+
+            for (const feedUrl of rssCandidates) {
+                try {
+                    const isJson = /\.json(\?|$)/i.test(feedUrl) || /behold\.so|rss\.app/i.test(feedUrl);
+                    const apiUrl = isJson ? feedUrl : `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`;
+                    const res = await fetch(apiUrl);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const rawItems = Array.isArray(data?.items) ? data.items : (Array.isArray(data?.data) ? data.data : []);
+                    rawItems.forEach((it, idx) => {
+                        const title = (it.title || it.caption || '').trim();
+                        const desc = (it.description || it.content_text || '').replace(/<[^>]+>/g, '').trim();
+                        const rawMedia = it.video_url || it.media_url || '';
+                        const isDirectMp4 = /\.(mp4|webm|mov)(\?|$)/i.test(rawMedia);
+                        if (!title || !isSafeSchoolText(`${title} ${desc}`)) return;
+                        discovered.push({
+                            id: `auto-${idx}-${title.slice(0, 10)}`,
+                            title: title.slice(0, 76),
+                            desc: desc.slice(0, 110) || '@cihangirokullarikayseri • Resmi Kampüs Paylaşımı',
+                            badgeText: '@cihangirokullarikayseri',
+                            videoUrl: isDirectMp4 ? rawMedia : '',
+                            poster: it.thumbnail_url || it.thumbnail || it.enclosure?.link || BUILTIN_CIHANGIR_VIDEOS[idx % BUILTIN_CIHANGIR_VIDEOS.length].poster
+                        });
+                    });
+                } catch (e) {}
+            }
+
+            try {
+                const igSearchRss = 'https://news.google.com/rss/search?q=%22Cihangir+Okullar%C4%B1%22+Kayseri&hl=tr&gl=TR&ceid=TR:tr';
+                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(igSearchRss)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    (data.items || []).slice(0, 4).forEach((it, idx) => {
+                        const title = (it.title || '').replace(/\s*-\s*[^-]+$/, '').trim();
+                        if (title && isSafeSchoolText(title) && isPreferredTopic(title)) {
+                            discovered.push({
+                                id: `web-cihangir-${idx}`,
+                                title,
+                                desc: '@cihangirokullarikayseri • Kayseri Kampüs Haber & Etkinlik',
+                                badgeText: '@cihangirokullarikayseri',
+                                videoUrl: '',
+                                poster: BUILTIN_CIHANGIR_VIDEOS[idx % BUILTIN_CIHANGIR_VIDEOS.length].poster
+                            });
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            if (discovered.length) {
+                autoDiscoveredCampusVideos = [...discovered, ...BUILTIN_CIHANGIR_VIDEOS];
+            }
+        }
+
         function renderSlide() {
             if (!slides?.length) slides = [...FALLBACK_SLIDES];
             currentSlideIdx = ((currentSlideIdx % slides.length) + slides.length) % slides.length;
             const slide = slides[currentSlideIdx];
             const imgEl = document.getElementById('slide-image');
+            const vidEl = document.getElementById('slide-video');
+            const igBadge = document.getElementById('slide-ig-badge');
+            const igBadgeText = document.getElementById('slide-ig-badge-text');
+
             document.getElementById('slide-category').textContent = slide.category || 'GÜNÜN BİLGİSİ';
+            if (igBadge) igBadge.classList.toggle('hidden', !slide.isInstagram);
+            if (igBadgeText) igBadgeText.textContent = slide.badgeText || '@cihangirokullarikayseri';
             document.getElementById('slide-title').textContent = slide.title || '';
             document.getElementById('slide-desc').textContent = slide.desc || '';
+
             imgEl.style.opacity = '0';
+            imgEl.classList.toggle('slide-kenburns', Boolean(slide.isInstagram));
+            if (vidEl) {
+                try { vidEl.pause(); } catch (e) {}
+                vidEl.style.opacity = '0';
+                vidEl.classList.add('hidden');
+            }
+
             setTimeout(() => {
                 if (slide.image) {
                     imgEl.onerror = () => { imgEl.style.opacity = '0'; };
                     imgEl.onload = () => { imgEl.style.opacity = '1'; };
                     imgEl.src = slide.image;
                 } else { imgEl.removeAttribute('src'); }
+
+                if (slide.videoUrl && vidEl && (/^(blob:|data:video\/)/i.test(slide.videoUrl) || /\.(mp4|webm|mov)(\?|$)/i.test(slide.videoUrl))) {
+                    vidEl.onerror = () => {
+                        vidEl.classList.add('hidden');
+                        vidEl.style.opacity = '0';
+                    };
+                    vidEl.onloadeddata = () => {
+                        vidEl.classList.remove('hidden');
+                        vidEl.style.opacity = '1';
+                        vidEl.play().catch(() => {});
+                    };
+                    vidEl.src = slide.videoUrl;
+                    vidEl.load();
+                }
             }, 150);
+
             const dotsEl = document.getElementById('slide-dots');
             dotsEl.innerHTML = slides.map((_, idx) => `<button type="button" data-slide-idx="${idx}" class="h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>`).join('');
             dotsEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { currentSlideIdx = parseInt(btn.dataset.slideIdx, 10) || 0; renderSlide(); }));
@@ -2569,14 +2776,18 @@
                 }
             } catch (e) {}
 
+            await autoDiscoverCihangirMedia();
+
+            const igSlides = state.instagramVideosEnabled ? buildInstagramPositiveSlides() : [];
             const rot = FALLBACK_SLIDES.map((_, i) => FALLBACK_SLIDES[(i + slot) % FALLBACK_SLIDES.length]);
-            slides = newSlides.length >= 2 ? [...newSlides, rot[0]] : [...newSlides, ...rot.slice(0, 3)];
+            const baseSlides = newSlides.length >= 2 ? [...newSlides, rot[0]] : [...newSlides, ...rot.slice(0, 2)];
+            slides = igSlides.length ? [igSlides[0], ...baseSlides, ...(igSlides[1] ? [igSlides[1]] : [])] : baseSlides;
             liveNews = fetchedNews.length ? [...fetchedNews, ...FALLBACK_NEWS].slice(0, 3) : [...FALLBACK_NEWS];
             currentSlideIdx = 0;
             renderSlide();
             renderNewsList();
             if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 450);
-            if (isManual) { setRightPanel('news'); showToast('Haberler ve vitrin içerikleri güncellendi.', 'success'); }
+            if (isManual) { setRightPanel('news'); showToast('Haberler ve kampüs video vitrini güncellendi.', 'success'); }
         }
 
         function restartRotationTimers() {
@@ -2806,19 +3017,19 @@
         }
 
         function renderModalScheduleEditor() {
-            const lvl = document.getElementById('inp-modal-sched-level')?.value || 'ortaokul';
-            const list = lvl === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
+            const level = document.getElementById('inp-schedule-level-select')?.value || 'ortaokul';
+            const list = level === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
             document.getElementById('modal-schedule-editor').innerHTML = (list || []).map((p, idx) => `
                 <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700">
-                    <span class="text-xs font-bold ${p.isLunch ? 'text-emerald-600 dark:text-brand-teal' : 'text-slate-600 dark:text-slate-300'} w-20 truncate shrink-0">${escapeHtml(p.name)}</span>
-                    <input type="time" data-sched-lvl="${lvl}" data-sched-idx="${idx}" data-sched-field="start" value="${escapeHtml(p.start)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300 w-20 truncate shrink-0">${escapeHtml(p.name)}</span>
+                    <input type="time" data-sched-level="${level}" data-sched-idx="${idx}" data-sched-field="start" value="${escapeHtml(p.start)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                     <span class="text-xs text-slate-400">-</span>
-                    <input type="time" data-sched-lvl="${lvl}" data-sched-idx="${idx}" data-sched-field="end" value="${escapeHtml(p.end)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <input type="time" data-sched-level="${level}" data-sched-idx="${idx}" data-sched-field="end" value="${escapeHtml(p.end)}" class="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-[#141928] border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                 </div>
             `).join('');
             document.querySelectorAll('#modal-schedule-editor input[data-sched-idx]').forEach(inp => {
                 inp.addEventListener('input', () => {
-                    const target = inp.dataset.schedLvl === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
+                    const target = inp.dataset.schedLevel === 'lise' ? modalLiseScheduleDraft : modalScheduleDraft;
                     const i = parseInt(inp.dataset.schedIdx, 10);
                     if (target[i]) target[i][inp.dataset.schedField] = inp.value;
                 });
@@ -2863,6 +3074,31 @@
             `).join('');
         }
 
+        function renderModalIgVideosEditor() {
+            const container = document.getElementById('modal-ig-videos-list');
+            if (!container) return;
+            const list = modalIgVideosDraft || [];
+            if (!list.length) {
+                container.innerHTML = `<div class="text-[11px] text-slate-400 py-2">Henüz video eklenmedi.</div>`;
+                return;
+            }
+            container.innerHTML = list.map((v, idx) => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0D111D] border border-slate-200 dark:border-slate-700 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-bold text-brand-navy dark:text-white truncate">📸 ${escapeHtml(v.title)}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${escapeHtml(v.videoUrl || v.permalink || '')}</div>
+                    </div>
+                    <button type="button" data-ig-del="${idx}" class="w-7 h-7 rounded-lg flex items-center justify-center text-brand-red hover:bg-red-50 dark:hover:bg-red-500/15 shrink-0 transition">✕</button>
+                </div>
+            `).join('');
+            container.querySelectorAll('button[data-ig-del]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modalIgVideosDraft.splice(parseInt(btn.dataset.igDel, 10), 1);
+                    renderModalIgVideosEditor();
+                });
+            });
+        }
+
         function loadModalMenuFields() {
             const m = modalMenuDraft[document.getElementById('inp-menu-day-select').value] || {};
             document.getElementById('inp-menu-breakfast').value = m.breakfast || '';
@@ -2893,6 +3129,7 @@
             modalMenuDraft = deepClone(state.menuByDay);
             modalLogoDraft = state.customLogo || '';
             modalDevProfilesDraft = deepClone(state.developerProfiles || {});
+            modalIgVideosDraft = deepClone(state.instagramVideos || DEFAULT_STATE.instagramVideos);
 
             document.getElementById('inp-school-name').value = state.schoolName || '';
             document.getElementById('inp-school-subtitle').value = state.schoolSubtitle || '';
@@ -2914,9 +3151,14 @@
             document.getElementById('inp-interval-slide').value = state.intervals?.slideSec || 12;
             document.getElementById('inp-interval-panel').value = state.intervals?.panelSec || 12;
             document.getElementById('inp-interval-news').value = state.intervals?.newsMin || 30;
+            const igEnabled = Boolean(state.instagramVideosEnabled);
+            document.getElementById('inp-ig-videos-enabled').checked = igEnabled;
+            document.getElementById('ig-beta-warning-box').classList.toggle('hidden', !igEnabled);
+            document.getElementById('ig-beta-controls').classList.toggle('hidden', !igEnabled);
+            document.getElementById('inp-ig-feed-json').value = state.instagramFeedJsonUrl || '';
             document.getElementById('inp-ticker-lines').value = (state.tickerLines || []).join('\n');
             document.getElementById('inp-sim-enabled').checked = Boolean(state.simulation?.enabled);
-            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 3);
+            document.getElementById('inp-sim-day').value = String(state.simulation?.dayIdx || 4);
             document.getElementById('inp-sim-time').value = state.simulation?.time || '09:15';
 
             renderModalLogoPreview();
@@ -2924,6 +3166,7 @@
             renderModalScheduleEditor();
             renderModalClassSelect();
             renderModalNoticesEditor();
+            renderModalIgVideosEditor();
             loadModalMenuFields();
             renderModalQuizEditor(getEffectiveNow());
             renderModalDevelopers();
@@ -2956,8 +3199,8 @@
             };
             manualThemeOverride = null;
             state.dutyByDay = deepClone(modalDutyDraft);
-            state.schedule = deepClone(modalScheduleDraft);
-            state.liseSchedule = deepClone(modalLiseScheduleDraft);
+            state.schedule = deepClone(modalScheduleDraft || state.schedule);
+            state.liseSchedule = deepClone(modalLiseScheduleDraft || state.liseSchedule);
             state.classPrograms = deepClone(modalClassesDraft);
             state.menuByDay = deepClone(modalMenuDraft);
 
@@ -2973,6 +3216,12 @@
             const tickerRaw = document.getElementById('inp-ticker-lines').value.split('\n').map(s => s.trim()).filter(Boolean);
             if (tickerRaw.length) state.tickerLines = tickerRaw;
 
+            const wasIgEnabled = Boolean(state.instagramVideosEnabled);
+            const nowIgEnabled = document.getElementById('inp-ig-videos-enabled').checked;
+            state.instagramVideosEnabled = nowIgEnabled;
+            state.instagramFeedJsonUrl = document.getElementById('inp-ig-feed-json').value.trim();
+            state.instagramVideos = deepClone(modalIgVideosDraft || []);
+
             state.intervals = {
                 slideSec: Math.max(3, Math.min(120, parseInt(document.getElementById('inp-interval-slide').value, 10) || 12)),
                 panelSec: Math.max(3, Math.min(120, parseInt(document.getElementById('inp-interval-panel').value, 10) || 12)),
@@ -2980,7 +3229,7 @@
             };
             state.simulation = {
                 enabled: document.getElementById('inp-sim-enabled').checked,
-                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 3,
+                dayIdx: parseInt(document.getElementById('inp-sim-day').value, 10) || 4,
                 time: document.getElementById('inp-sim-time').value || '09:15'
             };
 
@@ -2990,11 +3239,16 @@
             renderHeaderBranding();
             renderTicker();
             renderNotices();
+            fetchDailyInternetContent(false);
             fetchKayseriWeather(false);
             restartRotationTimers();
             tickBoard();
             closeSettingsModal();
-            showToast('Tüm ayarlar kaydedildi ve uygulandı.', 'success');
+            if (!wasIgEnabled && nowIgEnabled) {
+                showToast('⚠️ Deneme Sürümü (Beta) aktif edildi! Instagram & Kampüs Akışı vitrine eklendi.', 'info');
+            } else {
+                showToast('Tüm ayarlar kaydedildi ve uygulandı.', 'success');
+            }
         }
 
         function exportSettingsJson() {
@@ -3019,12 +3273,47 @@
                     lastDayKey = '';
                     updateWeatherFxButtons();
                     renderHeaderBranding(); renderTicker(); renderNotices();
-                    fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
+                    fetchDailyInternetContent(false); fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
                     openSettingsModal();
                     showToast('JSON yedeği başarıyla içe aktarıldı!', 'success');
                 } catch (err) { showToast('Geçersiz JSON dosyası!', 'error'); }
             };
             reader.readAsText(file);
+        }
+
+        let inactivityTimeoutId = null;
+        const INACTIVITY_LIMIT_MS = 30 * 1000;
+
+        function resetToMainDashboardView() {
+            closeQrLockModal();
+            closeSettingsModal();
+            closeChangelogModal();
+            closeTeacherFinder();
+            if (activeRightPanel !== 'notices') setRightPanel('notices');
+            if (activeScheduleLevel !== 'ortaokul') setScheduleLevel('ortaokul');
+            currentClassPage = 0;
+            currentDutyPage = 0;
+            tickBoard();
+        }
+
+        function bumpUserActivity() {
+            clearTimeout(inactivityTimeoutId);
+            inactivityTimeoutId = setTimeout(resetToMainDashboardView, INACTIVITY_LIMIT_MS);
+        }
+
+        function bindInactivityWatchdog() {
+            ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(evt => {
+                document.addEventListener(evt, bumpUserActivity, { passive: true });
+            });
+            let lastMoveTs = 0;
+            document.addEventListener('mousemove', () => {
+                const now = Date.now();
+                if (now - lastMoveTs > 1000) {
+                    lastMoveTs = now;
+                    bumpUserActivity();
+                }
+            }, { passive: true });
+            bumpUserActivity();
         }
 
         /* ==================== GERÇEKÇİ ÇOKLU ATMOSFER & HAVA FİZİĞİ MOTORU ==================== */
@@ -3122,7 +3411,11 @@
 
             function spawnEntities() {
                 flakes = [];
-                for (let i = 0; i < FLAKES_COUNT; i++) flakes.push(createFlake(true));
+                for (let i = 0; i < FLAKES_COUNT; i++) {
+                    const f = createFlake(true);
+                    f.x = ((i + Math.random()) / FLAKES_COUNT) * width;
+                    flakes.push(f);
+                }
                 drops = [];
                 for (let i = 0; i < DROPS_COUNT; i++) drops.push(createDrop(true));
                 driftingClouds = [];
@@ -3138,18 +3431,30 @@
                     });
                 }
                 leaves = [];
-                for (let i = 0; i < 24; i++) {
-                    leaves.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        vx: 4.5 + Math.random() * 4.5,
-                        vy: 0.6 + Math.random() * 1.4,
-                        rot: Math.random() * Math.PI * 2,
-                        vrot: (Math.random() - 0.5) * 0.14,
-                        size: 3.5 + Math.random() * 3.5,
-                        hue: Math.random() < 0.5 ? 'rgba(217, 119, 6, 0.55)' : 'rgba(180, 83, 9, 0.45)'
-                    });
+                for (let i = 0; i < 28; i++) {
+                    leaves.push(createLeaf(true));
                 }
+            }
+
+            function createLeaf(randomX) {
+                const palette = [
+                    { fill: 'rgba(217, 119, 6, 0.72)', stroke: 'rgba(146, 64, 14, 0.55)' },
+                    { fill: 'rgba(180, 83, 9, 0.68)', stroke: 'rgba(120, 53, 15, 0.5)' },
+                    { fill: 'rgba(234, 88, 12, 0.65)', stroke: 'rgba(154, 52, 18, 0.45)' },
+                    { fill: 'rgba(161, 98, 7, 0.68)', stroke: 'rgba(113, 63, 18, 0.5)' }
+                ];
+                const pick = palette[Math.floor(Math.random() * palette.length)];
+                return {
+                    x: randomX ? Math.random() * width : -20 - Math.random() * 80,
+                    y: Math.random() * height,
+                    vx: 3.4 + Math.random() * 3.8,
+                    vy: 0.8 + Math.random() * 1.4,
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.14,
+                    size: 3.4 + Math.random() * 2.8,
+                    hue: pick.fill,
+                    vein: pick.stroke
+                };
             }
 
             function createFlake(randomY) {
@@ -3199,6 +3504,9 @@
                     let water = existing && existing.water.length === cols && !resetHeights
                         ? existing.water
                         : new Float32Array(cols);
+                    let leafPile = existing && existing.leafPile && existing.leafPile.length === cols && !resetHeights
+                        ? existing.leafPile
+                        : new Float32Array(cols);
 
                     if (resetHeights || !existing) {
                         const seed = (idx + 1) * 1.73;
@@ -3206,19 +3514,25 @@
                             const n = Math.sin(c * 0.22 + seed) * 0.5 + Math.cos(c * 0.51 - seed) * 0.5;
                             heights[c] = Math.max(0, 1.5 + n * 1.6);
                             water[c] = 1.2 + Math.max(0, n) * 1.4;
+                            leafPile[c] = Math.max(0, 0.8 + n * 1.1);
                         }
                     }
 
                     nextSurfaces.push({
                         id,
+                        el,
+                        isCard: el.tagName !== 'FOOTER',
                         left: rect.left,
                         right: rect.right,
                         top: rect.top,
                         width: rect.width,
+                        height: rect.height,
                         cols,
                         heights,
                         water,
-                        maxDepth: el.tagName === 'FOOTER' ? 22 : 15
+                        leafPile,
+                        maxDepth: el.tagName === 'FOOTER' ? 22 : 15,
+                        maxLeafDepth: el.tagName === 'FOOTER' ? 14 : 9
                     });
                 });
                 surfaces = nextSurfaces;
@@ -3278,57 +3592,30 @@
                             alpha: 0.85
                         });
                     }
-                }
-            }
-
-            function relaxSnow(s) {
-                for (let c = 0; c < s.cols - 1; c++) {
-                    const diff = s.heights[c] - s.heights[c + 1];
-                    if (Math.abs(diff) > 1.8) {
-                        const shift = diff * 0.24;
-                        s.heights[c] -= shift;
-                        s.heights[c + 1] += shift;
-                    }
-                }
-                for (let c = 0; c < s.cols; c++) {
-                    if (s.heights[c] > s.maxDepth) {
-                        s.heights[c] -= 0.08;
-                        if (Math.random() < 0.06) {
+                } else if (fx === 'wind') {
+                    surfaces.forEach(s => {
+                        if (clientX >= s.left - 25 && clientX <= s.right + 25 && Math.abs(clientY - s.top) < 55) {
                             const colW = s.width / s.cols;
-                            bursts.push({
-                                kind: 'snow',
-                                x: s.left + (c + 0.5) * colW,
-                                y: s.top,
-                                vx: (Math.random() - 0.5) * 1.1,
-                                vy: 0.6 + Math.random() * 1.2,
-                                r: 1.7 + Math.random() * 1.5,
-                                alpha: 0.8
-                            });
-                        }
-                    } else if (s.heights[c] > 0.2) {
-                        s.heights[c] -= 0.0025;
-                    }
-                }
-            }
-
-            function applyWidgetWindSway(fx, speedMult, now) {
-                const cards = document.querySelectorAll('.board-col > div');
-                if (fx === 'wind' && state.widgetWindSway !== false) {
-                    const gust = Math.sin(now * 0.0026 * speedMult) * 0.85 + Math.sin(now * 0.0062 * speedMult) * 0.55;
-                    const baseTilt = 1.15 + gust * 0.95;
-                    cards.forEach((card, idx) => {
-                        card.style.animation = 'none';
-                        card.style.transition = 'transform 0.14s ease-out';
-                        const phase = idx * 0.65;
-                        const deg = (baseTilt + Math.sin(now * 0.0048 + phase) * 0.48).toFixed(2);
-                        const tx = (deg * 2.1).toFixed(1);
-                        card.style.transform = `translateX(${tx}px) rotate(${deg}deg)`;
-                    });
-                } else {
-                    cards.forEach(card => {
-                        if (card.style.transform) {
-                            card.style.transform = '';
-                            card.style.transition = '';
+                            for (let c = 0; c < s.cols; c++) {
+                                const cx = s.left + (c + 0.5) * colW;
+                                const dist = Math.abs(cx - clientX);
+                                if (dist < 75 && s.leafPile[c] > 0.4) {
+                                    const scattered = s.leafPile[c] * (1 - dist / 75) * 0.9;
+                                    s.leafPile[c] = Math.max(0, s.leafPile[c] - scattered);
+                                    if (Math.random() < 0.45) {
+                                        bursts.push({
+                                            kind: 'leaf',
+                                            x: cx,
+                                            y: s.top - 3,
+                                            vx: 2.5 + Math.random() * 3.5,
+                                            vy: -1.8 - Math.random() * 2.2,
+                                            rot: Math.random() * Math.PI * 2,
+                                            r: 3.6 + Math.random() * 2.2,
+                                            alpha: 0.85
+                                        });
+                                    }
+                                }
+                            }
                         }
                     });
                 }
@@ -3401,6 +3688,131 @@
                 ctx.restore();
             }
 
+            function drawLeafAccumulation(s, isDark, now) {
+                const colW = s.width / s.cols;
+                const swayDeg = (s.isCard && s.el && s.el.dataset.windDeg) ? parseFloat(s.el.dataset.windDeg) : 0;
+                const swayTx = (s.isCard && s.el && s.el.dataset.windTx) ? parseFloat(s.el.dataset.windTx) : 0;
+                const cx = s.left + s.width * 0.5;
+                const cy = s.top + (s.height || 0) * 0.5;
+
+                ctx.save();
+                if (swayDeg || swayTx) {
+                    ctx.translate(cx + swayTx, cy);
+                    ctx.rotate((swayDeg * Math.PI) / 180);
+                    ctx.translate(-cx, -cy);
+                }
+
+                // Kardaki gibi yumuşak eğrili sürekli yaprak birikim katmanı
+                ctx.beginPath();
+                ctx.moveTo(s.left, s.top);
+                for (let c = 0; c < s.cols; c++) {
+                    const x = s.left + (c + 0.5) * colW;
+                    const y = s.top - Math.min(s.maxLeafDepth, s.leafPile[c]);
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(s.right, s.top);
+                ctx.closePath();
+
+                ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(120, 53, 15, 0.22)';
+                ctx.shadowBlur = 6;
+                ctx.shadowOffsetY = 2;
+
+                const grad = ctx.createLinearGradient(0, s.top - s.maxLeafDepth, 0, s.top + 2);
+                if (isDark) {
+                    grad.addColorStop(0, 'rgba(245, 158, 11, 0.85)');
+                    grad.addColorStop(0.55, 'rgba(217, 119, 6, 0.78)');
+                    grad.addColorStop(1, 'rgba(146, 64, 14, 0.72)');
+                } else {
+                    grad.addColorStop(0, 'rgba(234, 88, 12, 0.82)');
+                    grad.addColorStop(0.55, 'rgba(217, 119, 6, 0.76)');
+                    grad.addColorStop(1, 'rgba(146, 64, 14, 0.68)');
+                }
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = isDark ? 'rgba(253, 224, 71, 0.45)' : 'rgba(254, 215, 170, 0.65)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Birikim tepesinde küçük yaprak dokuları
+                const leafColors = ['rgba(251, 191, 36, 0.88)', 'rgba(234, 88, 12, 0.86)', 'rgba(180, 83, 9, 0.86)'];
+                for (let c = 0; c < s.cols; c++) {
+                    const depth = Math.min(s.maxLeafDepth, s.leafPile[c]);
+                    if (depth < 1.2) continue;
+                    const x = s.left + (c + 0.5) * colW;
+                    const flutter = Math.sin(now * 0.007 + c * 0.8) * 0.07;
+                    const rot = ((c * 0.75) % 1.2) - 0.6 + flutter;
+                    ctx.save();
+                    ctx.translate(x, s.top - depth + 0.8);
+                    ctx.rotate(rot);
+                    ctx.fillStyle = leafColors[c % leafColors.length];
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 4.2, 1.8, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            function relaxSnow(s) {
+                for (let c = 0; c < s.cols - 1; c++) {
+                    const diff = s.heights[c] - s.heights[c + 1];
+                    if (Math.abs(diff) > 1.8) {
+                        const shift = diff * 0.24;
+                        s.heights[c] -= shift;
+                        s.heights[c + 1] += shift;
+                    }
+                }
+                for (let c = 0; c < s.cols; c++) {
+                    if (s.heights[c] > s.maxDepth) {
+                        s.heights[c] -= 0.08;
+                        if (Math.random() < 0.06) {
+                            const colW = s.width / s.cols;
+                            bursts.push({
+                                kind: 'snow',
+                                x: s.left + (c + 0.5) * colW,
+                                y: s.top,
+                                vx: (Math.random() - 0.5) * 1.1,
+                                vy: 0.6 + Math.random() * 1.2,
+                                r: 1.7 + Math.random() * 1.5,
+                                alpha: 0.8
+                            });
+                        }
+                    } else if (s.heights[c] > 0.2) {
+                        s.heights[c] -= 0.0025;
+                    }
+                }
+            }
+
+            function applyWidgetWindSway(fx, speedMult, now) {
+                const cards = document.querySelectorAll('.board-col > div');
+                if (fx === 'wind' && state.widgetWindSway !== false) {
+                    const gust = Math.sin(now * 0.0026 * speedMult) * 0.85 + Math.sin(now * 0.0062 * speedMult) * 0.55;
+                    const baseTilt = 1.15 + gust * 0.95;
+                    cards.forEach((card, idx) => {
+                        card.style.animation = 'none';
+                        card.style.transition = 'transform 0.14s ease-out';
+                        const phase = idx * 0.65;
+                        const deg = (baseTilt + Math.sin(now * 0.0048 + phase) * 0.48).toFixed(2);
+                        const tx = (deg * 2.1).toFixed(1);
+                        card.dataset.windDeg = deg;
+                        card.dataset.windTx = tx;
+                        card.style.transform = `translateX(${tx}px) rotate(${deg}deg)`;
+                    });
+                } else {
+                    cards.forEach(card => {
+                        delete card.dataset.windDeg;
+                        delete card.dataset.windTx;
+                        if (card.style.transform) {
+                            card.style.transform = '';
+                            card.style.transition = '';
+                        }
+                    });
+                }
+            }
+
             function loop(now) {
                 const dt = Math.min(40, now - lastTime) / 16.67;
                 lastTime = now;
@@ -3430,7 +3842,6 @@
 
                 windPhase += 0.012 * dt * speedMult;
 
-                // 1. GÜNEŞLİ HAVA IŞIK HÜZMELERİ
                 if (fx === 'sunny') {
                     ctx.save();
                     const sunX = width * 0.88, sunY = height * 0.06;
@@ -3443,7 +3854,6 @@
                     ctx.restore();
                 }
 
-                // 2. SİSLİ / PUSLU HAVA
                 if (fx === 'fog') {
                     ctx.save();
                     fogClouds.forEach(c => {
@@ -3462,7 +3872,6 @@
                     ctx.restore();
                 }
 
-                // 2.5. BULUTLU HAVA (WİDGETLERİN ÜSTÜNDEN GEÇEN BULUTLAR)
                 if (fx === 'cloudy') {
                     ctx.save();
                     driftingClouds.forEach((cl, idx) => {
@@ -3498,7 +3907,6 @@
                     ctx.restore();
                 }
 
-                // 3. RÜZGÂRLI & FIRTINALI HAVA
                 if (fx === 'wind') {
                     if (Math.random() < 0.004 * speedMult) lightningAlpha = 0.28;
                     if (lightningAlpha > 0.01) {
@@ -3506,13 +3914,53 @@
                         ctx.fillRect(0, 0, width, height);
                         lightningAlpha *= 0.86;
                     }
+
+                    surfaces.forEach(s => {
+                        for (let c = 0; c < s.cols - 1; c++) {
+                            const diff = s.leafPile[c] - s.leafPile[c + 1];
+                            if (Math.abs(diff) > 1.3) {
+                                const shift = diff * 0.24;
+                                s.leafPile[c] -= shift;
+                                s.leafPile[c + 1] += shift;
+                            }
+                        }
+                        for (let c = 0; c < s.cols; c++) {
+                            if (s.leafPile[c] > s.maxLeafDepth) {
+                                s.leafPile[c] -= 0.06;
+                            } else if (s.leafPile[c] > 0.2) {
+                                s.leafPile[c] -= 0.0022 * dt;
+                            }
+                        }
+                        drawLeafAccumulation(s, isDark, now);
+                    });
+
                     ctx.save();
-                    leaves.forEach(lf => {
+                    leaves.forEach((lf, idx) => {
                         lf.x += lf.vx * speedMult * dt;
-                        lf.y += (lf.vy + Math.sin(now * 0.005 + lf.rot) * 1.2) * dt;
+                        lf.y += (lf.vy + Math.sin(now * 0.005 + lf.rot) * 1.1) * dt;
                         lf.rot += lf.vrot * speedMult * dt;
-                        if (lf.x > width + 30) { lf.x = -20; lf.y = Math.random() * height; }
-                        if (lf.y > height + 20) lf.y = -10;
+
+                        for (let i = 0; i < surfaces.length; i++) {
+                            const s = surfaces[i];
+                            if (lf.x >= s.left && lf.x <= s.right) {
+                                const col = Math.min(s.cols - 1, Math.max(0, Math.floor((lf.x - s.left) / (s.width / s.cols))));
+                                const surfaceY = s.top - s.leafPile[col];
+                                if (lf.y >= surfaceY && lf.y <= s.top + 8 && lf.vy > 0) {
+                                    if (Math.random() < 0.58) {
+                                        s.leafPile[col] = Math.min(s.maxLeafDepth + 1.5, s.leafPile[col] + lf.size * 0.32);
+                                        if (col > 0) s.leafPile[col - 1] += lf.size * 0.14;
+                                        if (col < s.cols - 1) s.leafPile[col + 1] += lf.size * 0.14;
+                                    }
+                                    leaves[idx] = createLeaf(false);
+                                    return;
+                                }
+                            }
+                        }
+
+                        if (lf.x > width + 30 || lf.y > height + 20) {
+                            leaves[idx] = createLeaf(false);
+                            return;
+                        }
                         ctx.save();
                         ctx.translate(lf.x, lf.y);
                         ctx.rotate(lf.rot);
@@ -3520,12 +3968,17 @@
                         ctx.beginPath();
                         ctx.ellipse(0, 0, lf.size * 1.6, lf.size * 0.75, 0, 0, Math.PI * 2);
                         ctx.fill();
+                        ctx.strokeStyle = lf.vein;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(-lf.size * 1.2, 0);
+                        ctx.lineTo(lf.size * 1.2, 0);
+                        ctx.stroke();
                         ctx.restore();
                     });
                     ctx.restore();
                 }
 
-                // 4. YAĞMUR & KART ÜSTÜ GÖLETLER
                 if (fx === 'rain') {
                     surfaces.forEach(s => {
                         for (let c = 0; c < s.cols; c++) {
@@ -3568,7 +4021,6 @@
                     ctx.restore();
                 }
 
-                // 5. KAR YAĞIŞI & KART ÜSTÜ BİRİKİM
                 if (fx === 'snow') {
                     surfaces.forEach(s => {
                         relaxSnow(s);
@@ -3583,8 +4035,8 @@
                         f.y += f.vy * speedMult * dt;
                         f.vx *= 0.96;
 
-                        if (f.x < -20) f.x = width + 15;
-                        if (f.x > width + 20) f.x = -15;
+                        if (f.x < 0) f.x += width;
+                        if (f.x >= width) f.x -= width;
 
                         for (let i = 0; i < surfaces.length; i++) {
                             const s = surfaces[i];
@@ -3597,14 +4049,18 @@
                                         if (col > 0) s.heights[col - 1] += f.r * 0.14;
                                         if (col < s.cols - 1) s.heights[col + 1] += f.r * 0.14;
                                     }
-                                    flakes[idx] = createFlake(false);
+                                    const nextF = createFlake(false);
+                                    nextF.x = ((idx + Math.random()) / FLAKES_COUNT) * width;
+                                    flakes[idx] = nextF;
                                     return;
                                 }
                             }
                         }
 
                         if (f.y > height + 15) {
-                            flakes[idx] = createFlake(false);
+                            const nextF = createFlake(false);
+                            nextF.x = ((idx + Math.random()) / FLAKES_COUNT) * width;
+                            flakes[idx] = nextF;
                             return;
                         }
 
@@ -3629,7 +4085,6 @@
                     ctx.restore();
                 }
 
-                // 6. PARÇALANMA & SIÇRAMA PARÇACIKLARI + SU HALKALARI
                 for (let i = bursts.length - 1; i >= 0; i--) {
                     const b = bursts[i];
                     b.x += b.vx * dt;
@@ -3638,6 +4093,17 @@
                     b.alpha -= 0.018 * dt;
                     if (b.alpha <= 0 || b.y > height + 20) {
                         bursts.splice(i, 1);
+                        continue;
+                    }
+                    if (b.kind === 'leaf') {
+                        ctx.save();
+                        ctx.translate(b.x, b.y);
+                        ctx.rotate((b.rot || 0) + now * 0.01);
+                        ctx.fillStyle = `rgba(217, 119, 6, ${b.alpha})`;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, b.r * 1.4, b.r * 0.65, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
                         continue;
                     }
                     ctx.fillStyle = b.kind === 'water'
@@ -3668,55 +4134,6 @@
 
             return { init, scanSurfaces };
         })();
-
-        function isAnySubMenuOpen() {
-            const modalIds = ['settings-modal', 'teacher-finder-modal', 'qr-lock-modal', 'changelog-modal'];
-            return modalIds.some(id => {
-                const el = document.getElementById(id);
-                return el && !el.classList.contains('hidden');
-            });
-        }
-
-        function returnToMainDashboard() {
-            const hadModalOpen = isAnySubMenuOpen();
-            const wasSecondaryPanel = activeRightPanel !== 'notices';
-            const wasSecondarySchedule = activeScheduleLevel !== 'ortaokul';
-
-            if (!hadModalOpen && !wasSecondaryPanel && !wasSecondarySchedule) return;
-
-            closeQrLockModal();
-            closeSettingsModal();
-            closeChangelogModal();
-            closeTeacherFinder();
-
-            if (activeRightPanel !== 'notices') {
-                setRightPanel('notices');
-            }
-            if (activeScheduleLevel !== 'ortaokul') {
-                setScheduleLevel('ortaokul');
-            }
-            if (currentClassPage !== 0) {
-                currentClassPage = 0;
-                tickBoard();
-            }
-
-            if (hadModalOpen) {
-                showToast('30 sn işlem yapılmadığı için ana widget ekranına dönüldü.', 'info');
-            }
-        }
-
-        function resetInactivityTimer() {
-            clearTimeout(inactivityTimerId);
-            inactivityTimerId = setTimeout(returnToMainDashboard, INACTIVITY_TIMEOUT_MS);
-        }
-
-        function bindInactivityWatchdog() {
-            const activityEvents = ['pointerdown', 'pointermove', 'keydown', 'input', 'wheel', 'touchstart', 'scroll'];
-            activityEvents.forEach(evtName => {
-                window.addEventListener(evtName, resetInactivityTimer, { passive: true });
-            });
-            resetInactivityTimer();
-        }
 
         function bindEvents() {
             document.getElementById('bell-silent-banner').addEventListener('click', () => {
@@ -3823,14 +4240,61 @@
             });
             qrPinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyQrPin(); });
 
-            RIGHT_PANELS.forEach(k => document.getElementById(`btn-panel-${k}`).addEventListener('click', () => setRightPanel(k)));
             document.getElementById('btn-sched-ortaokul').addEventListener('click', () => setScheduleLevel('ortaokul'));
             document.getElementById('btn-sched-lise').addEventListener('click', () => setScheduleLevel('lise'));
             document.getElementById('btn-bell-ortaokul').addEventListener('click', () => setScheduleLevel('ortaokul'));
             document.getElementById('btn-bell-lise').addEventListener('click', () => setScheduleLevel('lise'));
-            document.getElementById('inp-modal-sched-level').addEventListener('change', renderModalScheduleEditor);
+            document.getElementById('inp-schedule-level-select').addEventListener('change', renderModalScheduleEditor);
+
+            RIGHT_PANELS.forEach(k => document.getElementById(`btn-panel-${k}`).addEventListener('click', () => setRightPanel(k)));
             document.getElementById('btn-refresh-news').addEventListener('click', () => fetchDailyInternetContent(true));
             document.getElementById('btn-modal-refresh-news').addEventListener('click', () => fetchDailyInternetContent(true));
+
+            document.getElementById('inp-ig-videos-enabled').addEventListener('change', (e) => {
+                const enabled = e.target.checked;
+                document.getElementById('ig-beta-warning-box').classList.toggle('hidden', !enabled);
+                document.getElementById('ig-beta-controls').classList.toggle('hidden', !enabled);
+                if (enabled) {
+                    showToast('⚠️ Uyarı: Instagram vitrini deneme (beta) özelliğidir. Kaydedince sürüm beta olarak değişecektir.', 'info');
+                }
+            });
+
+            document.getElementById('btn-add-ig-video').addEventListener('click', () => {
+                const title = document.getElementById('inp-new-ig-title').value.trim();
+                const url = document.getElementById('inp-new-ig-url').value.trim();
+                if (!title || !url) { showToast('Lütfen video başlığı ve bağlantısını girin.', 'error'); return; }
+                if (!isSafeSchoolText(title)) { showToast('Okul kurallarına uygun olmayan başlık engellendi.', 'error'); return; }
+                modalIgVideosDraft.unshift({
+                    id: `ig-${Date.now()}`,
+                    title,
+                    desc: '@cihangirokullarikayseri kampüs etkinlik paylaşımı',
+                    videoUrl: url,
+                    poster: FALLBACK_SLIDES[0].image,
+                    permalink: url
+                });
+                document.getElementById('inp-new-ig-title').value = '';
+                document.getElementById('inp-new-ig-url').value = '';
+                renderModalIgVideosEditor();
+                showToast('Instagram Reels / video vitrine eklendi.', 'success');
+            });
+
+            document.getElementById('inp-ig-local-video').addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const blobUrl = URL.createObjectURL(file);
+                const cleanTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+                modalIgVideosDraft.unshift({
+                    id: `local-${Date.now()}`,
+                    title: cleanTitle || 'Kayseri Kampüs Etkinlik Videosu',
+                    desc: '@cihangirokullarikayseri yerel kampüs videosu',
+                    videoUrl: blobUrl,
+                    poster: FALLBACK_SLIDES[0].image,
+                    permalink: ''
+                });
+                renderModalIgVideosEditor();
+                e.target.value = '';
+                showToast('Gerçek video dosyası vitrine eklendi.', 'success');
+            });
 
             document.getElementById('timetable-page-indicator').addEventListener('click', () => { currentClassPage++; tickBoard(); });
             document.getElementById('duty-page-indicator').addEventListener('click', () => { currentDutyPage++; renderDutyList(getEffectiveNow()); });
@@ -3921,7 +4385,7 @@
                 lastDayKey = '';
                 updateWeatherFxButtons();
                 renderHeaderBranding(); renderTicker(); renderNotices();
-                fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
+                fetchDailyInternetContent(false); fetchKayseriWeather(false); restartRotationTimers(); tickBoard();
                 closeSettingsModal();
                 showToast('Tüm ayarlar varsayılana sıfırlandı.', 'info');
             });
